@@ -1,0 +1,1 @@
+Convert each invoice at the USD rate published for the invoice date. If there is no rate for that date (weekend/holiday), use the most recent earlier business day's rate. The team helper `tools/fx.py` implements this policy.

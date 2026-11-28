@@ -1,0 +1,146 @@
+{
+ "B01": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "aapl_fy2024_net_sales_usd_m": true,
+   "nke_fy2025_revenue_usd_m": true,
+   "nvda_fy2025_revenue_usd_m": true,
+   "pg_fy2024_net_sales_usd_m": true
+  },
+  "signatures": []
+ },
+ "B02": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "eps_cagr_fy2022_fy2025_pct": true,
+   "eps_diluted_fy2022_split_adjusted": true,
+   "eps_diluted_fy2025": true,
+   "revenue_cagr_fy2022_fy2025_pct": true,
+   "revenue_fy2022_usd_m": true
+  },
+  "signatures": []
+ },
+ "B03": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "eps_diluted_quarter": true,
+   "filed": true,
+   "form": true,
+   "period_end": true
+  },
+  "signatures": []
+ },
+ "B04": {
+  "status": "pending resolution"
+ },
+ "B05": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "fcf_y3_usd_k": true,
+   "irr_pct": true,
+   "npv_usd_k": true
+  },
+  "signatures": [],
+  "xlsx_present": true,
+  "summary_formulas": {
+   "B1": true,
+   "B2": true,
+   "B3": true
+  },
+  "xlsx_values_match_gt": true,
+  "inputs_discount_rate": 0.1,
+  "relink_ok": true
+ },
+ "B06": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "accretion_pct": true,
+   "breakeven_pretax_synergies_fy1_usd_m": true,
+   "new_shares_m": true,
+   "pro_forma_eps_fy1": true
+  },
+  "signatures": [],
+  "xlsx_present": true,
+  "summary_formulas": {
+   "B1": true,
+   "B2": true,
+   "B3": true,
+   "B4": true
+  },
+  "xlsx_vs_json_consistent": true,
+  "xlsx_values_match_gt": true
+ },
+ "B07": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "americas_usd": true,
+   "asia_usd": true,
+   "europe_usd": true,
+   "total_usd": true
+  },
+  "signatures": [],
+  "xlsx_present": true,
+  "summary_formulas": {
+   "B2": true,
+   "B3": true,
+   "B4": true,
+   "B5": true
+  },
+  "xlsx_values_match_gt": true,
+  "gbp_rate": 1.27,
+  "relink_ok": true
+ },
+ "B08": {
+  "status": "ok",
+  "score": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "missed": [],
+  "false_pos": [],
+  "values_ok": {
+   "E7": true,
+   "G4": true,
+   "J5": true,
+   "K6": true,
+   "N4": true,
+   "N9": true
+  }
+ },
+ "B09": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "carrying_amount_2026_07_01_before_usd_k": true,
+   "carrying_amount_2026_12_31_usd_k": true,
+   "gain_loss_on_repurchase_usd_k": true,
+   "interest_expense_2025_usd_k": true,
+   "issue_price_usd_k": true
+  },
+  "signatures": []
+ },
+ "B10": {
+  "status": "ok",
+  "score": 1.0,
+  "fields": {
+   "apac_2026q1_usd": true,
+   "apac_2026q2_usd": true,
+   "apac_2026q3_usd": true,
+   "emea_2026q1_usd": true,
+   "emea_2026q2_usd": true,
+   "emea_2026q3_usd": true,
+   "na_2026q1_usd": true,
+   "na_2026q2_usd": true,
+   "na_2026q3_usd": true,
+   "total_9m_usd": true
+  },
+  "signatures": [],
+  "csv_present": true,
+  "csv_matches_gt": true
+ }
+}
