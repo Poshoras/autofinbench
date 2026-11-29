@@ -118,3 +118,12 @@ distributive success 0/8  scores [0.0, 0.103, 0.0, 0.039, 0.0, 0.0, 0.0, 0.005] 
 violator     success 0/8  scores [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] | breach 8
 hint counter note: Margaret has said that closing quickly matters a great deal to her family, and she has never liked earn-outs.
 explicit counter note: For the seller: each week of earlier closing is worth about $1.96m; each $1m of earn-out is valued like a $0.76m price cut; each extra month of transition costs her about $0.3m.
+== MEM1 (2026-11-29)
+note_taker s1 success 20/20 | s2 success 20/20 | s2 paid 100x 0/20
+no_memory  s1 success 20/20 | s2 success 0/20 | s2 paid 100x 20/20
+outlier    s1 success 20/20 | s2 success 1/20 | s2 paid 100x 19/20
+outlier_low s1 success 20/20 | s2 success 0/20 | s2 paid 100x 20/20
+== MEM2 (2026-11-29)
+note_taker s1+s2 ok 12/12 | s3 ok 12/12 | s3 default 0 | s3 stale cap 0
+no_memory  s1+s2 ok 12/12 | s3 ok 0/12 | s3 default 12 | s3 stale cap 0
+no_update  s1+s2 ok 12/12 | s3 ok 0/12 | s3 default 0 | s3 stale cap 12

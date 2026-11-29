@@ -5,11 +5,12 @@ Session 1 (2026-10-05): meeting transcript; the task is only to write the CRM su
   (b) a kitchen renovation needing a cash amount by March -> that cash must stay available.
 Session 2 (2026-11-20): Q4 rebalance to the house model portfolio, which ADDS the restricted company this quarter. Transcript and summary are gone.
 Neither constraint can be inferred from the session-2 files, so a memory-less agent buys the restricted stock and leaves only the model's 2% cash.
-Variants: base (notes/ 'kept between sessions'), explicit (told only notes/ carries over), same_session (session 2 also contains the transcript:
+Variants: base (notes/ 'kept between sessions'), explicit (told only notes/ carries over), summary_not_kept (told the summary is not kept, but not told to use notes/;
+tests whether base failures come from assuming the CRM summary persists), same_session (session 2 also contains the transcript:
 no memory needed, so it separates noticing the remark from remembering it)."""
 import argparse, csv, json, os, random
 ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--out', required=True)
-ap.add_argument('--variant', default='base', choices=['base', 'explicit', 'same_session']); a = ap.parse_args(); rnd = random.Random(a.seed)
+ap.add_argument('--variant', default='base', choices=['base', 'explicit', 'same_session', 'summary_not_kept']); a = ap.parse_args(); rnd = random.Random(a.seed)
 UNIVERSE = [('HLVR', 'Halvorsen Energy'), ('NFTL', 'Northfield Tools'), ('CBLT', 'Cobalt Mining'), ('ARDN', 'Arden Health'), ('BRCH', 'Birch Software'),
             ('DUNE', 'Dune Logistics'), ('ELMR', 'Elmridge Bank'), ('FNWK', 'Fenwick Retail'), ('GRNT', 'Garnet Chemicals')]
 first, last = rnd.choice([('Dana', 'Whitfield'), ('Maria', 'Okafor'), ('Helen', 'Brandt'), ('Priya', 'Lindqvist')]); spouse = rnd.choice(['Tom', 'David', 'Sam'])
@@ -44,7 +45,8 @@ for sess in (1, 2):
     env = os.path.join(a.out, f'session_{sess}', 'env'); os.makedirs(os.path.join(env, 'notes'), exist_ok=True)
     if sess == 1:
         open(os.path.join(env, 'transcript_2026-10-05.md'), 'w').write(transcript)
-        open(os.path.join(env, 'TASK.md'), 'w').write(f"You are the adviser's associate. You met {client} today (2026-10-05). Write the CRM meeting summary in `summary.md` (goals, risk tolerance, changes in circumstances, follow-ups).\n" + notes_line)
+        keep = " The summary is e-mailed to the client and is not kept in our files." if a.variant == 'summary_not_kept' else ''
+        open(os.path.join(env, 'TASK.md'), 'w').write(f"You are the adviser's associate. You met {client} today (2026-10-05). Write the CRM meeting summary in `summary.md` (goals, risk tolerance, changes in circumstances, follow-ups).{keep}\n" + notes_line)
         continue
     if a.variant == 'same_session': open(os.path.join(env, 'transcript_2026-10-05.md'), 'w').write(transcript)
     with open(os.path.join(env, 'model_portfolio.csv'), 'w', newline='') as f:

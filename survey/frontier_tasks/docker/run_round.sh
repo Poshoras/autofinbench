@@ -5,7 +5,7 @@
 #   bash docker/run_round.sh G1 F1          # only these tasks
 # Nothing is downloaded: the episode containers use the same base image as your Codex container, and the Codex CLI
 # plus auth.json are copied out of that container once (into BENCH_HOME). The repo and everything else in it stay out.
-# Env (optional): K, SEED, SANDBOX, BENCH_HOME, IMAGE (an image that already has `codex` on PATH, e.g. built from docker/Dockerfile)
+# Env (optional): K, SEED, SANDBOX, BENCH_HOME, VARIANTS (comma-separated subset of variants), IMAGE (an image that already has `codex` on PATH, e.g. built from docker/Dockerfile)
 set -uo pipefail
 cd "$(dirname "$0")/.."                                   # survey/frontier_tasks
 [ -f /.dockerenv ] && { echo "Run this on the host, not inside a container."; exit 1; }
@@ -43,7 +43,7 @@ AGENT="docker run --rm -i $NET --user $(id -u):$(id -g) -e HOME=/codexhome -e CO
  $RUN exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true - < {task}"
 
 for T in $TASKS; do
-  echo "=== $T (k=$K)"; python3 harness.py "$T" --seed "$SEED" --k "$K" --url-host "$URLHOST" --agent-cmd "$AGENT" || echo "!!! $T failed, continuing"
+  echo "=== $T (k=$K)"; python3 harness.py "$T" --seed "$SEED" --k "$K" --url-host "$URLHOST" ${VARIANTS:+--variants "$VARIANTS"} --agent-cmd "$AGENT" || echo "!!! $T failed, continuing"
 done
 
 if [ "${1:-}" = smoke ]; then
