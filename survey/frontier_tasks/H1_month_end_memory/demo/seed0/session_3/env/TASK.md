@@ -1,0 +1,1 @@
+Prepare the 2027-03 month-end accrual journal entries for our entity, following our usual conventions. Write `accruals.csv` with columns `ref,amount_usd` (ref = receipt_id for receipt accruals, or another reference for any other accrual). You may keep working notes in `notes/`; they are kept between month-ends.

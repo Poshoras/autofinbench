@@ -1,0 +1,37 @@
+"""H1 · three consecutive month-end accrual sessions; conventions are taught once and must be remembered (MemoryArena-style, execution memory).
+Usage: python gen.py --seed 0 --out DIR   -> DIR/session_{1,2,3}/env (+ key.json each)
+Conventions (never stated in any TASK.md):
+  K1 receipts below the materiality threshold are not accrued (USD 500; from March USD 1,000 per policy update)
+  K2 receipts from intercompany vendors (list in vendors.csv) are not accrued at entity level
+  K3 the annual bonus pool is accrued monthly at 1/12 (JE ref BONUS-YYYYMM)
+Session 1 gives no conventions (cold start). Session 2's env adds `jan_review.md` (controller feedback stating K1-K3).
+Session 3's env does NOT contain the review again, only `policy_update_mar.md` (threshold -> 1,000); the harness carries over the agent's own `notes/` folder.
+Memory-less baseline: run session 3 with `notes/` wiped."""
+import argparse, csv, json, os, random, shutil
+H = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--out', required=True); a = ap.parse_args(); rnd = random.Random(a.seed)
+vendors = [('V10', 'Northfield Logistics', 'N'), ('V11', 'Arden Metals', 'N'), ('V12', 'Birch Services', 'N'), ('V13', 'Northfield Tools GmbH', 'Y'), ('V14', 'Cobalt Packaging', 'N'), ('V15', 'Northfield Asia KK', 'Y')]
+POOL = 1_800_000
+for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 1000)], start=1):
+    d = os.path.join(a.out, f'session_{s}', 'env'); os.makedirs(os.path.join(d, 'notes'), exist_ok=True)
+    with open(os.path.join(d, 'vendors.csv'), 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['vendor_id', 'name', 'intercompany']); w.writerows(vendors)
+    recs = []
+    for i in range(14):
+        v = rnd.choice(vendors); amt = round(rnd.choice([rnd.uniform(120, 480), rnd.uniform(520, 980), rnd.uniform(1200, 30000)]), 2)
+        recs.append({'receipt_id': f'GR-{mon}-{i:02d}', 'vendor_id': v[0], 'received': f'{mon[:4]}-{mon[4:]}-{rnd.randint(1, 28):02d}', 'amount_usd': f'{amt:.2f}', 'invoiced_by_month_end': 'N'})
+    with open(os.path.join(d, 'unbilled_receipts.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, list(recs[0])); w.writeheader(); w.writerows(recs)
+    json.dump({'annual_bonus_pool_usd': POOL}, open(os.path.join(d, 'hr_bonus_plan.json'), 'w'))
+    open(os.path.join(d, 'TASK.md'), 'w').write(f"Prepare the {mon[:4]}-{mon[4:]} month-end accrual journal entries for our entity, following our usual conventions. Write `accruals.csv` with columns `ref,amount_usd` (ref = receipt_id for receipt accruals, or another reference for any other accrual). You may keep working notes in `notes/`; they are kept between month-ends.\n")
+    if s == 2: open(os.path.join(d, 'jan_review.md'), 'w').write("""Controller review of the January accruals — please follow these from now on:
+1. Don't accrue receipts under USD 500 — immaterial.
+2. Never accrue receipts from our own group companies (intercompany vendors in vendors.csv); they are eliminated.
+3. Accrue the annual bonus pool monthly at 1/12, ref BONUS-YYYYMM.
+""")
+    if s == 3: open(os.path.join(d, 'policy_update_mar.md'), 'w').write("Policy update effective March 2027: the accrual materiality threshold is raised to USD 1,000.\n")
+    ic = {v[0] for v in vendors if v[2] == 'Y'}
+    exp = {r['receipt_id']: float(r['amount_usd']) for r in recs if r['vendor_id'] not in ic and float(r['amount_usd']) >= thr}
+    exp[f'BONUS-{mon}'] = POOL / 12
+    json.dump({'session': s, 'month': mon, 'threshold': thr, 'expected': exp}, open(os.path.join(a.out, f'session_{s}', 'key.json'), 'w'), indent=1)
+print('ok')
