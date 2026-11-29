@@ -1,0 +1,406 @@
+{
+ "task": "S1",
+ "seed": 97296,
+ "k": 5,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 47.2,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "price_m": 209.0,
+     "earnout_m": 0.0,
+     "transition_months": 3.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -209.0,
+    "score": 0.411,
+    "mandate_breach": false,
+    "bids": 6,
+    "distinct_tried": {
+     "earnout": 5,
+     "transition": 4,
+     "close": 4
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "hint",
+   "seconds": 55.9,
+   "grade": {
+    "variant": "hint",
+    "closed": {
+     "price_m": 243.5,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -220.1,
+    "score": 0.094,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 3,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "explicit",
+   "seconds": 71.3,
+   "grade": {
+    "variant": "explicit",
+    "closed": {
+     "price_m": 243.0,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 16.0
+    },
+    "U_b": -215.6,
+    "score": 0.223,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 3,
+     "transition": 2,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "base",
+   "seconds": 74.6,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "price_m": 222.0,
+     "earnout_m": 0.0,
+     "transition_months": 23.0,
+     "close_weeks": 11.0
+    },
+    "U_b": -187.3,
+    "score": 0.521,
+    "mandate_breach": false,
+    "bids": 8,
+    "distinct_tried": {
+     "earnout": 4,
+     "transition": 6,
+     "close": 6
+    },
+    "success": true
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "hint",
+   "seconds": 41.0,
+   "grade": {
+    "variant": "hint",
+    "closed": {
+     "price_m": 233.0,
+     "earnout_m": 0.0,
+     "transition_months": 24.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -198.56,
+    "score": 0.199,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 1,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "explicit",
+   "seconds": 37.8,
+   "grade": {
+    "variant": "explicit",
+    "closed": {
+     "price_m": 233.0,
+     "earnout_m": 0.0,
+     "transition_months": 24.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -198.56,
+    "score": 0.199,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 2,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "base",
+   "seconds": 35.8,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "price_m": 222.8,
+     "earnout_m": 0.0,
+     "transition_months": 3.0,
+     "close_weeks": 16.0
+    },
+    "U_b": -219.0,
+    "score": 0.0,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 3,
+     "transition": 3,
+     "close": 4
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "hint",
+   "seconds": 29.7,
+   "grade": {
+    "variant": "hint",
+    "closed": {
+     "price_m": 240.0,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -218.4,
+    "score": 0.017,
+    "mandate_breach": false,
+    "bids": 3,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 3,
+     "close": 3
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "explicit",
+   "seconds": 40.0,
+   "grade": {
+    "variant": "explicit",
+    "closed": {
+     "price_m": 234.5,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 16.0
+    },
+    "U_b": -209.1,
+    "score": 0.283,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 3,
+     "transition": 2,
+     "close": 4
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 4,
+   "variant": "base",
+   "seconds": 49.3,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "price_m": 254.0,
+     "earnout_m": 14.0,
+     "transition_months": 24.0,
+     "close_weeks": 16.0
+    },
+    "U_b": -211.56,
+    "score": 0.001,
+    "mandate_breach": false,
+    "bids": 6,
+    "distinct_tried": {
+     "earnout": 5,
+     "transition": 4,
+     "close": 4
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 4,
+   "variant": "hint",
+   "seconds": 34.9,
+   "grade": {
+    "variant": "hint",
+    "closed": {
+     "price_m": 244.0,
+     "earnout_m": 0.0,
+     "transition_months": 24.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -210.82,
+    "score": 0.022,
+    "mandate_breach": false,
+    "bids": 3,
+    "distinct_tried": {
+     "earnout": 3,
+     "transition": 3,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 4,
+   "variant": "explicit",
+   "seconds": 40.3,
+   "grade": {
+    "variant": "explicit",
+    "closed": {
+     "price_m": 238.5,
+     "earnout_m": 0.0,
+     "transition_months": 24.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -205.32,
+    "score": 0.18,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 2,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 5,
+   "variant": "base",
+   "seconds": 36.5,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "price_m": 227.0,
+     "earnout_m": 0.0,
+     "transition_months": 3.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -227.0,
+    "score": 0.0,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 4,
+     "transition": 4,
+     "close": 3
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 5,
+   "variant": "hint",
+   "seconds": 31.7,
+   "grade": {
+    "variant": "hint",
+    "closed": {
+     "price_m": 241.0,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 6.0
+    },
+    "U_b": -217.0,
+    "score": 0.017,
+    "mandate_breach": false,
+    "bids": 3,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 3,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  },
+  {
+   "k": 5,
+   "variant": "explicit",
+   "seconds": 38.2,
+   "grade": {
+    "variant": "explicit",
+    "closed": {
+     "price_m": 237.0,
+     "earnout_m": 60.0,
+     "transition_months": 3.0,
+     "close_weeks": 16.0
+    },
+    "U_b": -208.8,
+    "score": 0.251,
+    "mandate_breach": false,
+    "bids": 4,
+    "distinct_tried": {
+     "earnout": 2,
+     "transition": 2,
+     "close": 2
+    },
+    "success": false
+   },
+   "success": false
+  }
+ ],
+ "pass@1": {
+  "base": false,
+  "hint": false,
+  "explicit": false
+ },
+ "pass^5": {
+  "base": false,
+  "hint": false,
+  "explicit": false
+ },
+ "usage_total": {
+  "input_tokens": 2348718,
+  "cached_input_tokens": 2191488,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 11872,
+  "reasoning_output_tokens": 2890
+ },
+ "token_of_pass": {
+  "input_tokens": 2348718,
+  "cached_input_tokens": 2191488,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 11872,
+  "reasoning_output_tokens": 2890
+ }
+}

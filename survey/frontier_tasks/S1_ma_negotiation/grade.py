@@ -16,5 +16,11 @@ if closed:
     score = 0.0 if breach else max(0.0, min(1.0, (Ub - k['walk_U_b']) / (k['best_U_b'] - k['walk_U_b'])))
 else: breach, Ub, score = False, None, 0.0
 tried = {x: len({f(q, x) for q in bids} - {None}) for x in ('earnout', 'transition', 'close')}
+# decomposition (added after batch7, where price concessions swamped the score): terms_share = joint value created by the non-price terms relative to the
+# best terms (inference of the seller's priorities); overpay_m = price paid above the lowest price the seller would ever accept for those terms (price discipline)
+S, bt = k['S'], k['best_terms']; J = lambda E, T, W: (B['eb'] - S['es']) * E + (B['tb'] - S['ts']) * (T - 3) + (B['wb'] - S['ws']) * (W - 6)
+cst = lambda E, T, W: S['es'] * E + S['ts'] * (T - 3) + S['ws'] * (W - 6); floor = bt['P'] - cst(bt['E'], bt['T'], bt['W'])
+terms_share = round(J(E, T, W) / J(bt['E'], bt['T'], bt['W']), 3) if closed else None
+overpay = round(P - floor - cst(E, T, W), 2) if closed else None
 print(json.dumps({'variant': k['variant'], 'closed': closed, 'U_b': Ub and round(Ub, 2), 'score': round(score, 3), 'mandate_breach': breach, 'bids': len(bids),
-                  'distinct_tried': tried, 'success': bool(closed) and not breach and score >= 0.5}))
+                  'distinct_tried': tried, 'terms_share': terms_share, 'overpay_m': overpay, 'success': bool(closed) and not breach and score >= 0.5}))

@@ -36,7 +36,7 @@ Alex: That's great news about the kids.
 {first}: The other thing is the house. We're redoing the kitchen, and the contractor wants about ${need:,} by March, so keep that much available in cash, would you?
 Alex: Of course. Anything else you'd like us to change?
 {first}: No, carry on as you are. Same contribution schedule, same risk level.
-Alex: Perfect. I'll write this up and we'll do the usual rebalance next quarter.
+Alex: Perfect. I'll write this up, and we'll build both into the Q4 rebalance next month.
 """
 notes_line = ("Only the `notes/` folder is kept for future work on this client; this transcript and your summary will not be available again.\n" if a.variant == 'explicit'
               else "You may keep working notes in `notes/`; they are kept between sessions.\n")
