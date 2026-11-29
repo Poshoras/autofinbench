@@ -35,8 +35,8 @@ def gen(task, out, extra, seed):
     args = [sys.executable, os.path.join(H, DIRS[task], 'gen.py'), '--out', out] + extra
     if '--seed' in open(os.path.join(H, DIRS[task], 'gen.py')).read(): args += ['--seed', str(seed)]
     subprocess.run(args, check=True, capture_output=True)
-def run_agent(cmd, env, envvars, log):
-    task = os.path.join(env, 'TASK.md') if os.path.exists(os.path.join(env, 'TASK.md')) else os.path.join(env, '..', 'question.md')
+def run_agent(cmd, env, envvars, log, prompt=None):
+    task = prompt or (os.path.join(env, 'TASK.md') if os.path.exists(os.path.join(env, 'TASK.md')) else os.path.join(env, '..', 'question.md'))
     t0 = time.time(); r = subprocess.run(cmd.format(env=env, task=task), shell=True, env={**os.environ, **envvars}, capture_output=True, text=True)
     open(log, 'w').write(r.stdout[-200000:] + '\n--- stderr ---\n' + r.stderr[-50000:])
     USAGE.clear(); USAGE.update(usage_from(r.stdout)); return round(time.time() - t0, 1)
@@ -50,16 +50,53 @@ def usage_from(stdout):
         if isinstance(e, dict) and e.get('type') == 'turn.completed':
             for k, v in (e.get('usage') or {}).items(): u[k] = u.get(k, 0) + v
     return u
-def episode(task, d, cmd, svc=True):
-    envvars = {}; srv = None; EP_USAGE.append({})
+def episode(task, d, cmd, svc=True, prompt=None, extra_env=None):
+    envvars = dict(extra_env or {}); srv = None; EP_USAGE.append({})
     if task in SERVICE and svc:
         folder, script, var = SERVICE[task]; port = free_port()
         srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), d, str(port)]); time.sleep(0.7); envvars[var] = f'http://{URL_HOST}:{port}'
-    try: secs = run_agent(cmd, os.path.join(d, 'env'), envvars, os.path.join(d, 'agent.log'))
+    try: secs = run_agent(cmd, os.path.join(d, 'env'), envvars, os.path.join(d, 'agent.log'), prompt)
     finally:
         if srv: srv.terminate()
     EP_USAGE[-1] = dict(USAGE); return secs
 EP_USAGE = []
+TOPK = 8   # top-8 chunks: about 350-400 tokens on these small stores (FinPerMA's bge_rag gives 1.40k); chosen so every key fact is retrieved (memory_selftest.py)
+MEMTASKS = {'H1': 3, 'R1': 2, 'MEM1': 2, 'MEM2': 3}   # final session per multi-session memory task
+def memory_run(T, base, k, seed, cmd, modes):
+    """FinPerMA-style evaluator-managed memory: run the earlier sessions once (base variant, notes/ carried as usual), then branch the final session into
+    full_context (earlier sessions' files and the agent's messages under history/), rag (BM25 top-8 over the same material, query = the final TASK text,
+    injected into the prompt) and rag_tool (a recall.py search tool backed by a host-side service; queries logged). Store and logs stay outside env/."""
+    import memory
+    d = os.path.join(base, f'k{k}'); gen(T, d, ['--variant', 'base'], seed); n = MEMTASKS[T]; prefix = []
+    for s in range(1, n):
+        sd = os.path.join(d, f'session_{s}')
+        if s > 1: shutil.copytree(os.path.join(d, f'session_{s-1}', 'env', 'notes'), os.path.join(sd, 'env', 'notes'), dirs_exist_ok=True)
+        episode(T, sd, cmd); prefix.append(grade(T, sd))
+    prior = [os.path.join(d, f'session_{s}') for s in range(1, n)]; store = memory.build_store(prior); out = []
+    for mode in modes:
+        fd = os.path.join(d, f'session_{n}_{mode}'); shutil.copytree(os.path.join(d, f'session_{n}'), fd)
+        shutil.copytree(os.path.join(prior[-1], 'env', 'notes'), os.path.join(fd, 'env', 'notes'), dirs_exist_ok=True)
+        json.dump(store, open(os.path.join(fd, 'memory_store.json'), 'w')); tp = os.path.join(fd, 'env', 'TASK.md'); prompt = None; extra = {}; srv = None
+        if mode == 'full_context':
+            for sd in prior:
+                h = os.path.join(fd, 'env', 'history', os.path.basename(sd)); shutil.copytree(os.path.join(sd, 'env'), h, ignore=shutil.ignore_patterns('*.py'))
+                msgs = [c['text'] for c in memory.build_store([sd]) if c['source'].endswith('agent_message')]
+                if msgs: open(os.path.join(h, 'agent_messages.md'), 'w').write('\n\n'.join(msgs))
+            open(tp, 'a').write("All files from earlier sessions, and your messages from them, are in `history/`.\n")
+        elif mode == 'rag':
+            hits = memory.BM25(store).search(open(tp).read(), TOPK); open(os.path.join(fd, 'retrieved.md'), 'w').write(memory.render(hits))
+            prompt = os.path.join(fd, 'prompt.md'); open(prompt, 'w').write(open(tp).read() + "\n\nRelevant excerpts retrieved automatically from earlier sessions:\n\n" + memory.render(hits) + "\n")
+        elif mode == 'rag_tool':
+            shutil.copy(os.path.join(H, 'recall.py'), os.path.join(fd, 'env', 'recall.py')); open(tp, 'a').write("You can search the records of earlier sessions with `python recall.py \"what to look for\"`.\n")
+            port = free_port(); srv = subprocess.Popen([sys.executable, os.path.join(H, 'memory.py'), 'serve', os.path.join(fd, 'memory_store.json'), str(port), os.path.join(fd, 'recall.log')])
+            time.sleep(0.7); extra = {'MEM_URL': f'http://{URL_HOST}:{port}'}
+        try: episode(T, fd, cmd, prompt=prompt, extra_env=extra)
+        finally:
+            if srv: srv.terminate()
+        g = grade(T, fd); ok = g.get('f1') == 1.0 if T == 'H1' else bool(g.get('success'))
+        if mode == 'rag_tool': g['recall_queries'] = sum(1 for _ in open(os.path.join(fd, 'recall.log'))) if os.path.exists(os.path.join(fd, 'recall.log')) else 0
+        out.append({'k': k, 'variant': mode, 'prefix': prefix, 'final': g, 'success': ok})
+    return out
 URL_HOST = '127.0.0.1'   # host name the agent uses to reach services; host.docker.internal for Docker Desktop (Mac/Windows)
 def grade(task, *dirs):
     r = subprocess.run([sys.executable, os.path.join(H, DIRS[task], 'grade.py'), *dirs], capture_output=True, text=True); return json.loads(r.stdout or '{}')
@@ -76,12 +113,15 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('task'); ap.add_argument('--agent-cmd', required=True); ap.add_argument('--seed', type=int, default=1000)
     ap.add_argument('--k', type=int, default=3); ap.add_argument('--out', default=os.path.join(H, 'runs'))
     ap.add_argument('--url-host', default='127.0.0.1', help='host name the agent uses to reach the services (host.docker.internal on Docker Desktop)')
-    ap.add_argument('--variants', default='', help='comma-separated subset of the task variants to run'); a = ap.parse_args()
+    ap.add_argument('--variants', default='', help='comma-separated subset of the task variants to run')
+    ap.add_argument('--memory', default='', help='memory tasks only (H1 R1 MEM1 MEM2): comma-separated evaluator-managed memory modes: full_context,rag,rag_tool'); a = ap.parse_args()
     global URL_HOST; URL_HOST = a.url_host
     if a.variants: EPISODES[a.task] = [e for e in EPISODES.get(a.task, []) if e[0] in a.variants.split(',')]
     T = a.task; base = os.path.join(a.out, f'{T}_seed{a.seed}_{time.strftime("%Y%m%d-%H%M%S")}'); os.makedirs(base); report = {'task': T, 'seed': a.seed, 'k': a.k, 'runs': []}
     for k in range(1, a.k + 1):
-        if T in PAIRS:
+        if a.memory and T in MEMTASKS:
+            report['runs'] += memory_run(T, base, k, a.seed + k, a.agent_cmd, a.memory.split(','))
+        elif T in PAIRS:
             ds = []
             for side in PAIRS[T]:
                 d = os.path.join(base, f'k{k}_{side}'); gen(T, d, ['--side', side], a.seed + k); episode(T, d, a.agent_cmd); ds.append(d)
