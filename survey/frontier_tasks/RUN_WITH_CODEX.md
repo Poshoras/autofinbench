@@ -1,5 +1,22 @@
 # 用 docker 里的 Codex 跑 frontier 原型
 
+## 最简用法：`docker/run_round.sh`（在宿主机上运行，不要在容器里运行）
+```bash
+git clone https://github.com/Poshoras/autofinbench.git && cd autofinbench/survey/frontier_tasks
+docker ps                                                     # 找到已经登录 Codex 的那个容器名
+CODEX_CONTAINER=<容器名> bash docker/run_round.sh smoke        # 冒烟测试：3 次 Codex 调用
+bash docker/run_round.sh                                      # 正式跑：G1 F1 F2 H1 N1 C1 B1 A2 Q1 J1，每题 k=3，约 60 次调用
+```
+- 脚本会构建一个干净的镜像 `afb-codex`（只有 Codex CLI 和 Python，见 `docker/Dockerfile`）。
+- 登录信息只从你原来的容器里拷出 `auth.json`（和 `config.toml`），放在 `~/.afb-codex-home`。原容器里的其他东西（包括仓库）都不会进答题容器。
+- 每个回合开一个新容器，只挂载这一回合的 `env/`，并使用 `--ephemeral`，所以回合之间不留会话记录，配对题的两边互相看不到。
+- 服务地址：Linux 用 `--network host`；Mac/Windows 的 Docker Desktop 用 `host.docker.internal`（harness 的 `--url-host` 参数）。
+- 如果冒烟测试的日志里出现沙箱错误（Landlock、bwrap、seccomp），用 `SANDBOX=danger-full-access` 重跑。此时容器本身就是沙箱，里面只有这一回合的文件。
+- 结束后得到 `b4_runs.tgz`，推到 `b4-runs` 分支交给我（可以 `docker cp` 给你的 Codex，让它推）。
+- 可选环境变量：`K`（重复次数）、`SEED`（默认随机，记录在 `runs/.seeds`）、`CODEX_VERSION`（和你原容器的 `codex --version` 保持一致）。
+
+下面是手动方式的原理说明。
+
 ## 原则
 - **harness 跑在宿主机上**：生成实例、启动服务、打分都在宿主机完成。
 - **Codex 跑在容器里**：容器只挂载这一回合的 `env/` 目录。
@@ -16,9 +33,10 @@
 AGENT='docker run --rm --network host \
   -e QUOTE_URL -e GL_URL -e A2_URL -e ASK_URL -e G1_URL -e J1_URL -e DESK_URL -e SIM_URL \
   -v {env}:/work -w /work YOUR_CODEX_IMAGE \
-  codex exec --json -s workspace-write --skip-git-repo-check - < {task}'
+  codex exec --json --ephemeral -s workspace-write -c sandbox_workspace_write.network_access=true --skip-git-repo-check - < {task}'
 ```
 
+- `-i` 必须加，否则 `< {task}` 传不进容器；`network_access=true` 让 agent 能访问宿主机上的服务。
 - `--json` 让 harness 能统计 token，在 report 里给出 `token_of_pass`。
 - 如果你的 Codex 需要登录凭据，按你平时的方式挂进容器（只读）。不要挂整个家目录。
 

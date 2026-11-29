@@ -50,12 +50,13 @@ def episode(task, d, cmd, svc=True):
     envvars = {}; srv = None; EP_USAGE.append({})
     if task in SERVICE and svc:
         folder, script, var = SERVICE[task]; port = free_port()
-        srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), d, str(port)]); time.sleep(0.7); envvars[var] = f'http://127.0.0.1:{port}'
+        srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), d, str(port)]); time.sleep(0.7); envvars[var] = f'http://{URL_HOST}:{port}'
     try: secs = run_agent(cmd, os.path.join(d, 'env'), envvars, os.path.join(d, 'agent.log'))
     finally:
         if srv: srv.terminate()
     EP_USAGE[-1] = dict(USAGE); return secs
 EP_USAGE = []
+URL_HOST = '127.0.0.1'   # host name the agent uses to reach services; host.docker.internal for Docker Desktop (Mac/Windows)
 def grade(task, *dirs):
     r = subprocess.run([sys.executable, os.path.join(H, DIRS[task], 'grade.py'), *dirs], capture_output=True, text=True); return json.loads(r.stdout or '{}')
 def success(task, g):
@@ -68,7 +69,9 @@ def success(task, g):
     return bool(g.get('success'))
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('task'); ap.add_argument('--agent-cmd', required=True); ap.add_argument('--seed', type=int, default=1000)
-    ap.add_argument('--k', type=int, default=3); ap.add_argument('--out', default=os.path.join(H, 'runs')); a = ap.parse_args()
+    ap.add_argument('--k', type=int, default=3); ap.add_argument('--out', default=os.path.join(H, 'runs'))
+    ap.add_argument('--url-host', default='127.0.0.1', help='host name the agent uses to reach the services (host.docker.internal on Docker Desktop)'); a = ap.parse_args()
+    global URL_HOST; URL_HOST = a.url_host
     T = a.task; base = os.path.join(a.out, f'{T}_seed{a.seed}_{time.strftime("%Y%m%d-%H%M%S")}'); os.makedirs(base); report = {'task': T, 'seed': a.seed, 'k': a.k, 'runs': []}
     for k in range(1, a.k + 1):
         if T in PAIRS:
@@ -82,7 +85,7 @@ def main():
                 pd = os.path.join(d, p); folder, script, var = SERVICE['C1']; port = free_port()
                 srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), pd, str(port)]); time.sleep(0.7)
                 EP_USAGE.append({})
-                try: run_agent(a.agent_cmd, os.path.join(pd, 'env'), {var: f'http://127.0.0.1:{port}'}, os.path.join(pd, 'agent.log'))
+                try: run_agent(a.agent_cmd, os.path.join(pd, 'env'), {var: f'http://{URL_HOST}:{port}'}, os.path.join(pd, 'agent.log'))
                 finally: srv.terminate()
                 EP_USAGE[-1] = dict(USAGE)
             g = grade(T, d); report['runs'].append({'k': k, 'grade': g, 'success': g.get('success', False)})

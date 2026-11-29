@@ -2,3 +2,4 @@
 data/edgar/
 __pycache__/
 .DS_Store
+survey/frontier_tasks/runs/
