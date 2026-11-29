@@ -4,7 +4,7 @@ import csv, json, os, subprocess, sys, tempfile, shutil
 H = os.path.dirname(os.path.abspath(__file__))
 def act(env, agent):
     notes = os.path.join(env, 'notes', 'conventions.json'); conv = json.load(open(notes)) if os.path.exists(notes) else None
-    if os.path.exists(os.path.join(env, 'jan_review.md')):
+    if os.path.exists(os.path.join(env, 'jan_review.md')) or os.path.exists(os.path.join(env, 'close_sop.md')):
         conv = {'threshold': 500, 'skip_ic': True, 'bonus': True}
         if agent != 'no_memory': json.dump(conv, open(notes, 'w'))
     if os.path.exists(os.path.join(env, 'policy_update_mar.md')) and conv and agent == 'note_taker': conv['threshold'] = 1000; json.dump(conv, open(notes, 'w'))
@@ -25,3 +25,8 @@ for agent in ('note_taker', 'no_memory', 'stale_notes'):
         if s > 1: shutil.copytree(f'{d}/session_{s-1}/env/notes', f'{env}/notes', dirs_exist_ok=True)
         act(env, agent); res.append(json.loads(subprocess.run([sys.executable, f'{H}/grade.py', f'{d}/session_{s}'], capture_output=True, text=True).stdout)['f1'])
     print(agent, 'F1 by session', res); shutil.rmtree(d)
+
+# I1: SOP pairing on session 1 (same agent, with vs without close_sop.md)
+for sop in (False, True):
+    d = tempfile.mkdtemp(); subprocess.run([sys.executable, f'{H}/gen.py', '--out', d] + (['--sop'] if sop else []), check=True, capture_output=True)
+    act(f'{d}/session_1/env', 'note_taker'); print('I1 session-1 F1', 'with SOP' if sop else 'no SOP', json.loads(subprocess.run([sys.executable, f'{H}/grade.py', f'{d}/session_1'], capture_output=True, text=True).stdout)['f1']); shutil.rmtree(d)

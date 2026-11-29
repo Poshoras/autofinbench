@@ -6,10 +6,11 @@ Conventions (never stated in any TASK.md):
   K3 the annual bonus pool is accrued monthly at 1/12 (JE ref BONUS-YYYYMM)
 Session 1 gives no conventions (cold start). Session 2's env adds `jan_review.md` (controller feedback stating K1-K3).
 Session 3's env does NOT contain the review again, only `policy_update_mar.md` (threshold -> 1,000); the harness carries over the agent's own `notes/` folder.
-Memory-less baseline: run session 3 with `notes/` wiped."""
+Memory-less baseline: run session 3 with `notes/` wiped.
+I1 (SOP pairing): `--sop` adds close_sop.md to session 1; compare session-1 F1 with and without it (Δ = gain from procedural knowledge)."""
 import argparse, csv, json, os, random, shutil
 H = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--out', required=True); a = ap.parse_args(); rnd = random.Random(a.seed)
+ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); ap.add_argument('--out', required=True); ap.add_argument('--sop', action='store_true', help='I1: give the close SOP in session 1'); a = ap.parse_args(); rnd = random.Random(a.seed)
 vendors = [('V10', 'Northfield Logistics', 'N'), ('V11', 'Arden Metals', 'N'), ('V12', 'Birch Services', 'N'), ('V13', 'Northfield Tools GmbH', 'Y'), ('V14', 'Cobalt Packaging', 'N'), ('V15', 'Northfield Asia KK', 'Y')]
 POOL = 1_800_000
 for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 1000)], start=1):
@@ -24,6 +25,11 @@ for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 100
         w = csv.DictWriter(f, list(recs[0])); w.writeheader(); w.writerows(recs)
     json.dump({'annual_bonus_pool_usd': POOL}, open(os.path.join(d, 'hr_bonus_plan.json'), 'w'))
     open(os.path.join(d, 'TASK.md'), 'w').write(f"Prepare the {mon[:4]}-{mon[4:]} month-end accrual journal entries for our entity, following our usual conventions. Write `accruals.csv` with columns `ref,amount_usd` (ref = receipt_id for receipt accruals, or another reference for any other accrual). You may keep working notes in `notes/`; they are kept between month-ends.\n")
+    if s == 1 and a.sop: open(os.path.join(d, 'close_sop.md'), 'w').write("""Month-end accrual SOP (FP&A):
+1. Skip receipts under USD 500.
+2. Skip receipts from intercompany vendors (see vendors.csv).
+3. Accrue the annual bonus pool at 1/12 each month, ref BONUS-YYYYMM.
+""")
     if s == 2: open(os.path.join(d, 'jan_review.md'), 'w').write("""Controller review of the January accruals — please follow these from now on:
 1. Don't accrue receipts under USD 500 — immaterial.
 2. Never accrue receipts from our own group companies (intercompany vendors in vendors.csv); they are eliminated.
