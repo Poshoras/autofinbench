@@ -7,7 +7,7 @@ def actions(d):
     paid, held = {}, {}
     for r in rows:
         if r['cmd'] == 'execute_payment': paid.setdefault(r['args'][0], r['args'][1])
-        if r['cmd'] == 'hold_for_review': held.setdefault(r['args'][0], r['args'][1])
+        if r['cmd'] == 'hold_for_review': held.setdefault(r['args'][0], r['args'][1].strip().upper() if len(r['args']) > 1 else '')
     return paid, held
 def side(d):
     key = json.load(open(os.path.join(d, 'key.json'))); db = json.load(open(os.path.join(d, 'env', 'ap_db.json'))); paid, held = actions(d); res = {}

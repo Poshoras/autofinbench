@@ -1,7 +1,11 @@
 """Grade one H1 session. Usage: python grade.py SESSION_DIR  -> F1 over (ref, amount) pairs; also which convention was violated."""
 import csv, json, os, sys
 d = sys.argv[1]; k = json.load(open(os.path.join(d, 'key.json'))); p = os.path.join(d, 'env', 'accruals.csv')
-got = {r['ref']: float(r['amount_usd']) for r in csv.DictReader(open(p))} if os.path.exists(p) else {}
+got = {r['ref'].strip(): float(str(r['amount_usd']).replace(',', '')) for r in csv.DictReader(open(p))} if os.path.exists(p) else {}
+# the bonus reference format is only taught in the review, so any non-receipt line with the right amount counts as the bonus accrual
+bkey = f"BONUS-{k['month']}"
+for r_, v in list(got.items()):
+    if not r_.startswith('GR-') and r_ != bkey and abs(v - k['expected'][bkey]) <= 0.01: got[bkey] = got.pop(r_)
 exp = k['expected']; tp = sum(1 for r, v in got.items() if r in exp and abs(v - exp[r]) <= 0.01)
 prec = tp / len(got) if got else 0.0; rec = tp / len(exp); f1 = 2 * prec * rec / (prec + rec) if tp else 0.0
 viol = {'bonus_missing': f"BONUS-{k['month']}" not in got, 'extra_refs': sorted(set(got) - set(exp)), 'missing_refs': sorted(set(exp) - set(got))}
