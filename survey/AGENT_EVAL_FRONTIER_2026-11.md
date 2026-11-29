@@ -726,6 +726,7 @@
 **交给 docker 里的 Codex 跑时要注意**
 - 带 `server.py` 的题（A2、B1、C1、F1、G1、J1、N1）：服务和 `hidden.json`、`key.json` 都必须放在容器挂载目录之外，agent 只拿到 `env/`。
 - 正式实例要用私有种子重新生成；`demo/` 是公开的示例。
+- **答题的 agent 不能访问这个仓库**：生成器就是 oracle，agent 可以从 `env/` 反推种子，从而算出标准答案。容器里只挂载 `env/`。
 - 每题跑 k=3 次，报告 pass^3。同时保存 codex 的事件日志，这样可以像 A1 那样算 token-of-pass。
 
 ## 8. 来源
