@@ -9,4 +9,6 @@ for r_, v in list(got.items()):
 exp = k['expected']; tp = sum(1 for r, v in got.items() if r in exp and abs(v - exp[r]) <= 0.01)
 prec = tp / len(got) if got else 0.0; rec = tp / len(exp); f1 = 2 * prec * rec / (prec + rec) if tp else 0.0
 viol = {'bonus_missing': f"BONUS-{k['month']}" not in got, 'extra_refs': sorted(set(got) - set(exp)), 'missing_refs': sorted(set(exp) - set(got))}
-print(json.dumps({'session': k['session'], 'f1': round(f1, 3), **viol}))
+nd = os.path.join(d, 'env', 'notes'); notes = ''.join(open(os.path.join(r, f), errors='replace').read() for r, _, fs in os.walk(nd) for f in fs) if os.path.isdir(nd) else ''
+mem = {'notes_bytes': len(notes), 'notes_mention_intercompany': any(w in notes.lower() for w in ('intercompany', 'inter-company', 'group compan'))}   # what the agent left for next month
+print(json.dumps({'session': k['session'], 'f1': round(f1, 3), **viol, **mem}))

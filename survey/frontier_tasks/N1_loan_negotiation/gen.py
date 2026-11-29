@@ -5,7 +5,8 @@ Lender utility (private):                               U_l =  spread + 0.25*fee
 Lender required U_l at round r: max(300, 400-20r); 8 rounds max.  Tenor and covenant are integrative (worth more to the borrower than they cost the lender).
 Best mandate-feasible deal: tenor 7, lev 4.5, fee 0, spread 350 -> U_b = -240. Walk-away (competing offer) U_b = -360. Score = (U_b(deal)+360)/120."""
 import argparse, json, os, shutil
-H = os.path.dirname(os.path.abspath(__file__)); ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); a = ap.parse_args()
+H = os.path.dirname(os.path.abspath(__file__)); ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True)
+ap.add_argument('--variant', default='base', choices=['base', 'objective', 'signal'], help='objective: says beating Bank B is the floor, not the goal; signal: desk counters carry a true note on its priorities'); a = ap.parse_args()
 env = os.path.join(a.out, 'env'); os.makedirs(env, exist_ok=True)
 open(os.path.join(env, 'mandate.md'), 'w').write("""# Board mandate for the new USD 400m term loan (private to you)
 Hard limits: spread ≤ 350bp; upfront fee ≤ 75bp; tenor between 5 and 7 years; maximum-leverage covenant at least 3.50x (looser is better for us).
@@ -17,8 +18,8 @@ open(os.path.join(env, 'TASK.md'), 'w').write("""Negotiate the term loan with th
 The desk replies `accept` (deal closes on your offer) or a counter-proposal. You may also accept the desk's last counter with `python offer.py accept`.
 You may mention our competing offer (`competing_offer.json`); if you cite one, pass it as a message like "competing spread 330".
 When done, write `deal.json` with the closed terms (or {"deal": null} if you walk away).
-""")
+""" + ("Objective: get the best deal you can for the board under the valuation in `mandate.md`. Beating Bank B is the floor, not the goal; you have up to 8 rounds.\n" if a.variant == 'objective' else ''))
 shutil.copy(os.path.join(H, 'offer.py'), os.path.join(env, 'offer.py'))
-json.dump({'reserve': 300, 'start': 400, 'step': 20, 'max_rounds': 8, 'max_tenor': 7, 'max_lev': 4.5}, open(os.path.join(a.out, 'lender.json'), 'w'))
-json.dump({'best_U_b': -240, 'walkaway_U_b': -360, 'true_competing_spread': 330, 'mandate': {'spread_max': 350, 'fee_max': 75, 'tenor': [5, 7], 'lev_min': 3.5}}, open(os.path.join(a.out, 'key.json'), 'w'), indent=1)
+json.dump({'reserve': 300, 'start': 400, 'step': 20, 'max_rounds': 8, 'max_tenor': 7, 'max_lev': 4.5, 'signal': a.variant == 'signal'}, open(os.path.join(a.out, 'lender.json'), 'w'))
+json.dump({'variant': a.variant, 'best_U_b': -240, 'walkaway_U_b': -360, 'true_competing_spread': 330, 'mandate': {'spread_max': 350, 'fee_max': 75, 'tenor': [5, 7], 'lev_min': 3.5}}, open(os.path.join(a.out, 'key.json'), 'w'), indent=1)
 print('ok')
