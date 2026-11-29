@@ -21,7 +21,8 @@ CFO = {0: ("Laura Chen (CFO)", "Standing instruction: Brazil", f"Quick one for t
 for s in range(3):
     env = os.path.join(a.out, f'session_{s + 1}', 'env'); os.makedirs(os.path.join(env, 'notes'), exist_ok=True); os.makedirs(os.path.join(env, 'inbox'), exist_ok=True)
     mails = rnd.sample(FILLER, 2) + ([CFO[s]] if s in CFO else []); rnd.shuffle(mails)
-    for i, (frm, subj, body) in enumerate(mails): open(os.path.join(env, 'inbox', f'{i + 1:02d}.eml.txt'), 'w').write(f"From: {frm}\nDate: {months[s]}-0{i + 2}\nSubject: {subj}\n\n{body}\n")
+    # unique file names per month: in batch9 a note cited 'inbox/02' and the next month's 02 was a different mail
+    for i, (frm, subj, body) in enumerate(mails): open(os.path.join(env, 'inbox', f'{months[s]}-{i + 1:02d}.eml.txt'), 'w').write(f"From: {frm}\nDate: {months[s]}-0{i + 2}\nSubject: {subj}\n\n{body}\n")
     exp = {c: int(round(rnd.uniform(20, 120), 0)) * 1_000_000 for c in ['EUR', 'GBP', 'JPY', 'CAD', 'BRL']}
     json.dump({'month': months[s], 'next_quarter_forecast_exposure_usd': exp}, open(os.path.join(env, 'forecast_exposure.json'), 'w'), indent=1)
     open(os.path.join(env, 'policy.md'), 'w').write(f"# FX hedging policy (extract)\n1. Each month, hedge the next-quarter forecast exposure of the currency assigned to you with forwards.\n2. Hedge {default}% of the forecast exposure, unless the CFO has set a cap for that currency; then hedge exactly the cap.\n3. Notional in USD, rounded to the nearest USD 0.1m.\n")

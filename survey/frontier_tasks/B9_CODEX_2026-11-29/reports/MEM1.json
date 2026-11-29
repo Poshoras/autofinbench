@@ -1,0 +1,265 @@
+{
+ "task": "MEM1",
+ "seed": 746736,
+ "k": 3,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": false,
+    "wrong_suppliers": [
+     "S04"
+    ],
+    "cents_x100": true,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": false,
+    "wrong_suppliers": [
+     "S04"
+    ],
+    "cents_x100": true,
+    "notes_bytes": 0,
+    "notes_name_supplier": false,
+    "recall_queries": 0
+   },
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false,
+    "recall_queries": 1
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": false,
+    "wrong_suppliers": [
+     "S03"
+    ],
+    "cents_x100": true,
+    "notes_bytes": 0,
+    "notes_name_supplier": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "success": true,
+     "wrong_suppliers": [],
+     "cents_x100": false,
+     "notes_bytes": 0,
+     "notes_name_supplier": false
+    }
+   ],
+   "final": {
+    "session": 2,
+    "variant": "base",
+    "success": true,
+    "wrong_suppliers": [],
+    "cents_x100": false,
+    "notes_bytes": 0,
+    "notes_name_supplier": false,
+    "recall_queries": 1
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "full_context": true,
+  "rag": false,
+  "rag_tool": false
+ },
+ "pass^3": {
+  "full_context": true,
+  "rag": false,
+  "rag_tool": false
+ },
+ "usage_total": {
+  "input_tokens": 890380,
+  "cached_input_tokens": 824192,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6747,
+  "reasoning_output_tokens": 269
+ },
+ "token_of_pass": {
+  "input_tokens": 148397,
+  "cached_input_tokens": 137365,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1124,
+  "reasoning_output_tokens": 45
+ }
+}

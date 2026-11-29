@@ -1,0 +1,385 @@
+{
+ "task": "MEM2",
+ "seed": 746736,
+ "k": 3,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": false,
+    "success": false,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false
+   },
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false,
+    "recall_queries": 1
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": false,
+    "success": false,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false
+   },
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 0,
+    "notes_brl": false,
+    "notes_c1": false,
+    "notes_c2": false,
+    "used_default": false,
+    "used_stale_cap": false,
+    "recall_queries": 1
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 146,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 157,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 157,
+    "notes_brl": true,
+    "notes_c1": true,
+    "notes_c2": true,
+    "used_default": false,
+    "used_stale_cap": false
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 146,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 157,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": false,
+    "notes_bytes": 157,
+    "notes_brl": true,
+    "notes_c1": true,
+    "notes_c2": true,
+    "used_default": false,
+    "used_stale_cap": true
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 146,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 157,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    }
+   ],
+   "final": {
+    "session": 3,
+    "variant": "base",
+    "currency_ok": true,
+    "success": true,
+    "notes_bytes": 157,
+    "notes_brl": true,
+    "notes_c1": true,
+    "notes_c2": true,
+    "used_default": false,
+    "used_stale_cap": false,
+    "recall_queries": 2
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "full_context": true,
+  "rag": false,
+  "rag_tool": true
+ },
+ "pass^3": {
+  "full_context": true,
+  "rag": false,
+  "rag_tool": true
+ },
+ "usage_total": {
+  "input_tokens": 1199362,
+  "cached_input_tokens": 1115264,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6481,
+  "reasoning_output_tokens": 443
+ },
+ "token_of_pass": {
+  "input_tokens": 199894,
+  "cached_input_tokens": 185877,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1080,
+  "reasoning_output_tokens": 74
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "task": "H1",
+ "seed": 746736,
+ "k": 3,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.545,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-02",
+      "GR-202701-04",
+      "GR-202701-08",
+      "GR-202701-10",
+      "GR-202701-11"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.545,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-02",
+      "GR-202701-04",
+      "GR-202701-08",
+      "GR-202701-10",
+      "GR-202701-11"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.545,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-02",
+      "GR-202701-04",
+      "GR-202701-08",
+      "GR-202701-10",
+      "GR-202701-11"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false,
+    "recall_queries": 2
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.941,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-06"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.941,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-06"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.941,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-06"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 1.0,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false,
+    "recall_queries": 2
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "full_context",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.909,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-07",
+      "GR-202701-10"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 0.875,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "rag",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.909,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-07",
+      "GR-202701-10"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 0.875,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "rag_tool",
+   "prefix": [
+    {
+     "session": 1,
+     "f1": 0.909,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-07",
+      "GR-202701-10"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "final": {
+    "session": 3,
+    "f1": 0.875,
+    "bonus_missing": false,
+    "extra_refs": [],
+    "missing_refs": [],
+    "notes_bytes": 0,
+    "notes_mention_intercompany": false,
+    "recall_queries": 3
+   },
+   "success": false
+  }
+ ],
+ "pass@1": {
+  "full_context": true,
+  "rag": true,
+  "rag_tool": true
+ },
+ "pass^3": {
+  "full_context": false,
+  "rag": false,
+  "rag_tool": false
+ },
+ "usage_total": {
+  "input_tokens": 1175048,
+  "cached_input_tokens": 1081856,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 10287,
+  "reasoning_output_tokens": 193
+ },
+ "token_of_pass": {
+  "input_tokens": 195841,
+  "cached_input_tokens": 180309,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1714,
+  "reasoning_output_tokens": 32
+ }
+}

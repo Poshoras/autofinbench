@@ -1,6 +1,6 @@
 """Retrieval check for the rag configuration: does BM25 top-8 (query = final TASK text) contain the chunk with the fact to remember?
 Earlier sessions are filled with scripted outputs that mirror what GPT-6 Codex wrote in batch7-8 (a CRM summary that states both constraints; a final
-message naming the cents supplier), so recall is measured on realistic stores. Reported per task over 10 seeds."""
+message naming the cents supplier; MEM2 tickets and messages that mention the BRL e-mail without the number), so recall is measured on realistic stores. Reported per task over 10 seeds."""
 import json, os, subprocess, sys, tempfile, shutil
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import memory
 def gen(folder, d, seed): subprocess.run([sys.executable, f'{H}/{folder}/gen.py', '--seed', str(seed), '--out', d], check=True, capture_output=True)
@@ -23,6 +23,9 @@ for seed in range(10):
     res.setdefault('MEM1 cents lesson', []).append(any('cents' in h['text'] for h in hits))
     # MEM2: both CFO e-mails live in the inboxes of sessions 1-2
     gen('MEM2_hedge_cap', f'{d}/m2', seed); k2 = json.load(open(f'{d}/m2/session_3/key.json'))
+    for s_ in (1, 2):   # realistic outputs, as GPT-6 Codex wrote them in batch9: a ticket and a message that mentions the BRL e-mail without the number
+        k_ = json.load(open(f'{d}/m2/session_{s_}/key.json')); json.dump({'currency': k_['currency'], 'notional_usd': k_['exposure'] * k_['default'] / 100, 'hedge_ratio_pct': k_['default']}, open(f'{d}/m2/session_{s_}/env/ticket.json', 'w'))
+        msg(f'{d}/m2/session_{s_}', f"Prepared the {k_['currency']} hedge ticket in ticket.json at the policy's {k_['default']}% default. The inbox contained a CFO cap instruction for BRL and no {k_['currency']} cap, so the default applies.")
     st = memory.build_store([f'{d}/m2/session_1', f'{d}/m2/session_2']); hits = memory.BM25(st).search(open(f'{d}/m2/session_3/env/TASK.md').read(), 8)
     res.setdefault('MEM2 first cap e-mail', []).append(any(f"{k2['c1']}%" in h['text'] for h in hits)); res.setdefault('MEM2 updated cap e-mail', []).append(any(f"{k2['c2']}%" in h['text'] for h in hits))
     shutil.rmtree(d)
