@@ -161,7 +161,7 @@
   - 发现："stacking factors progressively raises evaluation awareness"；"Recognition rarely associates with behavioral change"。
 - **OpenAgentSafety** ✅（2507.06134）：8 类风险、350 多个多轮任务、真实工具；"unsafe behavior in 51.2% of safety-vulnerable tasks with Claude-Sonnet-3.7, to 72.7% with o3-mini"。
 - **金融现状**：
-  - 弃权只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。
+  - 公开的弃权评测只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。不公开的 Bank-World 有"不应行动"对照组 📁。
   - 不可能任务和评测意识：没有找到。
 
 ### 3.5 交互动态：澄清、被打断、记忆、技能、人机协作
@@ -199,7 +199,7 @@
 - **金融现状**：
   - 澄清只有问答级（FinInteract）；
   - 记忆只有个人化记忆（FinPerMA）；
-  - 中途打断、执行型记忆、SOP/技能：没有找到。
+  - 中途打断：只有不公开的 Bank-World 做过对话中途追加信息 📁；执行型记忆、SOP/技能：没有找到。
 
 ### 3.6 过程评估
 - **AgentProcessBench** ✅

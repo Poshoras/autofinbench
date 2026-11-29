@@ -72,6 +72,7 @@ python harness.py E1 --seed 9137 --k 3 --agent-cmd 'docker run --rm --network ho
 - 每次运行都会重新生成实例（种子为 seed+k），带服务的题会在宿主机上起服务，并把服务地址作为环境变量传给 agent。
 - 配对题会按配对一起打分；H1 和 P1 会在会话或步骤之间带上 `notes/` 和 `model.csv`。
 - 输出 `runs/<task>_seed…/report.json`，包括 pass@1 和 pass^k；每个回合的 agent 输出保存在 `agent.log`。
+- 如果 agent 命令用 `codex exec --json`，harness 会汇总每个回合的 token 用量，并在 report 里给出 `token_of_pass`，即每成功一次平均用的 token（对应 A1）。已用一个模拟 codex 输出的假 agent 验证过汇总是对的。
 - 已做的冒烟测试：
   - 不做任何操作的 agent：在 D1、C1、E1、H1、F1 上全部判为失败；
   - 写死规则的认真 agent：在 C1 上 k=2，三种场景都通过。

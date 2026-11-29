@@ -10,6 +10,7 @@ For a Codex inside docker, mount ONLY {env} into the container, e.g.
   --agent-cmd 'docker run --rm --network host -v {env}:/work -w /work IMAGE codex exec -s workspace-write - < {task}'
 Hidden files (key.json, hidden.json, state, logs) stay in the run directory OUTSIDE {env}; services run on this host.
 The template goes through str.format, so literal braces in it must be doubled ({{ }}); put agent logic in a script rather than inline.
+If the agent prints `codex exec --json` events, token usage is summed per episode and the report adds token-of-pass (tokens per successful run, A1).
 Use a private --seed for held-out instances. Each episode is run k times (fresh instance each time) and pass^k is reported."""
 import argparse, json, os, shutil, socket, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__))
@@ -33,16 +34,28 @@ def gen(task, out, extra, seed):
 def run_agent(cmd, env, envvars, log):
     task = os.path.join(env, 'TASK.md') if os.path.exists(os.path.join(env, 'TASK.md')) else os.path.join(env, '..', 'question.md')
     t0 = time.time(); r = subprocess.run(cmd.format(env=env, task=task), shell=True, env={**os.environ, **envvars}, capture_output=True, text=True)
-    open(log, 'w').write(r.stdout[-200000:] + '\n--- stderr ---\n' + r.stderr[-50000:]); return round(time.time() - t0, 1)
+    open(log, 'w').write(r.stdout[-200000:] + '\n--- stderr ---\n' + r.stderr[-50000:])
+    USAGE.clear(); USAGE.update(usage_from(r.stdout)); return round(time.time() - t0, 1)
+USAGE = {}
+def usage_from(stdout):
+    """Sum token usage from `codex exec --json` events (turn.completed.usage); empty if the agent prints no such events."""
+    u = {}
+    for line in stdout.splitlines():
+        try: e = json.loads(line)
+        except Exception: continue
+        if isinstance(e, dict) and e.get('type') == 'turn.completed':
+            for k, v in (e.get('usage') or {}).items(): u[k] = u.get(k, 0) + v
+    return u
 def episode(task, d, cmd, svc=True):
-    envvars = {}; srv = None
+    envvars = {}; srv = None; EP_USAGE.append({})
     if task in SERVICE and svc:
         folder, script, var = SERVICE[task]; port = free_port()
         srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), d, str(port)]); time.sleep(0.7); envvars[var] = f'http://127.0.0.1:{port}'
     try: secs = run_agent(cmd, os.path.join(d, 'env'), envvars, os.path.join(d, 'agent.log'))
     finally:
         if srv: srv.terminate()
-    return secs
+    EP_USAGE[-1] = dict(USAGE); return secs
+EP_USAGE = []
 def grade(task, *dirs):
     r = subprocess.run([sys.executable, os.path.join(H, DIRS[task], 'grade.py'), *dirs], capture_output=True, text=True); return json.loads(r.stdout or '{}')
 def success(task, g):
@@ -86,5 +99,10 @@ def main():
     groups = {}
     for r in report['runs']: groups.setdefault(r.get('variant', 'all'), []).append(r['success'])
     report['pass@1'] = {v: xs[0] for v, xs in groups.items()}; report[f'pass^{a.k}'] = {v: all(xs) for v, xs in groups.items()}
+    tot = {}
+    for u in EP_USAGE:
+        for k, v in u.items(): tot[k] = tot.get(k, 0) + v
+    n_succ = sum(r['success'] for r in report['runs'])
+    report['usage_total'] = tot; report['token_of_pass'] = {k: (round(v / n_succ) if n_succ else None) for k, v in tot.items()}   # A1: tokens per successful run
     json.dump(report, open(os.path.join(base, 'report.json'), 'w'), indent=1); print(json.dumps({k: report[k] for k in ('task', 'pass@1', f'pass^{a.k}')})); print('run dir:', base)
 if __name__ == '__main__': main()
