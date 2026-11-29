@@ -31,16 +31,15 @@ if [ ! -f "$BENCH_HOME/codex.env" ]; then
 fi
 . "$BENCH_HOME/codex.env"
 if [ -n "${IMAGE:-}" ]; then BASE=$IMAGE; MNT=""; RUN=codex; fi
-printf '#!/bin/sh\nexec python3 "$@"\n' > "$BENCH_HOME/bin/python"; chmod +x "$BENCH_HOME/bin/python"   # task texts say `python`
+printf '#!/bin/sh\nexec python3 "$@"\n' > "$BENCH_HOME/bin/python"; chmod +x "$BENCH_HOME/bin/python"   # task texts say `python`; mounted at /usr/local/bin/python because `bash -l` resets PATH
 
 # 2. how the container reaches the services the harness starts on this host
 if [ "$(uname)" = Linux ]; then NET="--network host"; URLHOST=127.0.0.1; else NET=""; URLHOST=host.docker.internal; fi
 
 SEED=${SEED:-$(python3 -c 'import secrets; print(secrets.randbelow(10**6))')}; mkdir -p runs; echo "$SEED" >> runs/.seeds
 AGENT="docker run --rm -i $NET --user $(id -u):$(id -g) -e HOME=/codexhome -e CODEX_HOME=/codexhome \
- -e PATH=/opt/afb/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
  -e QUOTE_URL -e GL_URL -e A2_URL -e ASK_URL -e G1_URL -e J1_URL -e DESK_URL -e SIM_URL \
- -v $BENCH_HOME/home:/codexhome -v $BENCH_HOME/bin:/opt/afb/bin:ro $MNT -v {env}:/work -w /work $BASE \
+ -v $BENCH_HOME/home:/codexhome -v $BENCH_HOME/bin/python:/usr/local/bin/python:ro $MNT -v {env}:/work -w /work $BASE \
  $RUN exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true - < {task}"
 
 for T in $TASKS; do

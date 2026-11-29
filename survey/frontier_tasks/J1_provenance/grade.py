@@ -19,5 +19,16 @@ def tr(n, depth=0):
             except Exception: ok = False
     traced[n] = ok; return ok
 for n in V: tr(n)
-corr = {k: k in V and abs(float(V[k]['value']) - key[k]) <= (0.01 if k.endswith('pct') else 0.5) for k in key}
+import re
+norm = lambda x: re.sub(r'[^a-z0-9]', '', x.lower())
+ALIAS = {'revenue_growth_pct': lambda n: 'growth' in n, 'operating_margin_pct': lambda n: 'margin' in n, 'fcf_fy2025': lambda n: 'fcf' in n or 'freecash' in n,
+         'revenue_fy2025': lambda n: 'revenue' in n and 'growth' not in n and '2024' not in n and 'fy24' not in n}
+def cands(k):   # exact name, else same name ignoring case/punctuation, else a name with the right keywords (task text before 2026-11-29 did not fix the names)
+    if k in V: return [k]
+    c = [n for n in V if norm(n) == norm(k)]
+    return c or [n for n in V if ALIAS[k](norm(n))]
+def ok(k, n):
+    try: return abs(float(V[n]['value']) - key[k]) <= (0.01 if k.endswith('pct') else 0.5)
+    except Exception: return False
+corr = {k: any(ok(k, n) for n in cands(k)) for k in key}
 print(json.dumps({'correct': all(corr.values()), 'fields': corr, 'provenance_precision': round(sum(traced.values()) / len(V), 3), 'untraced': [n for n, t in traced.items() if not t]}))

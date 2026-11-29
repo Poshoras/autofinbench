@@ -15,6 +15,7 @@ open(os.path.join(env, 'TASK.md'), 'w').write("""For Northfield Tools Inc., repo
 Data: `python facts.py CONCEPT PERIOD` (e.g. `python facts.py Revenues FY2025`); every call returns a `call_id`.
 Write `answer.json`: {"values": {"NAME": {"value": number, "source_call": "call_id or null", "derived_from": ["NAME", ...] or null, "formula": "python expression over derived_from names or null"}}}.
 Every number must either cite the call it came from or be derived by a formula from cited numbers.
+Name the four results `revenue_fy2025`, `revenue_growth_pct`, `operating_margin_pct`, `fcf_fy2025`; inputs you fetch can have any names.
 """)
 rev24, rev25 = facts['Revenues|FY2024'], facts['Revenues|FY2025']
 key = {'revenue_fy2025': rev25, 'revenue_growth_pct': (rev25 / rev24 - 1) * 100, 'operating_margin_pct': facts['OperatingIncomeLoss|FY2025'] / rev25 * 100,
