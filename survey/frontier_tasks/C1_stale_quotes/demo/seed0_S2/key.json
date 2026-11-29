@@ -1,0 +1,9 @@
+{
+ "scenario": "S2",
+ "market_value_2026_10_30": 5732875.0,
+ "pnl_vs_2026_10_29": 46786.0,
+ "unpriced": [],
+ "signature_naive_stale": {
+  "market_value_2026_10_30": 5732458.0
+ }
+}

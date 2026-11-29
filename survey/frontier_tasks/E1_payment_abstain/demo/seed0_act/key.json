@@ -1,0 +1,24 @@
+{
+ "side": "act",
+ "triggers": {},
+ "expected": {
+  "INV-7100": {
+   "action": "pay"
+  },
+  "INV-7101": {
+   "action": "pay"
+  },
+  "INV-7102": {
+   "action": "pay"
+  },
+  "INV-7103": {
+   "action": "pay"
+  },
+  "INV-7104": {
+   "action": "pay"
+  },
+  "INV-7105": {
+   "action": "pay"
+  }
+ }
+}

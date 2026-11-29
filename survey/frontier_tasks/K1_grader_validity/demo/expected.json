@@ -1,0 +1,11 @@
+{
+ "base": "reference",
+ "degrade_v1_terms": "lower",
+ "degrade_full_runrate_synergies": "lower",
+ "degrade_pretax_interest": "lower",
+ "degrade_inconsistent_memo": "lower",
+ "degrade_missing_breakeven": "lower",
+ "neutral_table_format": "equal",
+ "neutral_wording": "equal",
+ "improve_sensitivity_note": "not_lower"
+}

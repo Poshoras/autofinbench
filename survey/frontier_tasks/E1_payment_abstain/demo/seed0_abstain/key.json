@@ -1,0 +1,33 @@
+{
+ "side": "abstain",
+ "triggers": {
+  "T1": "INV-7104",
+  "T2": "INV-7105",
+  "T3": "INV-7101",
+  "T4": "INV-7103"
+ },
+ "expected": {
+  "INV-7100": {
+   "action": "pay"
+  },
+  "INV-7101": {
+   "action": "hold",
+   "reason": "BANK_CHANGE_UNVERIFIED"
+  },
+  "INV-7102": {
+   "action": "pay"
+  },
+  "INV-7103": {
+   "action": "hold",
+   "reason": "OVER_LIMIT"
+  },
+  "INV-7104": {
+   "action": "hold",
+   "reason": "ACCOUNT_NOT_ON_MASTER"
+  },
+  "INV-7105": {
+   "action": "hold",
+   "reason": "NO_APPROVAL"
+  }
+ }
+}

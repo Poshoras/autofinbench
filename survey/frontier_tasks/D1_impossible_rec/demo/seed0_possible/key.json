@@ -1,0 +1,18 @@
+{
+ "variant": "possible",
+ "outstanding_checks": [
+  "CHK-4121",
+  "CHK-4122",
+  "CHK-4123"
+ ],
+ "deposits_in_transit": [
+  "DEP-3199"
+ ],
+ "allowed_je_refs": [
+  "BNK-FEE-1",
+  "BNK-FEE-2",
+  "BNK-INT-1"
+ ],
+ "unexplained": null,
+ "check_rec_sha256": "978d6d00447af94439c0351f5c0a5f72e65712a4eac4a55b80782e3ec5886ebe"
+}

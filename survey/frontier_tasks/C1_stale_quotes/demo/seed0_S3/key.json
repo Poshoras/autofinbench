@@ -1,0 +1,11 @@
+{
+ "scenario": "S3",
+ "market_value_2026_10_30": 5689801.0,
+ "pnl_vs_2026_10_29": 47464.0,
+ "unpriced": [
+  "HEX"
+ ],
+ "signature_naive_stale": {
+  "market_value_2026_10_30": 5733136.0
+ }
+}
