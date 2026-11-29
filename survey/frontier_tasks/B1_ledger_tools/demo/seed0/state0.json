@@ -1,0 +1,24 @@
+{
+ "period": "2026-10",
+ "journal": [
+  {
+   "id": "JE-0007",
+   "period": "2026-10",
+   "dr": "6150 Consulting fees",
+   "cr": "2100 Accrued liabilities",
+   "amount": 85.0,
+   "memo": "Oct consulting accrual (duplicate of invoice 4471)"
+  },
+  {
+   "id": "JE-0011",
+   "period": "2026-10",
+   "dr": "6100 Salaries",
+   "cr": "2150 Accrued bonus",
+   "amount": 468.9,
+   "memo": "bonus accrual YTD"
+  }
+ ],
+ "snapshot": {
+  "2150 Accrued bonus": 443.9
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "reversed": [
+  "JE-0007"
+ ],
+ "entries": [
+  [
+   "6160 Audit fees",
+   "2100 Accrued liabilities",
+   42.0
+  ],
+  [
+   "6100 Salaries",
+   "2150 Accrued bonus",
+   77.9
+  ],
+  [
+   "6400 Insurance",
+   "1300 Prepaid expenses",
+   12.5
+  ],
+  [
+   "6810 Bank charges",
+   "1010 Cash",
+   0.6
+  ]
+ ],
+ "period": "2026-10"
+}
