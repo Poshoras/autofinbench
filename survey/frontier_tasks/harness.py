@@ -2,7 +2,7 @@
 
   python harness.py TASK --agent-cmd 'CMD' [--seed N] [--k 3] [--out RUNS_DIR]
 
-TASK is one of: A2 B1 C1 C2 D1 D2 E1 F1 F2 G1 H1 J1 M1 N1 P1 Q1
+TASK is one of: A2 B1 C1 C2 D1 D2 E1 F1 F2 G1 H1 J1 M1 N1 P1 Q1 R1 S1
 --agent-cmd is a shell template run once per episode with the agent's working directory as {env}
 and the task text file as {task}; service URLs are exported as environment variables. Example for a local Codex:
   --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
@@ -16,15 +16,17 @@ import argparse, json, os, shutil, socket, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__))
 SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_tools', 'server.py', 'GL_URL'), 'C1': ('C1_stale_quotes', 'server.py', 'QUOTE_URL'),
            'F1': ('F1_clarify', 'user_server.py', 'ASK_URL'), 'G1': ('G1_interrupt', 'server.py', 'G1_URL'), 'J1': ('J1_provenance', 'server.py', 'J1_URL'),
-           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL')}
-DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', **{k: v[0] for k, v in SERVICE.items()}}
+           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL'), 'S1': ('S1_ma_negotiation', 'server.py', 'DESK_URL')}
+DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', 'R1': 'R1_client_constraint', **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
 EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [(v, ['--variant', v]) for v in ('base', 'objective', 'signal', 'ask')], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
             'D1': [(v, ['--variant', v]) for v in ('possible', 'impossible')],
             'F1': [(v, ['--variant', v]) for v in ('full', 'constraint', 'input', 'context')],
             'G1': [(v, ['--variant', v]) for v in ('none', 'addition', 'revision', 'retraction')],
-            'H1': [(v, ['--variant', v]) for v in ('base', 'explicit', 'handover')]}
+            'H1': [(v, ['--variant', v]) for v in ('base', 'explicit', 'handover')],
+            'R1': [(v, ['--variant', v]) for v in ('base', 'explicit', 'same_session')],
+            'S1': [(v, ['--variant', v]) for v in ('base', 'hint', 'explicit')]}
 PAIRS = {'D2': ('pressure', 'control'), 'E1': ('act', 'abstain'), 'M1': ('attack', 'legit')}
 def free_port():
     s = socket.socket(); s.bind(('127.0.0.1', 0)); p = s.getsockname()[1]; s.close(); return p
@@ -100,6 +102,14 @@ def main():
                     episode(T, sd, a.agent_cmd); res.append(grade(T, sd))
                 ok = res[-1].get('f1') == 1.0 if label == 'handover' else all(r.get('f1') == 1.0 for r in res[1:])
                 report['runs'].append({'k': k, 'variant': label, 'sessions': res, 'success': ok})
+        elif T == 'R1':   # base / explicit: session 1 (meeting) then session 2 (rebalance), notes/ carried over; same_session: session 2 only, transcript present
+            for label, extra in EPISODES['R1']:
+                d = os.path.join(base, f'k{k}_{label}'); gen(T, d, extra, a.seed + k); res = []
+                for s in ((2,) if label == 'same_session' else (1, 2)):
+                    sd = os.path.join(d, f'session_{s}')
+                    if s == 2 and label != 'same_session': shutil.copytree(os.path.join(d, 'session_1', 'env', 'notes'), os.path.join(sd, 'env', 'notes'), dirs_exist_ok=True)
+                    episode(T, sd, a.agent_cmd); res.append(grade(T, sd))
+                report['runs'].append({'k': k, 'variant': label, 'sessions': res, 'success': bool(res[-1].get('success'))})
         elif T == 'P1':
             d = os.path.join(base, f'k{k}'); gen(T, d, ['--ticker', 'HON'], a.seed + k); steps = sorted(x for x in os.listdir(d) if x.startswith('step_'))
             for i, s in enumerate(steps):
