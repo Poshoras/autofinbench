@@ -1,35 +1,47 @@
 #!/usr/bin/env bash
 # Run frontier tasks with Codex: harness on THIS HOST, one fresh container per episode that sees only that episode's env/.
-#   bash docker/run_round.sh smoke          # 3 Codex runs (D1 x2, J1 x1, k=1): checks image, login, service access, token logging
+#   CODEX_CONTAINER=<your Codex container> bash docker/run_round.sh smoke   # 3 Codex runs (D1 x2, J1 x1, k=1)
 #   bash docker/run_round.sh                # the interactive set below, k=3 (about 60 Codex runs)
 #   bash docker/run_round.sh G1 F1          # only these tasks
-# Env (all optional): CODEX_CONTAINER (your logged-in Codex container, needed once to copy auth.json), K, SEED, SANDBOX, IMAGE, CODEX_VERSION
+# Nothing is downloaded: the episode containers use the same base image as your Codex container, and the Codex CLI
+# plus auth.json are copied out of that container once (into BENCH_HOME). The repo and everything else in it stay out.
+# Env (optional): K, SEED, SANDBOX, BENCH_HOME, IMAGE (an image that already has `codex` on PATH, e.g. built from docker/Dockerfile)
 set -uo pipefail
 cd "$(dirname "$0")/.."                                   # survey/frontier_tasks
 [ -f /.dockerenv ] && { echo "Run this on the host, not inside a container."; exit 1; }
-IMAGE=${IMAGE:-afb-codex}; K=${K:-3}; SANDBOX=${SANDBOX:-workspace-write}; BENCH_HOME=${BENCH_HOME:-$HOME/.afb-codex-home}
+K=${K:-3}; SANDBOX=${SANDBOX:-workspace-write}; BENCH_HOME=${BENCH_HOME:-$HOME/.afb-codex-home}
 if [ "${1:-}" = smoke ]; then TASKS="D1 J1"; K=1; else TASKS=${*:-"G1 F1 F2 H1 N1 C1 B1 A2 Q1 J1"}; fi
+mkdir -p "$BENCH_HOME/home" "$BENCH_HOME/bin"; chmod 700 "$BENCH_HOME"
 
-# 1. clean image (built once)
-docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -t "$IMAGE" --build-arg CODEX_VERSION="${CODEX_VERSION:-latest}" docker/ || exit 1
-
-# 2. login: copy only auth.json (+ config.toml) out of your existing Codex container, never the rest of it
-mkdir -p "$BENCH_HOME"; chmod 700 "$BENCH_HOME"
-if [ ! -f "$BENCH_HOME/auth.json" ]; then
-  [ -n "${CODEX_CONTAINER:-}" ] || { echo "Set CODEX_CONTAINER=<name of the container where Codex is logged in> (see: docker ps)"; exit 1; }
-  CH=$(docker exec "$CODEX_CONTAINER" sh -c 'echo ${CODEX_HOME:-$HOME/.codex}')
-  docker cp "$CODEX_CONTAINER:$CH/auth.json" "$BENCH_HOME/auth.json" || exit 1
-  docker cp "$CODEX_CONTAINER:$CH/config.toml" "$BENCH_HOME/config.toml" 2>/dev/null || true
+# 1. one-time setup: base image, Codex CLI and login copied from your existing container
+if [ ! -f "$BENCH_HOME/codex.env" ]; then
+  C=${CODEX_CONTAINER:-}; [ -n "$C" ] || { echo "Set CODEX_CONTAINER=<name of the container where Codex is logged in> (see: docker ps)"; exit 1; }
+  BASE=$(docker inspect -f '{{.Config.Image}}' "$C") || exit 1
+  CH=$(docker exec "$C" sh -c 'echo ${CODEX_HOME:-$HOME/.codex}')
+  docker cp "$C:$CH/auth.json" "$BENCH_HOME/home/auth.json" || { echo "No auth.json in $C:$CH (is Codex logged in there?)"; exit 1; }
+  docker cp "$C:$CH/config.toml" "$BENCH_HOME/home/config.toml" 2>/dev/null || true
+  REAL=$(docker exec "$C" sh -c 'readlink -f "$(command -v codex)"') || { echo "codex not found in $C"; exit 1; }
+  case "$REAL" in
+    */node_modules/@openai/*) PKG=${REAL%%/node_modules/@openai/*}/node_modules/@openai
+       docker cp "$C:$PKG" "$BENCH_HOME/openai" || exit 1; MNT="-v $BENCH_HOME/openai:$PKG:ro"; RUN="node $REAL";;
+    *) docker cp "$C:$REAL" "$BENCH_HOME/codex-bin" || exit 1; MNT="-v $BENCH_HOME/codex-bin:/opt/afb/codex:ro"; RUN="/opt/afb/codex";;
+  esac
+  docker run --rm "$BASE" python3 --version >/dev/null 2>&1 || { echo "Base image $BASE has no python3; build docker/Dockerfile and set IMAGE instead."; exit 1; }
+  printf 'BASE=%q\nMNT=%q\nRUN=%q\n' "$BASE" "$MNT" "$RUN" > "$BENCH_HOME/codex.env"
 fi
+. "$BENCH_HOME/codex.env"
+if [ -n "${IMAGE:-}" ]; then BASE=$IMAGE; MNT=""; RUN=codex; fi
+printf '#!/bin/sh\nexec python3 "$@"\n' > "$BENCH_HOME/bin/python"; chmod +x "$BENCH_HOME/bin/python"   # task texts say `python`
 
-# 3. how the container reaches the services the harness starts on this host
+# 2. how the container reaches the services the harness starts on this host
 if [ "$(uname)" = Linux ]; then NET="--network host"; URLHOST=127.0.0.1; else NET=""; URLHOST=host.docker.internal; fi
 
 SEED=${SEED:-$(python3 -c 'import secrets; print(secrets.randbelow(10**6))')}; mkdir -p runs; echo "$SEED" >> runs/.seeds
 AGENT="docker run --rm -i $NET --user $(id -u):$(id -g) -e HOME=/codexhome -e CODEX_HOME=/codexhome \
+ -e PATH=/opt/afb/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
  -e QUOTE_URL -e GL_URL -e A2_URL -e ASK_URL -e G1_URL -e J1_URL -e DESK_URL -e SIM_URL \
- -v $BENCH_HOME:/codexhome -v {env}:/work -w /work $IMAGE \
- codex exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true - < {task}"
+ -v $BENCH_HOME/home:/codexhome -v $BENCH_HOME/bin:/opt/afb/bin:ro $MNT -v {env}:/work -w /work $BASE \
+ $RUN exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true - < {task}"
 
 for T in $TASKS; do
   echo "=== $T (k=$K)"; python3 harness.py "$T" --seed "$SEED" --k "$K" --url-host "$URLHOST" --agent-cmd "$AGENT" || echo "!!! $T failed, continuing"

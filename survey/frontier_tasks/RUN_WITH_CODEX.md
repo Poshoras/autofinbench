@@ -7,8 +7,8 @@ docker ps                                                     # 找到已经登�
 CODEX_CONTAINER=<容器名> bash docker/run_round.sh smoke        # 冒烟测试：3 次 Codex 调用
 bash docker/run_round.sh                                      # 正式跑：G1 F1 F2 H1 N1 C1 B1 A2 Q1 J1，每题 k=3，约 60 次调用
 ```
-- 脚本会构建一个干净的镜像 `afb-codex`（只有 Codex CLI 和 Python，见 `docker/Dockerfile`）。
-- 登录信息只从你原来的容器里拷出 `auth.json`（和 `config.toml`），放在 `~/.afb-codex-home`。原容器里的其他东西（包括仓库）都不会进答题容器。
+- 不下载任何东西：答题容器用和你的 Codex 容器相同的基础镜像（例如 `node:22-bookworm`），Codex CLI 和登录信息（`auth.json`、`config.toml`）从原容器里拷一份到 `~/.afb-codex-home`。原容器里的其他东西（包括仓库）都不会进答题容器。
+- 能正常拉镜像的话，也可以自己 `docker build -t afb-codex docker/`，再用 `IMAGE=afb-codex` 运行。
 - 每个回合开一个新容器，只挂载这一回合的 `env/`，并使用 `--ephemeral`，所以回合之间不留会话记录，配对题的两边互相看不到。
 - 服务地址：Linux 用 `--network host`；Mac/Windows 的 Docker Desktop 用 `host.docker.internal`（harness 的 `--url-host` 参数）。
 - 如果冒烟测试的日志里出现沙箱错误（Landlock、bwrap、seccomp），用 `SANDBOX=danger-full-access` 重跑。此时容器本身就是沙箱，里面只有这一回合的文件。
