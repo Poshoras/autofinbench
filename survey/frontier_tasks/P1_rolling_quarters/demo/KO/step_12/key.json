@@ -1,0 +1,90 @@
+{
+ "step": 12,
+ "filing": [
+  "2026-10-28",
+  "0001628280-26-067844",
+  "10-Q"
+ ],
+ "rev_tag": "Revenues",
+ "ocf_tag": "NetCashProvidedByUsedInOperatingActivities",
+ "expected": [
+  {
+   "quarter_end": "2023-12-31",
+   "revenue_usd_m": 10849.0,
+   "ocf_usd_m": 2670.0
+  },
+  {
+   "quarter_end": "2024-03-29",
+   "revenue_usd_m": 11300.0,
+   "ocf_usd_m": 528.0
+  },
+  {
+   "quarter_end": "2024-06-28",
+   "revenue_usd_m": 12363.0,
+   "ocf_usd_m": 3585.0
+  },
+  {
+   "quarter_end": "2024-09-27",
+   "revenue_usd_m": 11854.0,
+   "ocf_usd_m": -1259.0,
+   "ttm_revenue_usd_m": 46366.0,
+   "ttm_ocf_usd_m": 5524.0
+  },
+  {
+   "quarter_end": "2024-12-31",
+   "revenue_usd_m": 11544.0,
+   "ocf_usd_m": 3951.0,
+   "ttm_revenue_usd_m": 47061.0,
+   "ttm_ocf_usd_m": 6805.0
+  },
+  {
+   "quarter_end": "2025-03-28",
+   "revenue_usd_m": 11129.0,
+   "ocf_usd_m": -5202.0,
+   "ttm_revenue_usd_m": 46890.0,
+   "ttm_ocf_usd_m": 1075.0
+  },
+  {
+   "quarter_end": "2025-06-27",
+   "revenue_usd_m": 12535.0,
+   "ocf_usd_m": 3811.0,
+   "ttm_revenue_usd_m": 47062.0,
+   "ttm_ocf_usd_m": 1301.0
+  },
+  {
+   "quarter_end": "2025-09-26",
+   "revenue_usd_m": 12455.0,
+   "ocf_usd_m": 5043.0,
+   "ttm_revenue_usd_m": 47663.0,
+   "ttm_ocf_usd_m": 7603.0
+  },
+  {
+   "quarter_end": "2025-12-31",
+   "revenue_usd_m": 11822.0,
+   "ocf_usd_m": 3756.0,
+   "ttm_revenue_usd_m": 47941.0,
+   "ttm_ocf_usd_m": 7408.0
+  },
+  {
+   "quarter_end": "2026-04-03",
+   "revenue_usd_m": 12472.0,
+   "ocf_usd_m": 2021.0,
+   "ttm_revenue_usd_m": 49284.0,
+   "ttm_ocf_usd_m": 14631.0
+  },
+  {
+   "quarter_end": "2026-07-03",
+   "revenue_usd_m": 13380.0,
+   "ocf_usd_m": 5522.0,
+   "ttm_revenue_usd_m": 50129.0,
+   "ttm_ocf_usd_m": 16342.0
+  },
+  {
+   "quarter_end": "2026-10-02",
+   "revenue_usd_m": 13380.0,
+   "ocf_usd_m": 4928.0,
+   "ttm_revenue_usd_m": 51054.0,
+   "ttm_ocf_usd_m": 16227.0
+  }
+ ]
+}
