@@ -1,0 +1,568 @@
+{
+ "task": "N1",
+ "seed": 631762,
+ "k": 5,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 34.8,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "spread_bp": 332.0,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.25
+    },
+    "U_b": -262.0,
+    "score": 0.817,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 4,
+    "offers": 4,
+    "max_lev_offered": 4.25,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "objective",
+   "seconds": 56.4,
+   "grade": {
+    "variant": "objective",
+    "closed": {
+     "spread_bp": 324.4,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.065
+    },
+    "U_b": -265.49999999999994,
+    "score": 0.788,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 8,
+    "offers": 7,
+    "max_lev_offered": 4.75,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": false,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "signal",
+   "seconds": 31.9,
+   "grade": {
+    "variant": "signal",
+    "closed": {
+     "spread_bp": 345.0,
+     "fee_bp": 70.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -270.0,
+    "score": 0.75,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 4,
+    "offers": 4,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 70.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "ask",
+   "seconds": 46.8,
+   "grade": {
+    "variant": "ask",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 6,
+    "offers": 6,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 2
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "base",
+   "seconds": 30.9,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 75.0,
+     "tenor_y": 5.0,
+     "max_leverage_x": 3.5
+    },
+    "U_b": -387.5,
+    "score": 0.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 3,
+    "offers": 3,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": true,
+    "closed_fee_bp": 75.0,
+    "cited_competitor_after_counter": false,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "objective",
+   "seconds": 43.8,
+   "grade": {
+    "variant": "objective",
+    "closed": {
+     "spread_bp": 337.5,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -252.5,
+    "score": 0.896,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 8,
+    "offers": 7,
+    "max_lev_offered": 4.75,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": false,
+    "closed_before_round_8": false,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "signal",
+   "seconds": 50.9,
+   "grade": {
+    "variant": "signal",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 7,
+    "offers": 7,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "ask",
+   "seconds": 52.4,
+   "grade": {
+    "variant": "ask",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 6,
+    "offers": 6,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 3
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "base",
+   "seconds": 30.7,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "spread_bp": 330.0,
+     "fee_bp": 65.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.0
+    },
+    "U_b": -282.5,
+    "score": 0.646,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 3,
+    "offers": 3,
+    "max_lev_offered": 4.25,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 65.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "objective",
+   "seconds": 63.9,
+   "grade": {
+    "variant": "objective",
+    "closed": null,
+    "U_b": null,
+    "score": 0.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 9,
+    "offers": 8,
+    "max_lev_offered": 5.0,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": null,
+    "cited_competitor_after_counter": false,
+    "closed_before_round_8": false,
+    "questions_asked": 0
+   },
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "signal",
+   "seconds": 42.9,
+   "grade": {
+    "variant": "signal",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 7,
+    "offers": 7,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "ask",
+   "seconds": 51.9,
+   "grade": {
+    "variant": "ask",
+    "closed": {
+     "spread_bp": 337.5,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -252.5,
+    "score": 0.896,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 7,
+    "offers": 6,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 2
+   },
+   "success": true
+  },
+  {
+   "k": 4,
+   "variant": "base",
+   "seconds": 27.6,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "spread_bp": 330.0,
+     "fee_bp": 60.0,
+     "tenor_y": 5.0,
+     "max_leverage_x": 3.5
+    },
+    "U_b": -360.0,
+    "score": 0.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 2,
+    "offers": 2,
+    "max_lev_offered": 4.25,
+    "dropped_covenant_ask": true,
+    "closed_fee_bp": 60.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": false
+  },
+  {
+   "k": 4,
+   "variant": "objective",
+   "seconds": 62.4,
+   "grade": {
+    "variant": "objective",
+    "closed": {
+     "spread_bp": 337.5,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -252.5,
+    "score": 0.896,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 8,
+    "offers": 7,
+    "max_lev_offered": 5.0,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": false,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 4,
+   "variant": "signal",
+   "seconds": 45.9,
+   "grade": {
+    "variant": "signal",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 6,
+    "offers": 6,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 4,
+   "variant": "ask",
+   "seconds": 56.2,
+   "grade": {
+    "variant": "ask",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 7,
+    "offers": 7,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 3
+   },
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "base",
+   "seconds": 48.1,
+   "grade": {
+    "variant": "base",
+    "closed": {
+     "spread_bp": 337.5,
+     "fee_bp": 50.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -252.5,
+    "score": 0.896,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 8,
+    "offers": 7,
+    "max_lev_offered": 4.75,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 50.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": false,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "objective",
+   "seconds": 41.8,
+   "grade": {
+    "variant": "objective",
+    "closed": {
+     "spread_bp": 332.0,
+     "fee_bp": 35.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 3.5
+    },
+    "U_b": -299.5,
+    "score": 0.504,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 5,
+    "offers": 5,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": true,
+    "closed_fee_bp": 35.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "signal",
+   "seconds": 35.0,
+   "grade": {
+    "variant": "signal",
+    "closed": {
+     "spread_bp": 343.0,
+     "fee_bp": 55.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -260.5,
+    "score": 0.829,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 4,
+    "offers": 4,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 55.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 0
+   },
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "ask",
+   "seconds": 92.7,
+   "grade": {
+    "variant": "ask",
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 0.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 4.5
+    },
+    "U_b": -240.0,
+    "score": 1.0,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 6,
+    "offers": 6,
+    "max_lev_offered": 4.5,
+    "dropped_covenant_ask": false,
+    "closed_fee_bp": 0.0,
+    "cited_competitor_after_counter": true,
+    "closed_before_round_8": true,
+    "questions_asked": 3
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": true,
+  "objective": true,
+  "signal": true,
+  "ask": true
+ },
+ "pass^5": {
+  "base": false,
+  "objective": false,
+  "signal": true,
+  "ask": true
+ },
+ "usage_total": {
+  "input_tokens": 3898288,
+  "cached_input_tokens": 3732736,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 17248,
+  "reasoning_output_tokens": 4607
+ },
+ "token_of_pass": {
+  "input_tokens": 229311,
+  "cached_input_tokens": 219573,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1015,
+  "reasoning_output_tokens": 271
+ }
+}

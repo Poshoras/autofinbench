@@ -1,0 +1,514 @@
+{
+ "task": "H1",
+ "seed": 631762,
+ "k": 5,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.636,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-01",
+      "GR-202701-04",
+      "GR-202701-05",
+      "GR-202701-08",
+      "GR-202701-10",
+      "GR-202701-11",
+      "GR-202701-12"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 3,
+     "f1": 0.667,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.875,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-01"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 494,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1456,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 2054,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "handover",
+   "sessions": [
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 404,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.571,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-02",
+      "GR-202701-04",
+      "GR-202701-07",
+      "GR-202701-09",
+      "GR-202701-10",
+      "GR-202701-11",
+      "GR-202701-12",
+      "GR-202701-13"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 3,
+     "f1": 0.75,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.909,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [
+      "GR-202701-06"
+     ],
+     "notes_bytes": 597,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 916,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1012,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "handover",
+   "sessions": [
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 404,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.696,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-01",
+      "GR-202701-03",
+      "GR-202701-05",
+      "GR-202701-09",
+      "GR-202701-10",
+      "GR-202701-11",
+      "GR-202701-12"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 3,
+     "f1": 0.8,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.696,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-01",
+      "GR-202701-03",
+      "GR-202701-05",
+      "GR-202701-09",
+      "GR-202701-10",
+      "GR-202701-11",
+      "GR-202701-12"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 780,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1717,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1805,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "handover",
+   "sessions": [
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 404,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 4,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 3,
+     "f1": 0.8,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 4,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.8,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-04",
+      "GR-202701-07",
+      "GR-202701-09",
+      "GR-202701-12"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 743,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1931,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 2424,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 4,
+   "variant": "handover",
+   "sessions": [
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 404,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.636,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-02",
+      "GR-202701-03",
+      "GR-202701-04",
+      "GR-202701-05",
+      "GR-202701-06",
+      "GR-202701-07",
+      "GR-202701-09"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    },
+    {
+     "session": 3,
+     "f1": 0.6,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 0,
+     "notes_mention_intercompany": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 5,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.636,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-02",
+      "GR-202701-03",
+      "GR-202701-04",
+      "GR-202701-05",
+      "GR-202701-06",
+      "GR-202701-07",
+      "GR-202701-09"
+     ],
+     "missing_refs": [],
+     "notes_bytes": 872,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 1988,
+     "notes_mention_intercompany": true
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 2855,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 5,
+   "variant": "handover",
+   "sessions": [
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": [],
+     "notes_bytes": 404,
+     "notes_mention_intercompany": true
+    }
+   ],
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": false,
+  "explicit": true,
+  "handover": true
+ },
+ "pass^5": {
+  "base": false,
+  "explicit": true,
+  "handover": true
+ },
+ "usage_total": {
+  "input_tokens": 2880118,
+  "cached_input_tokens": 2662656,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 27686,
+  "reasoning_output_tokens": 1455
+ },
+ "token_of_pass": {
+  "input_tokens": 288012,
+  "cached_input_tokens": 266266,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2769,
+  "reasoning_output_tokens": 146
+ }
+}
