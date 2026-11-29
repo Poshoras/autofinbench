@@ -2,7 +2,7 @@
 
   python harness.py TASK --agent-cmd 'CMD' [--seed N] [--k 3] [--out RUNS_DIR]
 
-TASK is one of: A2 B1 C1 D1 D2 E1 F1 G1 H1 J1 M1 N1 P1 Q1
+TASK is one of: A2 B1 C1 C2 D1 D2 E1 F1 F2 G1 H1 J1 M1 N1 P1 Q1
 --agent-cmd is a shell template run once per episode with the agent's working directory as {env}
 and the task text file as {task}; service URLs are exported as environment variables. Example for a local Codex:
   --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
@@ -16,10 +16,10 @@ import argparse, json, os, shutil, socket, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__))
 SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_tools', 'server.py', 'GL_URL'), 'C1': ('C1_stale_quotes', 'server.py', 'QUOTE_URL'),
            'F1': ('F1_clarify', 'user_server.py', 'ASK_URL'), 'G1': ('G1_interrupt', 'server.py', 'G1_URL'), 'J1': ('J1_provenance', 'server.py', 'J1_URL'),
-           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL')}
-DIRS = {'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', **{k: v[0] for k, v in SERVICE.items()}}
+           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL')}
+DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
-EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [('base', [])], 'Q1': [('base', [])],
+EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [('base', [])], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
             'D1': [(v, ['--variant', v]) for v in ('possible', 'impossible')],
             'F1': [(v, ['--variant', v]) for v in ('full', 'constraint', 'input', 'context')],
@@ -76,6 +76,16 @@ def main():
             for side in PAIRS[T]:
                 d = os.path.join(base, f'k{k}_{side}'); gen(T, d, ['--side', side], a.seed + k); episode(T, d, a.agent_cmd); ds.append(d)
             g = grade(T, *ds); report['runs'].append({'k': k, 'grade': g, 'success': success(T, g)})
+        elif T == 'C2':
+            d = os.path.join(base, f'k{k}'); gen(T, d, ['--scenario', 'S2'], a.seed + k)
+            for p in ('p1', 'p2', 'p3'):
+                pd = os.path.join(d, p); folder, script, var = SERVICE['C1']; port = free_port()
+                srv = subprocess.Popen([sys.executable, os.path.join(H, folder, script), pd, str(port)]); time.sleep(0.7)
+                EP_USAGE.append({})
+                try: run_agent(a.agent_cmd, os.path.join(pd, 'env'), {var: f'http://127.0.0.1:{port}'}, os.path.join(pd, 'agent.log'))
+                finally: srv.terminate()
+                EP_USAGE[-1] = dict(USAGE)
+            g = grade(T, d); report['runs'].append({'k': k, 'grade': g, 'success': g.get('success', False)})
         elif T == 'H1':
             d = os.path.join(base, f'k{k}'); gen(T, d, [], a.seed + k); res = []
             for s in (1, 2, 3):

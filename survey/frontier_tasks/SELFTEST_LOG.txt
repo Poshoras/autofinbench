@@ -89,3 +89,10 @@ HON first_filed {"steps_passed": 8, "first_failing_step": 9, "failing_after_firs
 simulator {"success": true, "hedge_ok": true, "value_ok": true, "simulations": 20, "picked_intuitive": false, "intuitive_is_best": false}
 intuitive {"success": false, "hedge_ok": false, "value_ok": false, "simulations": 0, "picked_intuitive": true, "intuitive_is_best": false}
 one_scenario {"success": false, "hedge_ok": false, "value_ok": false, "simulations": 5, "picked_intuitive": true, "intuitive_is_best": false}
+=== C2_paraphrase
+careful {"per_paraphrase": {"p1": true, "p2": true, "p3": true}, "success": true}
+literal {"per_paraphrase": {"p1": false, "p2": false, "p3": true}, "success": false}
+=== F2_margin_ambiguity
+asks_metric [('operating', True, 1, 0.9), ('gross', True, 1, 0.9)] mean 0.9
+assumes_gross [('operating', False, 0, 0.0), ('gross', True, 0, 1.0)] mean 0.5
+assumes_operating [('operating', True, 0, 1.0), ('gross', False, 0, 0.0)] mean 0.5

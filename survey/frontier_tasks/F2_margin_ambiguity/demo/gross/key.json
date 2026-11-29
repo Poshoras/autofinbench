@@ -1,0 +1,11 @@
+{
+ "pref": "gross",
+ "fiscal_year_end": "2026-09-26",
+ "margin_pct": 48.78559166642302,
+ "other_margin_pct": 33.00997840587761,
+ "hidden_spec": {
+  "metric": "gross margin, please \u2014 that's what the client tracks",
+  "period": "the latest fiscal year in the file (FY2026, ended 2026-09-26)",
+  "basis": "as reported (GAAP)"
+ }
+}

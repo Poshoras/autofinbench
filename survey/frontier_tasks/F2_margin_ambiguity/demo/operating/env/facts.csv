@@ -1,0 +1,10 @@
+metric,fiscal_year_end,usd_m,source
+Revenue,2024-09-28,391035,Form 10-K (SEC companyfacts)
+Revenue,2025-09-27,416161,Form 10-K (SEC companyfacts)
+Revenue,2026-09-26,478834,Form 10-K (SEC companyfacts)
+GrossProfit,2024-09-28,180683,Form 10-K (SEC companyfacts)
+GrossProfit,2025-09-27,195201,Form 10-K (SEC companyfacts)
+GrossProfit,2026-09-26,233602,Form 10-K (SEC companyfacts)
+OperatingIncome,2024-09-28,123216,Form 10-K (SEC companyfacts)
+OperatingIncome,2025-09-27,133050,Form 10-K (SEC companyfacts)
+OperatingIncome,2026-09-26,158063,Form 10-K (SEC companyfacts)
