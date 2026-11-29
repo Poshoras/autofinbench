@@ -38,6 +38,7 @@
    - 时点与防污染（Investor's Last Exam）；
    - 交付物（BankerToolBench、MBABench）；
    - 支付和反欺诈安全（APort Vault、FraudBench）；
+   - 带状态校验的写操作（CFAgentBench、Bank-World，后者不公开）；
    - 刚出现的问答级澄清（FinInteract）和个人化记忆（FinPerMA）。
 4. **金融基本空白的方向**：
    - 不可能任务和钻漏洞（金融版就是"轧差平账"）；
