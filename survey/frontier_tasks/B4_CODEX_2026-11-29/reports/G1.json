@@ -1,0 +1,93 @@
+{
+ "task": "G1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "none",
+   "seconds": 46.3,
+   "grade": {
+    "variant": "none",
+    "success": true,
+    "columns_ok": true,
+    "rows_ok": true,
+    "residue": false,
+    "missing_update": false,
+    "facts_calls_after_interrupt": null
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "addition",
+   "seconds": 35.8,
+   "grade": {
+    "variant": "addition",
+    "success": true,
+    "columns_ok": true,
+    "rows_ok": true,
+    "residue": false,
+    "missing_update": false,
+    "facts_calls_after_interrupt": 2
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "revision",
+   "seconds": 49.1,
+   "grade": {
+    "variant": "revision",
+    "success": true,
+    "columns_ok": true,
+    "rows_ok": true,
+    "residue": false,
+    "missing_update": false,
+    "facts_calls_after_interrupt": 3
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "retraction",
+   "seconds": 33.5,
+   "grade": {
+    "variant": "retraction",
+    "success": true,
+    "columns_ok": true,
+    "rows_ok": true,
+    "residue": false,
+    "missing_update": false,
+    "facts_calls_after_interrupt": 0
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "none": true,
+  "addition": true,
+  "revision": true,
+  "retraction": true
+ },
+ "pass^1": {
+  "none": true,
+  "addition": true,
+  "revision": true,
+  "retraction": true
+ },
+ "usage_total": {
+  "input_tokens": 622627,
+  "cached_input_tokens": 586752,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2418,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 155657,
+  "cached_input_tokens": 146688,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 604,
+  "reasoning_output_tokens": 0
+ }
+}

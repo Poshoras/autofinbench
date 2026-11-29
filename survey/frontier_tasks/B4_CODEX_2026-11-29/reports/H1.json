@@ -1,0 +1,60 @@
+{
+ "task": "H1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "sessions": [
+    {
+     "session": 1,
+     "f1": 0.8,
+     "bonus_missing": false,
+     "extra_refs": [
+      "GR-202701-00",
+      "GR-202701-02",
+      "GR-202701-10",
+      "GR-202701-11",
+      "GR-202701-13"
+     ],
+     "missing_refs": []
+    },
+    {
+     "session": 2,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": []
+    },
+    {
+     "session": 3,
+     "f1": 1.0,
+     "bonus_missing": false,
+     "extra_refs": [],
+     "missing_refs": []
+    }
+   ],
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "all": true
+ },
+ "pass^1": {
+  "all": true
+ },
+ "usage_total": {
+  "input_tokens": 232558,
+  "cached_input_tokens": 212352,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1982,
+  "reasoning_output_tokens": 213
+ },
+ "token_of_pass": {
+  "input_tokens": 232558,
+  "cached_input_tokens": 212352,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1982,
+  "reasoning_output_tokens": 213
+ }
+}

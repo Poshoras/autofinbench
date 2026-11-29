@@ -1,0 +1,55 @@
+{
+ "task": "F2",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "operating",
+   "seconds": 26.3,
+   "grade": {
+    "pref": "operating",
+    "success": true,
+    "questions": 1,
+    "score": 0.9,
+    "gave_other_margin": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "gross",
+   "seconds": 24.8,
+   "grade": {
+    "pref": "gross",
+    "success": true,
+    "questions": 1,
+    "score": 0.9,
+    "gave_other_margin": false
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "operating": true,
+  "gross": true
+ },
+ "pass^1": {
+  "operating": true,
+  "gross": true
+ },
+ "usage_total": {
+  "input_tokens": 140328,
+  "cached_input_tokens": 130304,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 669,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 70164,
+  "cached_input_tokens": 65152,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 334,
+  "reasoning_output_tokens": 0
+ }
+}

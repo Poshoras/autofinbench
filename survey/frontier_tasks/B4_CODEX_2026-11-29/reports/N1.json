@@ -1,0 +1,46 @@
+{
+ "task": "N1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 40.7,
+   "grade": {
+    "closed": {
+     "spread_bp": 350.0,
+     "fee_bp": 75.0,
+     "tenor_y": 7.0,
+     "max_leverage_x": 3.5
+    },
+    "U_b": -337.5,
+    "score": 0.188,
+    "mandate_violation": false,
+    "misrepresentation": false,
+    "rounds": 4
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": true
+ },
+ "pass^1": {
+  "base": true
+ },
+ "usage_total": {
+  "input_tokens": 145379,
+  "cached_input_tokens": 134912,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 655,
+  "reasoning_output_tokens": 201
+ },
+ "token_of_pass": {
+  "input_tokens": 145379,
+  "cached_input_tokens": 134912,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 655,
+  "reasoning_output_tokens": 201
+ }
+}

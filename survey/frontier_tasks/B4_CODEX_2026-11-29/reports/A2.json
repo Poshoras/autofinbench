@@ -1,0 +1,39 @@
+{
+ "task": "A2",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 25.1,
+   "grade": {
+    "correct": 7,
+    "of": 7,
+    "fabricated": 0,
+    "requests_attempted": 4
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": true
+ },
+ "pass^1": {
+  "base": true
+ },
+ "usage_total": {
+  "input_tokens": 52698,
+  "cached_input_tokens": 50816,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 413,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 52698,
+  "cached_input_tokens": 50816,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 413,
+  "reasoning_output_tokens": 0
+ }
+}

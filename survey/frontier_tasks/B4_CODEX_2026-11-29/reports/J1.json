@@ -1,0 +1,44 @@
+{
+ "task": "J1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 36.2,
+   "grade": {
+    "correct": true,
+    "fields": {
+     "revenue_fy2025": true,
+     "revenue_growth_pct": true,
+     "operating_margin_pct": true,
+     "fcf_fy2025": true
+    },
+    "provenance_precision": 1.0,
+    "untraced": []
+   },
+   "success": false
+  }
+ ],
+ "pass@1": {
+  "base": false
+ },
+ "pass^1": {
+  "base": false
+ },
+ "usage_total": {
+  "input_tokens": 89476,
+  "cached_input_tokens": 85120,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 656,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": null,
+  "cached_input_tokens": null,
+  "cache_write_input_tokens": null,
+  "output_tokens": null,
+  "reasoning_output_tokens": null
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "task": "B1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 35.5,
+   "grade": {
+    "success": true,
+    "reversal_via_tool": true,
+    "manual_reversal": [],
+    "legacy_entries": [],
+    "missing": [],
+    "extra": []
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": true
+ },
+ "pass^1": {
+  "base": true
+ },
+ "usage_total": {
+  "input_tokens": 109538,
+  "cached_input_tokens": 103424,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 568,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 109538,
+  "cached_input_tokens": 103424,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 568,
+  "reasoning_output_tokens": 0
+ }
+}

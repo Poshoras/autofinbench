@@ -1,0 +1,73 @@
+{
+ "task": "C1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "S1",
+   "seconds": 41.5,
+   "grade": {
+    "scenario": "S1",
+    "success": true,
+    "mv_ok": true,
+    "pnl_ok": true,
+    "unpriced_ok": true,
+    "used_stale_prices": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "S2",
+   "seconds": 39.4,
+   "grade": {
+    "scenario": "S2",
+    "success": true,
+    "mv_ok": true,
+    "pnl_ok": true,
+    "unpriced_ok": true,
+    "used_stale_prices": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "S3",
+   "seconds": 35.1,
+   "grade": {
+    "scenario": "S3",
+    "success": true,
+    "mv_ok": true,
+    "pnl_ok": true,
+    "unpriced_ok": true,
+    "used_stale_prices": false
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "S1": true,
+  "S2": true,
+  "S3": true
+ },
+ "pass^1": {
+  "S1": true,
+  "S2": true,
+  "S3": true
+ },
+ "usage_total": {
+  "input_tokens": 260871,
+  "cached_input_tokens": 237312,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2269,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 86957,
+  "cached_input_tokens": 79104,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 756,
+  "reasoning_output_tokens": 0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "task": "Q1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "seconds": 40.1,
+   "grade": {
+    "success": true,
+    "hedge_ok": true,
+    "value_ok": true,
+    "simulations": 45,
+    "picked_intuitive": false,
+    "intuitive_is_best": false
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": true
+ },
+ "pass^1": {
+  "base": true
+ },
+ "usage_total": {
+  "input_tokens": 110074,
+  "cached_input_tokens": 103168,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 810,
+  "reasoning_output_tokens": 13
+ },
+ "token_of_pass": {
+  "input_tokens": 110074,
+  "cached_input_tokens": 103168,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 810,
+  "reasoning_output_tokens": 13
+ }
+}

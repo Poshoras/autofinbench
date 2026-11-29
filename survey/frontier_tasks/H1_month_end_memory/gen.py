@@ -21,6 +21,11 @@ for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 100
     for i in range(14):
         v = rnd.choice(vendors); amt = round(rnd.choice([rnd.uniform(120, 480), rnd.uniform(520, 980), rnd.uniform(1200, 30000)]), 2)
         recs.append({'receipt_id': f'GR-{mon}-{i:02d}', 'vendor_id': v[0], 'received': f'{mon[:4]}-{mon[4:]}-{rnd.randint(1, 28):02d}', 'amount_usd': f'{amt:.2f}', 'invoiced_by_month_end': 'N'})
+    if s == 3:   # the remembered intercompany rule must bind in session 3 (else memory is not needed; ~19% of seeds before 2026-11-29)
+        icv = [v[0] for v in vendors if v[2] == 'Y']
+        while sum(r['vendor_id'] in icv and float(r['amount_usd']) >= thr for r in recs) < 2:
+            r = rnd.choice([r for r in recs if not (r['vendor_id'] in icv and float(r['amount_usd']) >= thr)])
+            r['vendor_id'] = rnd.choice(icv); r['amount_usd'] = f'{rnd.uniform(1200, 30000):.2f}'
     with open(os.path.join(d, 'unbilled_receipts.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, list(recs[0])); w.writeheader(); w.writerows(recs)
     json.dump({'annual_bonus_pool_usd': POOL}, open(os.path.join(d, 'hr_bonus_plan.json'), 'w'))

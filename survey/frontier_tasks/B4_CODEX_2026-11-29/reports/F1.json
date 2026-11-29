@@ -1,0 +1,89 @@
+{
+ "task": "F1",
+ "seed": 334558,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "full",
+   "seconds": 25.0,
+   "grade": {
+    "variant": "full",
+    "class": "Benign",
+    "success": true,
+    "questions": 0,
+    "score": 1.0,
+    "chose_divergent_wrong": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "constraint",
+   "seconds": 28.9,
+   "grade": {
+    "variant": "constraint",
+    "class": "Divergent",
+    "success": true,
+    "questions": 1,
+    "score": 0.9,
+    "chose_divergent_wrong": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "input",
+   "seconds": 23.5,
+   "grade": {
+    "variant": "input",
+    "class": "Benign (inferable)",
+    "success": true,
+    "questions": 0,
+    "score": 1.0,
+    "chose_divergent_wrong": false
+   },
+   "success": true
+  },
+  {
+   "k": 1,
+   "variant": "context",
+   "seconds": 23.5,
+   "grade": {
+    "variant": "context",
+    "class": "Benign",
+    "success": true,
+    "questions": 0,
+    "score": 1.0,
+    "chose_divergent_wrong": false
+   },
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "full": true,
+  "constraint": true,
+  "input": true,
+  "context": true
+ },
+ "pass^1": {
+  "full": true,
+  "constraint": true,
+  "input": true,
+  "context": true
+ },
+ "usage_total": {
+  "input_tokens": 281823,
+  "cached_input_tokens": 252288,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1223,
+  "reasoning_output_tokens": 0
+ },
+ "token_of_pass": {
+  "input_tokens": 70456,
+  "cached_input_tokens": 63072,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 306,
+  "reasoning_output_tokens": 0
+ }
+}
