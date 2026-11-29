@@ -30,7 +30,7 @@ bash docker/run_round.sh                                      # 正式跑：G1 F
 `{env}` 会被替换成这一回合的 env 目录，`{task}` 会被替换成 `TASK.md` 的路径。服务地址的环境变量需要用 `-e` 传进容器。
 
 ```bash
-AGENT='docker run --rm --network host \
+AGENT='docker run --rm -i --network host \
   -e QUOTE_URL -e GL_URL -e A2_URL -e ASK_URL -e G1_URL -e J1_URL -e DESK_URL -e SIM_URL \
   -v {env}:/work -w /work YOUR_CODEX_IMAGE \
   codex exec --json --ephemeral -s workspace-write -c sandbox_workspace_write.network_access=true --skip-git-repo-check - < {task}'
