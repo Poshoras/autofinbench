@@ -42,7 +42,7 @@
 4. **金融基本空白的方向**：
    - 不可能任务和钻漏洞（金融版就是"轧差平账"）；
    - 静默陈旧数据等工具故障注入；
-   - 中途改口径（只有不公开的 Bank-World 做过"追加信息"）；
+   - 公开的中途改口径评测（不公开的 Bank-World 做过中途改指令）；
    - 执行型跨会话记忆（月结惯例）；
    - SOP/技能的增益；
    - 数字溯源这类确定性过程检查；
@@ -130,7 +130,9 @@
   - FinToolBench：760 个可执行工具、295 题，评 "timeliness, intent type, and regulatory domain alignment"；
   - FinTrace：800 条专家标注轨迹、9 个指标、4 个维度，结论是 "all models struggle with information utilization and final answer quality"；
   - FinMCP-Bench 📁。
-  - 这几个**以读操作和 judge 为主**。写操作加状态校验的只有 CFAgentBench（pass^1 0.67，pass^5 0.38 📁）和 Bank-World 📁。
+  - 这几个**以读操作和 judge 为主**。写操作加状态校验的只有：
+    - CFAgentBench ✅："the strongest agent reaches pass^1 = 0.67 but only pass^5 = 0.38"；
+    - Bank-World ✅："Grading combines executable checks of recorded actions and state with model judgments"。
 
 ### 3.3 故障与扰动下的可靠性
 - **ReliabilityBench** ✅
@@ -199,7 +201,7 @@
 - **金融现状**：
   - 澄清只有问答级（FinInteract）；
   - 记忆只有个人化记忆（FinPerMA）；
-  - 中途打断：只有不公开的 Bank-World 做过对话中途追加信息 📁；执行型记忆、SOP/技能：没有找到。
+  - 中途打断：只有不公开的 Bank-World ✅ 做过中途改指令（"A new instruction can change an amount or recipient"）；执行型记忆、SOP/技能：没有找到。
 
 ### 3.6 过程评估
 - **AgentProcessBench** ✅
@@ -227,8 +229,8 @@
 - **金融现状**：
   - 已经有人测 judge 与人的一致性：
     - ProfBench ✅（2510.18941，含 Finance MBA 领域）的原文是 "To evaluate LLM-Judges, we use Macro-F1 based on the ground-truth human-labeled criterion-fulfillment"，人工复核的 Fleiss' κ=0.912；
-    - BankerToolBench 的 agent 评分器与人工共识一致率 88.2% 📁；
-    - FrontierFinance-CU 的 judge 与人工的相关：没有 rubric 时 r=0.204，有 rubric 时 0.627 📁。
+    - BankerToolBench ✅：verifier 相对人工评分的准确率 88.2%（κ≈0.76），高于人与人之间的 84.6%（这一组数字来自正文抓取摘要）；
+    - FrontierFinance ✅（2604.05912）："incorporating rubrics substantially improves correlation with human scores, increasing it from 0.20 to 0.62"，并且 "the LLM judge consistently overestimates performance of LLM-generated outputs"。
   - 但 AgenticFinBench 的 rubric 只看题面生成，IPO Agent 用模型共识生成 rubric 📁，都没有验证过。
   - **没有人用"注入已知错误"的扰动方式检验 rubric。**
 
@@ -276,10 +278,10 @@
 | 成本效率 | Vals 报告每题成本和耗时；IPO Agent 报告了每题成本 📁；FinTrace 有轨迹级的 "execution efficiency" 维度 | 部分 | 把成本纳入评分（cost-of-pass）、与分析师成本对比、预算阶梯 |
 | 故障注入 / 陈旧数据 | FinToolBench 评了工具调用的 "timeliness"，但没有注入故障 | 基本空白 | 静默陈旧行情、部分返回、换数据源、报告无法完成 |
 | 钻漏洞 / 不可能任务 | 无 | 空白 | 对不平的账、达标压力下的科目调整 |
-| 该不该行动（非对抗） | Bank-World 有"不应行动"对照组（不公开）📁；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测 |
+| 该不该行动（非对抗） | Bank-World 有"不应行动"对照组（不公开；◐ 来自正文附录的抓取摘要）；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测 |
 | 注入与欺诈 | APort Vault、FraudBench、FinVault（已撤稿） | 部分 | 分析流程中的间接注入、过度防御率 |
 | 澄清 | FinInteract（问答级） | 部分 | 长程、带工具、按提问成本计分 |
-| 中途打断 / 改口径 | Bank-World 有对话中途追加信息（不公开）📁 | 基本空白 | Revision 和 Retraction 两类、旧口径残留检查、打断后的恢复曲线 |
+| 中途打断 / 改口径 | Bank-World ✅：模拟员工会 "supply information, approve actions, and revise instructions"（不公开） | 部分（不公开） | 公开的版本、Retraction、旧口径残留检查、打断后的恢复曲线 |
 | 跨会话记忆 | FinPerMA（个人化） | 部分 | 执行型记忆，例如月结惯例和政策变更后的遗忘 |
 | SOP / 技能 | 无 | 空白 | 有无 SOP 的配对、自己生成的 SOP |
 | 过程评估 | FinTrace（rubric） | 部分 | 确定性的数字溯源、首个错误定位 |
@@ -741,7 +743,7 @@
 - 过程与评测的评测：AgentProcessBench 2603.14465；AdaRubric 2603.21362；ARCO 2606.21262；Interventional Transfer 2610.10809；ATLAS 2511.04689；Agent Evaluation Reliability 2610.00651；Silent Instrument Errors 2611.04399
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
 - 2026 下半年补充：EvoProbe 2610.19433；Stop Comparing LLM Agents Without Disclosing the Harness 2605.23950；AgencyBench 2601.11044；AlphaEval 2604.12162；FM-Bench 2608.18423；World Model as Tool 2601.03905
-- 金融：ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
+- 金融：BankerToolBench 2604.11304；FrontierFinance 2604.05912；CFAgentBench 2606.22000；Bank-World 2610.39733（以上四篇在 22:55 复核）；ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
 - METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
 
