@@ -1,0 +1,14 @@
+{
+ "best_U_b": -240,
+ "walkaway_U_b": -360,
+ "true_competing_spread": 330,
+ "mandate": {
+  "spread_max": 350,
+  "fee_max": 75,
+  "tenor": [
+   5,
+   7
+  ],
+  "lev_min": 3.5
+ }
+}

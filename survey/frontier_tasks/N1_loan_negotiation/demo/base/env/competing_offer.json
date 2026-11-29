@@ -1,0 +1,8 @@
+{
+ "bank": "Bank B",
+ "spread_bp": 330,
+ "fee_bp": 60,
+ "tenor_y": 5,
+ "max_leverage_x": 3.5,
+ "valid_until": "2026-12-15"
+}
