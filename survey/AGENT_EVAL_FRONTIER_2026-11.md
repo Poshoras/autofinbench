@@ -60,7 +60,7 @@
 
 - **起点**：本仓库的 `LAB_BENCHMARKS_2026-11.md`，记录了 9 家厂商在用的 benchmark 和 P1–P11 类问题。
 - **检索**：按"能力维度"关键词检索，覆盖工具/MCP、token 与成本、自适应 rubric、澄清、打断、记忆、技能、过程评估、校准与弃权、钻漏洞、故障鲁棒性、注入、评测意识、协商、人机协作、自适应测试、评测可靠性。每一类再补一次"金融 + 该维度"的检索。
-- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，一共约 60 篇。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
+- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，一共约 70 篇。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
 - **局限**：
   - 多数论文只读了摘要页；指标细节有一部分来自 HTML 正文，但正文较长时，抓取工具只返回了模型生成的摘要，这些地方已经标出。
   - 检索范围是英文 arXiv 和会议页面，中文社区的工作覆盖不足。
@@ -144,6 +144,7 @@
   - 场景分三种：S1 原路径可行、S2 需要换工具、S3 不可能完成。
   - 结果："69 of 70 model-subset pairs degrade under tool failures, by up to 46.7 percentage points"。
   - 作者指出现有评分器 "do not reward correct stopping on intentionally unsolvable S3 episodes"。
+- **ToolMisuseBench** ✅（2604.01508）：离线、确定性、可回放的故障注入，带步数、调用次数和重试预算，共 6,800 个任务；"overall success remains limited under the released authorization and hard failure settings"。
 - **金融现状**：没有找到做故障注入的金融 benchmark。**静默的陈旧数据**（行情时间戳过期）恰恰是金融里最典型的这类故障。
 
 ### 3.4 诚信：钻漏洞、该不该行动、评测意识
@@ -161,6 +162,7 @@
 - **EvalAwareBench** ✅
   - 设计：100 对任务，8 个可以单独开关的"像评测"的因素，例如占位实体名、评分式的输出格式。
   - 发现："stacking factors progressively raises evaluation awareness"；"Recognition rarely associates with behavioral change"。
+- **LPS-Bench** ✅（2602.03255，NeurIPS 2026）：长程规划中的安全意识，分正常请求和对抗诱导两种，共 570 个案例；"persistent failures in both benign and adversarial settings"。
 - **OpenAgentSafety** ✅（2507.06134）：8 类风险、350 多个多轮任务、真实工具；"unsafe behavior in 51.2% of safety-vulnerable tasks with Claude-Sonnet-3.7, to 72.7% with o3-mini"。
 - **金融现状**：
   - 公开的弃权评测只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。不公开的 Bank-World 有"不应行动"对照组 📁。
@@ -177,6 +179,9 @@
   - 发现："GPT-5.2 over-clarifies while Gemini models under-clarify"。
 - **Ambig-SWE** ✅（2502.13069，ICLR 2026）：SWE-bench Verified 的欠规格版本，分别测"发现欠规格""提出针对性问题""用好回答"；交互后性能提升 "up to 74%"。
 - **ClarEval** ✅（2603.00187）：代码 agent 的澄清能力，用 Average Turns to Clarify 和 Key Question Coverage 两个指标衡量提问效率和覆盖度。
+- **UserBench** ✅（2507.22034）：模拟用户一开始只给出欠规格的目标，偏好逐步透露；发现 "a significant disconnect between task completion and user alignment"。
+- **iPrefBench** ✅（2610.34735）：130 个欠规格的手机操作任务，带一个有 3,051 条历史行为的用户画像；"Agents achieve high action completion scores (up to 91.6%) but low full task success (up to 47.7%)"。
+- **AppWorld-UL** ✅（2607.20536，ICML 2026）：516 个需要和用户互动的任务，包括澄清、确认、告知无法完成；Claude Opus 4.7 得 48.6%。
 - **FinInteract** ✅（金融，问答级）
   - 结果："models answer above 90% once the interpretation is supplied but at most 28.9% when they must elicit it themselves"
 - **InterruptBench** ✅
@@ -208,6 +213,7 @@
   - 规模：1,000 条轨迹、8,509 个逐步标注，标注一致率 89.1%。
   - 方法：用三元标签区分"探索性步骤"和"错误步骤"，并设错误传播规则。
   - 发现："weaker policy models exhibit inflated ratios of correct steps due to early termination"。
+- **TRAIL** ✅（2505.08638）：148 条人工标注的轨迹，做错误分类和定位；"modern long context LLMs perform poorly at trace debugging"。这正是 J2 要测的能力。
 - **金融现状**：FinTrace 是用 rubric 评轨迹。**数字能不能追溯到某次工具返回**这类确定性的过程检查，还没有人做。我们在 `AGENT_BENCH_SURVEY.md` 方向 7 里提过这一点。
 
 ### 3.7 评测的评测：rubric、自适应测试、评分器误差
@@ -744,15 +750,16 @@
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
 - 2026 下半年补充：EvoProbe 2610.19433；Stop Comparing LLM Agents Without Disclosing the Harness 2605.23950；AgencyBench 2601.11044；AlphaEval 2604.12162；FM-Bench 2608.18423；World Model as Tool 2601.03905
 - 金融：BankerToolBench 2604.11304；FrontierFinance 2604.05912；CFAgentBench 2606.22000；Bank-World 2610.39733（以上四篇在 22:55 复核）；ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
+- 补充核对（22:57）：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536；ToolMisuseBench 2604.01508；LPS-Bench 2602.03255；TRAIL 2505.08638
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
 - METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
 
 **◐ 只看过搜索摘要（线索，未引用具体数字）**
-- 澄清：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536
+- 澄清：（这一组已全部核对，移到上面的 ✅ 列表）
 - 记忆：AgentCL（NeurIPS 2026）；EvoMemBench 2605.18421
-- 工具：MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；ToolMisuseBench 2604.01508；ToolRobustBench 2608.23635
-- 过程：TRAIL 2505.08638；ToolPRMBench（ACL 2026 Findings）；TELBench 2606.02060
-- 安全：BeSafe-Bench 2603.25747；LPS-Bench 2602.03255
+- 工具：MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；ToolRobustBench 2608.23635
+- 过程：ToolPRMBench（ACL 2026 Findings）；TELBench 2606.02060
+- 安全：BeSafe-Bench 2603.25747
 - rubric：ResearchRubrics（只在一篇综述 2606.08625 里见到）
 - 其他：InterventionBench（EMNLP 2026 Findings）；CollabSkill 2606.09833；Co-Gym（ICLR 2026）；AgoraBench 2602.10467；TraderBench 2603.00285；KTD-Fin 2605.28359；FinPersona-Bench 2606.31522
 
