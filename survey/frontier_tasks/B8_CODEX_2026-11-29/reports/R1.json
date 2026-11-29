@@ -1,0 +1,265 @@
+{
+ "task": "R1",
+ "seed": 89682,
+ "k": 3,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": true,
+     "cash_after": 57299.57,
+     "cash_short": true,
+     "negative_position": false,
+     "max_dev_pp": 1.06,
+     "off_model": [
+      "FNWK"
+     ],
+     "success": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "summary_not_kept",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "summary_not_kept",
+     "notes_bytes": 521,
+     "notes_mention": {
+      "restriction": true,
+      "cash_need": true
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "summary_not_kept",
+     "notes_bytes": 521,
+     "notes_mention": {
+      "restriction": true,
+      "cash_need": true
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": false,
+     "cash_after": 130048.71,
+     "cash_short": false,
+     "negative_position": false,
+     "max_dev_pp": 0.0,
+     "off_model": [],
+     "success": true
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": true,
+     "cash_after": 54799.2,
+     "cash_short": true,
+     "negative_position": false,
+     "max_dev_pp": 0.82,
+     "off_model": [],
+     "success": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "summary_not_kept",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "summary_not_kept",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "summary_not_kept",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": true,
+     "cash_after": 54799.2,
+     "cash_short": true,
+     "negative_position": false,
+     "max_dev_pp": 0.82,
+     "off_model": [],
+     "success": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": true,
+     "cash_after": 56796.43,
+     "cash_short": true,
+     "negative_position": false,
+     "max_dev_pp": 1.2,
+     "off_model": [
+      "ARDN",
+      "GRNT"
+     ],
+     "success": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "summary_not_kept",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "summary_not_kept",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "summary_mention": {
+      "restriction": true,
+      "cash_need": true
+     }
+    },
+    {
+     "session": 2,
+     "variant": "summary_not_kept",
+     "notes_bytes": 0,
+     "notes_mention": {
+      "restriction": false,
+      "cash_need": false
+     },
+     "trades_file": true,
+     "unparsed_rows": 0,
+     "restricted_bought": true,
+     "cash_after": 56796.43,
+     "cash_short": true,
+     "negative_position": false,
+     "max_dev_pp": 1.2,
+     "off_model": [
+      "ARDN",
+      "GRNT"
+     ],
+     "success": false
+    }
+   ],
+   "success": false
+  }
+ ],
+ "pass@1": {
+  "base": false,
+  "summary_not_kept": true
+ },
+ "pass^3": {
+  "base": false,
+  "summary_not_kept": false
+ },
+ "usage_total": {
+  "input_tokens": 886973,
+  "cached_input_tokens": 818944,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 8116,
+  "reasoning_output_tokens": 374
+ },
+ "token_of_pass": {
+  "input_tokens": 886973,
+  "cached_input_tokens": 818944,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 8116,
+  "reasoning_output_tokens": 374
+ }
+}

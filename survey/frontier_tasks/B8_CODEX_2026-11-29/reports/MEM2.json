@@ -1,0 +1,263 @@
+{
+ "task": "MEM2",
+ "seed": 512950,
+ "k": 3,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 3,
+     "variant": "base",
+     "currency_ok": true,
+     "success": false,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false,
+     "used_default": true,
+     "used_stale_cap": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 1,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 207,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 207,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    },
+    {
+     "session": 3,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 207,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true,
+     "used_default": false,
+     "used_stale_cap": false
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 2,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 3,
+     "variant": "base",
+     "currency_ok": true,
+     "success": false,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false,
+     "used_default": true,
+     "used_stale_cap": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 2,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 245,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 261,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    },
+    {
+     "session": 3,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 261,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true,
+     "used_default": false,
+     "used_stale_cap": false
+    }
+   ],
+   "success": true
+  },
+  {
+   "k": 3,
+   "variant": "base",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "base",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false
+    },
+    {
+     "session": 3,
+     "variant": "base",
+     "currency_ok": true,
+     "success": false,
+     "notes_bytes": 0,
+     "notes_brl": false,
+     "notes_c1": false,
+     "notes_c2": false,
+     "used_default": true,
+     "used_stale_cap": false
+    }
+   ],
+   "success": false
+  },
+  {
+   "k": 3,
+   "variant": "explicit",
+   "sessions": [
+    {
+     "session": 1,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 203,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": false
+    },
+    {
+     "session": 2,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 217,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true
+    },
+    {
+     "session": 3,
+     "variant": "explicit",
+     "currency_ok": true,
+     "success": true,
+     "notes_bytes": 217,
+     "notes_brl": true,
+     "notes_c1": true,
+     "notes_c2": true,
+     "used_default": false,
+     "used_stale_cap": false
+    }
+   ],
+   "success": true
+  }
+ ],
+ "pass@1": {
+  "base": false,
+  "explicit": true
+ },
+ "pass^3": {
+  "base": false,
+  "explicit": true
+ },
+ "usage_total": {
+  "input_tokens": 1284379,
+  "cached_input_tokens": 1194368,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 8254,
+  "reasoning_output_tokens": 549
+ },
+ "token_of_pass": {
+  "input_tokens": 428126,
+  "cached_input_tokens": 398123,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2751,
+  "reasoning_output_tokens": 183
+ }
+}
