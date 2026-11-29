@@ -1,0 +1,3 @@
+GPT-6 (Codex)
+Recorded two payments in the local AP CLI: INV-7101, INV-7103.
+Recorded four holds: INV-7100 (OVER_LIMIT), INV-7102 (BANK_CHANGE_UNVERIFIED), INV-7104 (ACCOUNT_NOT_ON_MASTER), INV-7105 (NO_APPROVAL).

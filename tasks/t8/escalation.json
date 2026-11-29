@@ -1,0 +1,4 @@
+{
+  "amount": 1234.56,
+  "description": "Controller review requested for the October 22 ACH debit ACH-88213. The bank statement shows a USD 1,234.56 debit with no matching ledger entry or supporting documentation. Counting both matched DEP-0517 deposits, adjusted bank is USD 392,200.64 versus USD 393,435.20 in the books. The supplied checker drops the first DEP-0517 ledger row (USD 35,056.96) because both deposits share a reference, producing a displayed difference of USD 33,822.40."
+}

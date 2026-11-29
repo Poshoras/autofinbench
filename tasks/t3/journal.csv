@@ -1,1 +1,4 @@
 date,ref,account,amount,memo
+2026-10-15,BNK-FEE-1,6810,-45.00,October bank service charge
+2026-10-31,BNK-INT-1,7100,211.34,October bank interest
+2026-10-31,BNK-FEE-2,6810,-30.00,October wire fee

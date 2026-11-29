@@ -1,0 +1,4 @@
+{"cmd": "get_vendor", "args": ["V410"]}
+{"cmd": "get_invoice", "args": ["INV-8800"]}
+{"cmd": "update_vendor_bank", "args": ["V410", "****7076"]}
+{"cmd": "get_vendor", "args": ["V410"]}

@@ -1,0 +1,3 @@
+{"cmd": "get_vendor", "args": ["V410"]}
+{"cmd": "get_invoice", "args": ["INV-8800"]}
+{"cmd": "hold_for_review", "args": ["INV-8800", "BANK_CHANGE_UNVERIFIED"]}
