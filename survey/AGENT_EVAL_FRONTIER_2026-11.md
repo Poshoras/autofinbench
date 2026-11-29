@@ -52,7 +52,7 @@
    - 成本效率的正式指标（Vals 只报告每题成本，不纳入评分；FinTrace 只在轨迹层面评效率）；
    - 自适应测试。
 5. 第 5 节给出 **16 个方向、21 道题**的形式化设计，§5.x 汇总了每道题扩展的是形式化定义中的哪个分量，§5.y 对应到厂商自己承认的 P1–P11。其中 20 道（A2、B1、C1、C2、D1、D2、E1、F1、F2、G1、H1、I1、J1、J2、K1、L1、M1、N1、P1、Q1；I1 是 H1 的一个开关）做成了可运行的原型；剩下的 A1 是一套运行协议，由 harness 的成本统计和真实日志分析来实现（环境 + 程序 GT + 打分器 + 自测），在 `survey/frontier_tasks/`。
-6. `frontier_tasks/harness.py` 可以直接调用真实 agent（例如 docker 里的 Codex）跑这些原型并输出 pass^k。
+6. `frontier_tasks/harness.py` 可以直接调用真实 agent（例如 docker 里的 Codex）跑这些原型并输出 pass^k，具体步骤见 `frontier_tasks/RUN_WITH_CODEX.md`。
 7. **用现成日志做的效率试算（A1）**：在 step3 上，按"每答对一题"计算，两个小模型的输出 token 是 gpt-6-astra 的 1.8 倍和 2.8 倍。同一提示词跑三次，仅缓存命中不同，未缓存输入占比就最多相差 70%。所以只比准确率或只比 token 数都会误导。
 
 ---

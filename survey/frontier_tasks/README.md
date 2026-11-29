@@ -65,6 +65,8 @@ python A1_cost_of_pass/analyze.py       # 需要先在本机运行 extract_usage
 
 ## 用真实 agent 跑：`harness.py`
 
+用 docker 里的 Codex 跑的完整步骤见 [`RUN_WITH_CODEX.md`](RUN_WITH_CODEX.md)。
+
 ```bash
 # 本机 Codex（示例）
 python harness.py C1 --seed 9137 --k 3 --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
