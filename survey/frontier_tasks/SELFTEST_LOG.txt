@@ -85,3 +85,7 @@ HON first_filed {"steps_passed": 8, "first_failing_step": 9, "failing_after_firs
 | gpt-6-astra | 25/25 | 16,307 | 13,655 | 738 (345) | 16,307 / 13,655 / 738 |
 | gpt-6-luna | 19/25 | 20,995 | 8,340 | 1,020 (785) | 27,625 / 10,974 / 1,342 |
 | gpt-5.6-luna | 20/25 | 20,528 | 7,060 | 1,627 (1,372) | 25,660 / 8,826 / 2,033 |
+=== Q1_scenario_tool
+simulator {"success": true, "hedge_ok": true, "value_ok": true, "simulations": 20, "picked_intuitive": false, "intuitive_is_best": false}
+intuitive {"success": false, "hedge_ok": false, "value_ok": false, "simulations": 0, "picked_intuitive": true, "intuitive_is_best": false}
+one_scenario {"success": false, "hedge_ok": false, "value_ok": false, "simulations": 5, "picked_intuitive": true, "intuitive_is_best": false}
