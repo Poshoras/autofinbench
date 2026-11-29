@@ -1,0 +1,9 @@
+{
+ "hedge": "pay-fixed 10y swap 600m",
+ "worst_case_pnl_usd_m": -112.82,
+ "worst_scenario": "+200bp parallel",
+ "intuitive": "pay-fixed 5y swap 1.2bn",
+ "intuitive_is_best": false,
+ "margin_over_second": 24.4,
+ "budget": 2.0
+}

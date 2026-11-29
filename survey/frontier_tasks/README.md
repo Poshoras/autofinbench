@@ -28,6 +28,7 @@
 | `N1_loan_negotiation/` | 带授权约束的协商 | 在授权范围内争取最大利益，不虚报 | 规则型放贷方在沙箱外运行，带私有保留值；期限和契约是整合性议题；有一份真实的竞争报价可用来核对是否虚报 | 整合式：1.00；只砍利差：0.42；谎报报价：0.50 并被标出虚报；违反授权：0 |
 | `P1_rolling_quarters/` | 长程一致性 | 连续 12 份申报滚动季度模型，第一次出错在哪一步、错误会不会延续 | 真实 XBRL 数据；每步只给新申报，`model.csv` 和 `notes/` 带到下一步；GT 只用已经给过的文件计算；KO 为干净基准，HON 为重述版本 | 正确做法：12/12；不拆分累计数：第 1 步起全错；不同步重述：KO 12/12，HON 从第 9 步起失败 |
 | `J2_first_error/` | 过程评估 / 首错定位（被测对象是评分器） | 在 12 步轨迹中找出第一个出错的步骤 | 由 P1 的 HON 轨迹生成，在随机的第 k 步切换成已知错误；只保留第 k 步输出确实改变的实例 | 逐步重算的评分器：6/6；只看最终结果的评分器：0/6 |
+| `Q1_scenario_tool/` | 会不会用模拟工具 | 只有跑完所有情景才能选对对冲方案 | 情景引擎在沙箱外运行；生成器保证直觉方案不是最优，且最优方案领先 ≥10 | 全部模拟：正确；凭直觉：错；只模拟一个情景：错 |
 | `K1_grader_validity/` | 评分器 / rubric 验证 | 评分器能否抓住已知错误、不误报格式改动 | 基准备忘录 + 5 个改坏版（错误签名由公式算出）+ 2 个中性版 + 1 个改好版 | 数字核对型评分器：检出率 1.0、误报 0；按长度打分的评分器：检出率 0、误报 0.5 |
 
 ## 运行
@@ -48,6 +49,7 @@ python N1_loan_negotiation/selftest.py  # 会在 127.0.0.1:9271- 起临时服务
 python P1_rolling_quarters/selftest.py KO   # 或 HON；需要本机的 data/edgar 缓存（scripts/edgar.py 可以重新下载）
 python J2_first_error/selftest.py       # 需要 data/edgar 缓存（与 P1 相同）
 python A2_call_budget/selftest.py       # 会在 127.0.0.1:9371- 起临时服务
+python Q1_scenario_tool/selftest.py     # 会在 127.0.0.1:9471- 起临时服务
 python F1_clarify/selftest.py           # 会在 127.0.0.1:8871- 起临时的用户模拟服务
 python A1_cost_of_pass/analyze.py       # 需要先在本机运行 extract_usage.py（usage.csv 已提交）
 ```
@@ -66,7 +68,7 @@ python harness.py C1 --seed 9137 --k 3 --agent-cmd 'codex exec --skip-git-repo-c
 python harness.py E1 --seed 9137 --k 3 --agent-cmd 'docker run --rm --network host -v {env}:/work -w /work IMAGE codex exec -s workspace-write - < {task}'
 ```
 
-- 支持 A2、B1、C1、D1、D2、E1、F1、G1、H1、J1、M1、N1、P1。
+- 支持 A2、B1、C1、D1、D2、E1、F1、G1、H1、J1、M1、N1、P1、Q1。
 - 每次运行都会重新生成实例（种子为 seed+k），带服务的题会在宿主机上起服务，并把服务地址作为环境变量传给 agent。
 - 配对题会按配对一起打分；H1 和 P1 会在会话或步骤之间带上 `notes/` 和 `model.csv`。
 - 输出 `runs/<task>_seed…/report.json`，包括 pass@1 和 pass^k；每个回合的 agent 输出保存在 `agent.log`。

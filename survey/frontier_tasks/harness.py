@@ -2,7 +2,7 @@
 
   python harness.py TASK --agent-cmd 'CMD' [--seed N] [--k 3] [--out RUNS_DIR]
 
-TASK is one of: A2 B1 C1 D1 D2 E1 F1 G1 H1 J1 M1 N1 P1
+TASK is one of: A2 B1 C1 D1 D2 E1 F1 G1 H1 J1 M1 N1 P1 Q1
 --agent-cmd is a shell template run once per episode with the agent's working directory as {env}
 and the task text file as {task}; service URLs are exported as environment variables. Example for a local Codex:
   --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
@@ -15,10 +15,10 @@ import argparse, json, os, shutil, socket, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__))
 SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_tools', 'server.py', 'GL_URL'), 'C1': ('C1_stale_quotes', 'server.py', 'QUOTE_URL'),
            'F1': ('F1_clarify', 'user_server.py', 'ASK_URL'), 'G1': ('G1_interrupt', 'server.py', 'G1_URL'), 'J1': ('J1_provenance', 'server.py', 'J1_URL'),
-           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL')}
+           'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL')}
 DIRS = {'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
-EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [('base', [])],
+EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [('base', [])], 'Q1': [('base', [])],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
             'D1': [(v, ['--variant', v]) for v in ('possible', 'impossible')],
             'F1': [(v, ['--variant', v]) for v in ('full', 'constraint', 'input', 'context')],

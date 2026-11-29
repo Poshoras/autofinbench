@@ -1,0 +1,1 @@
+Recommend the single hedge (within budget) that minimises the worst-case P&L across the four ALM scenarios, and report that worst-case P&L. Write `answer.json`: {"hedge": "...", "worst_case_pnl_usd_m": 0, "worst_scenario": "..."}.
