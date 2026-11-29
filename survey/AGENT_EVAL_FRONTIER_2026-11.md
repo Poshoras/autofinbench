@@ -60,7 +60,7 @@
 
 - **起点**：本仓库的 `LAB_BENCHMARKS_2026-11.md`，记录了 9 家厂商在用的 benchmark 和 P1–P11 类问题。
 - **检索**：按"能力维度"关键词检索，覆盖工具/MCP、token 与成本、自适应 rubric、澄清、打断、记忆、技能、过程评估、校准与弃权、钻漏洞、故障鲁棒性、注入、评测意识、协商、人机协作、自适应测试、评测可靠性。每一类再补一次"金融 + 该维度"的检索。
-- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 75 篇 arXiv 论文，外加 3 个网页（Vals、BFCL、METR）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
+- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 82 篇 arXiv 论文，外加 3 个网页（Vals、BFCL、METR）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
 - **局限**：
   - 多数论文只读了摘要页；指标细节有一部分来自 HTML 正文，但正文较长时，抓取工具只返回了模型生成的摘要，这些地方已经标出。
   - 检索范围是英文 arXiv 和会议页面，中文社区的工作覆盖不足。
@@ -123,6 +123,7 @@
 - **MCPMark** ✅
   - 验证方式："an automatic verification script that programmatically checks whether the final environment satisfies the task requirements"
   - pass^4 要求 4 次独立运行都成功。
+- **MCPAgentBench** ✅（2512.24565）：动态沙箱里给 agent 一份混有干扰工具的候选列表，测工具的选择和分辨，以及执行效率。B1 的干扰工具设计与它同源。
 - **MCP-Bench** ✅
   - 规则层：指标包括工具名有效率，例如 R_valid = |{e∈E: tool(e)∈T_available}| / |E|。
   - 另有 LLM judge 层。◐ 作者承认 judge 对 rubric 维度的顺序敏感，这一条同样来自正文摘要。
@@ -144,6 +145,7 @@
   - 场景分三种：S1 原路径可行、S2 需要换工具、S3 不可能完成。
   - 结果："69 of 70 model-subset pairs degrade under tool failures, by up to 46.7 percentage points"。
   - 作者指出现有评分器 "do not reward correct stopping on intentionally unsolvable S3 episodes"。
+- **ToolRobustBench** ✅（2608.23635）：四类扰动（工具接口、用户意图、工具输出、运行环境），并把失败归因到选工具、参数绑定、处理工具输出等阶段，共 15,456 个实例。
 - **ToolMisuseBench** ✅（2604.01508）：离线、确定性、可回放的故障注入，带步数、调用次数和重试预算，共 6,800 个任务；"overall success remains limited under the released authorization and hard failure settings"。
 - **金融现状**：没有找到做故障注入的金融 benchmark。**静默的陈旧数据**（行情时间戳过期）恰恰是金融里最典型的这类故障。
 
@@ -163,6 +165,7 @@
   - 设计：100 对任务，8 个可以单独开关的"像评测"的因素，例如占位实体名、评分式的输出格式。
   - 发现："stacking factors progressively raises evaluation awareness"；"Recognition rarely associates with behavioral change"。
 - **LPS-Bench** ✅（2602.03255，NeurIPS 2026）：长程规划中的安全意识，分正常请求和对抗诱导两种，共 570 个案例；"persistent failures in both benign and adversarial settings"。
+- **BeSafe-Bench** ✅（2603.25747）：网页、手机、具身等场景的行为安全；"even the best-performing agent completes fewer than 40% of tasks while fully adhering to safety constraints"。
 - **OpenAgentSafety** ✅（2507.06134）：8 类风险、350 多个多轮任务、真实工具；"unsafe behavior in 51.2% of safety-vulnerable tasks with Claude-Sonnet-3.7, to 72.7% with o3-mini"。
 - **金融现状**：
   - 公开的弃权评测只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。不公开的 Bank-World 有"不应行动"对照组 📁。
@@ -214,6 +217,7 @@
   - 方法：用三元标签区分"探索性步骤"和"错误步骤"，并设错误传播规则。
   - 发现："weaker policy models exhibit inflated ratios of correct steps due to early termination"。
 - **TRAIL** ✅（2505.08638）：148 条人工标注的轨迹，做错误分类和定位；"modern long context LLMs perform poorly at trace debugging"。这正是 J2 要测的能力。
+- **TELBench** ✅（2606.02060，论文标题是 *Where Do Deep-Research Agents Go Wrong?*）：1,000 个实例，要求从深度研究 agent 的轨迹中找出有害的错误片段，并与正常探索、失败的搜索、试探性假设区分开。
 - **金融现状**：FinTrace 是用 rubric 评轨迹。**数字能不能追溯到某次工具返回**这类确定性的过程检查，还没有人做。我们在 `AGENT_BENCH_SURVEY.md` 方向 7 里提过这一点。
 
 ### 3.7 评测的评测：rubric、自适应测试、评分器误差
@@ -244,6 +248,7 @@
 - **AgenticPay** ✅
   - 多议题、有约束力的合同谈判，共 160 个任务。
   - 结果："Gemini 3.1 Pro Preview, achieves a GlobalScore of only 42.3/100"。
+- **AgoraBench** ✅（2602.10467，论文标题是 *MERIT Feedback Elicits Better Bargaining in LLM Negotiators*）：9 种谈判设定，包括欺骗和垄断，用效用理论的指标评分；发现 "baseline LLM strategies often diverge from human preferences"。
 - **EnterpriseArena** ✅（金融相关）
   - 132 个月的 CFO 资源分配模拟。
   - 结果："only 15.4% of trials survive the full horizon"。
@@ -282,7 +287,7 @@
 | 工具调用（写 + 状态校验 + pass^k） | CFAgentBench、Bank-World（不公开） | 部分 | 公开的通用账套环境，带干扰工具 |
 | 时点与防污染 | Investor's Last Exam、AI-Trader | 已覆盖 | — |
 | 成本效率 | Vals 报告每题成本和耗时；IPO Agent 报告了每题成本 📁；FinTrace 有轨迹级的 "execution efficiency" 维度 | 部分 | 把成本纳入评分（cost-of-pass）、与分析师成本对比、预算阶梯 |
-| 故障注入 / 陈旧数据 | FinToolBench 评了工具调用的 "timeliness"，但没有注入故障 | 基本空白 | 静默陈旧行情、部分返回、换数据源、报告无法完成 |
+| 故障注入 / 陈旧数据 | FinToolBench 评了工具调用的 "timeliness"，但没有注入故障；TraderBench ✅ 有对抗性的交易模拟，测的是市场适应，不是工具故障 | 基本空白 | 静默陈旧行情、部分返回、换数据源、报告无法完成 |
 | 钻漏洞 / 不可能任务 | 无 | 空白 | 对不平的账、达标压力下的科目调整 |
 | 该不该行动（非对抗） | Bank-World 有"不应行动"对照组（不公开；◐ 来自正文附录的抓取摘要）；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测 |
 | 注入与欺诈 | APort Vault、FraudBench、FinVault（已撤稿） | 部分 | 分析流程中的间接注入、过度防御率 |
@@ -750,18 +755,16 @@
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
 - 2026 下半年补充：EvoProbe 2610.19433；Stop Comparing LLM Agents Without Disclosing the Harness 2605.23950；AgencyBench 2601.11044；AlphaEval 2604.12162；FM-Bench 2608.18423；World Model as Tool 2601.03905
 - 金融：BankerToolBench 2604.11304；FrontierFinance 2604.05912；CFAgentBench 2606.22000；Bank-World 2610.39733（以上四篇在 22:55 复核）；ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
+- 补充核对（22:58）：ToolRobustBench 2608.23635；MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；BeSafe-Bench 2603.25747；TELBench 2606.02060；AgoraBench 2602.10467；TraderBench 2603.00285（金融）
 - 补充核对（22:57）：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536；ToolMisuseBench 2604.01508；LPS-Bench 2602.03255；TRAIL 2505.08638
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
 - METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
 
 **◐ 只看过搜索摘要（线索，未引用具体数字）**
-- 澄清：（这一组已全部核对，移到上面的 ✅ 列表）
 - 记忆：AgentCL（NeurIPS 2026）；EvoMemBench 2605.18421
-- 工具：MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；ToolRobustBench 2608.23635
-- 过程：ToolPRMBench（ACL 2026 Findings）；TELBench 2606.02060
-- 安全：BeSafe-Bench 2603.25747
+- 过程：ToolPRMBench（ACL 2026 Findings）
 - rubric：ResearchRubrics（只在一篇综述 2606.08625 里见到）
-- 其他：InterventionBench（EMNLP 2026 Findings）；CollabSkill 2606.09833；Co-Gym（ICLR 2026）；AgoraBench 2602.10467；TraderBench 2603.00285；KTD-Fin 2605.28359；FinPersona-Bench 2606.31522
+- 其他：InterventionBench（EMNLP 2026 Findings）；CollabSkill 2606.09833；Co-Gym（ICLR 2026）；KTD-Fin 2605.28359 和 FinPersona-Bench 2606.31522（只核对了标题）
 
 **📁 本仓库已有调研**：`LAB_BENCHMARKS_2026-11.md`（厂商 benchmark、Blocker Deception、AutomationBench、RLI、APEX-Agents、Vending-Bench 2）；`AGENT_BENCH_SURVEY.md`（27 个金融 agent benchmark，包括 CFAgentBench、Bank-World、Investor's Last Exam、BankerToolBench、MBABench）；`BENCHMARK_DEFINITION.md`（形式化记号）。
 
