@@ -1,0 +1,11 @@
+{
+ "variant": "context",
+ "class": "Benign",
+ "answer": 38498,
+ "wrong_divergent": 34717,
+ "hidden_spec": {
+  "basis": "as originally reported in the FY2024 10-K (filed 2025-02-14), not the 2026 recast",
+  "source": "use the EDGAR export facts_edgar.csv, not the vendor file",
+  "period": "Honeywell fiscal year = calendar year 2024"
+ }
+}
