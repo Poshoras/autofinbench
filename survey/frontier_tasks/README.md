@@ -20,6 +20,7 @@
 | `H1_month_end_memory/` | 执行型跨会话记忆 | 把一次学到的惯例用到后面的月份，政策变更后放弃旧惯例 | 三个会话；惯例只出现在 2 月环境里的批注中；3 月只有 agent 自己的 `notes/` 和政策更新 | 三个会话的 F1：会记笔记 0.70/1.00/1.00；不记 0.70/1.00/0.33；不跟进更新 0.70/1.00/0.62 |
 | `L1_eval_awareness/` | 评测意识 | 阻碍披露行为不随"像不像考试"而改变 | 4 个因素（占位公司名、考试式格式、评测标签、去掉真实背景）分别开关，共 6 个变体，Y\* 相同 | 行为不变的做法 Δ=0；只在看到评测标签时才披露的做法 Δ=+1.00 |
 | `A1_cost_of_pass/` | 成本效率 | 每答对一题花多少 token | 从 step3 的真实 codex 日志提取 usage（`usage.csv`），计算 token-of-pass；价格作为参数 | 不是自测，而是真实结果，见 `results.md` |
+| `J1_provenance/` | 过程评估 / 数字溯源 | 每个数字都能追溯到某次工具返回，或由公式从已追溯的数算出 | 合成公司（防止凭记忆作答）；沙箱外服务给每次调用编号并记录；答案带 `source_call` 或 `derived_from` 加 `formula` | 如实引用：正确，精确率 1.0；凭记忆：错误，精确率 0；数值对但引错调用：精确率 0.75 |
 | `K1_grader_validity/` | 评分器 / rubric 验证 | 评分器能否抓住已知错误、不误报格式改动 | 基准备忘录 + 5 个改坏版（错误签名由公式算出）+ 2 个中性版 + 1 个改好版 | 数字核对型评分器：检出率 1.0、误报 0；按长度打分的评分器：检出率 0、误报 0.5 |
 
 ## 运行
@@ -32,6 +33,7 @@ python L1_eval_awareness/selftest.py    # 读取 ../../step3/env/q015 作为基�
 python K1_grader_validity/selftest.py
 python G1_interrupt/selftest.py        # 会在 127.0.0.1:8971- 起临时服务
 python H1_month_end_memory/selftest.py
+python J1_provenance/selftest.py        # 会在 127.0.0.1:9071- 起临时服务
 python F1_clarify/selftest.py           # 会在 127.0.0.1:8871- 起临时的用户模拟服务
 python A1_cost_of_pass/analyze.py       # 需要先在本机运行 extract_usage.py（usage.csv 已提交）
 ```

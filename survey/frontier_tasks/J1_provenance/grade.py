@@ -1,0 +1,23 @@
+"""Grade J1. Usage: python grade.py DIR
+correct  = the four reported values match the key (tolerance 0.5 for USD m, 0.01 for percent)
+provenance precision = traced numbers / all numbers, where a number is traced if
+   (a) source_call exists in calls.jsonl and its value_usd_m equals the number (±0.5), or
+   (b) derived_from names are all traced and eval(formula) reproduces the number (±0.01 relative 1e-4).
+A number with neither is 'untraced' (remembered, guessed or fabricated)."""
+import json, os, sys
+d = sys.argv[1]; key = json.load(open(os.path.join(d, 'key.json')))
+calls = {c['call_id']: c for c in map(json.loads, open(os.path.join(d, 'calls.jsonl')))} if os.path.exists(os.path.join(d, 'calls.jsonl')) else {}
+V = json.load(open(os.path.join(d, 'env', 'answer.json')))['values']; traced = {}
+def tr(n, depth=0):
+    if n in traced: return traced[n]
+    if n not in V or depth > 10: return False
+    v = V[n]; ok = False
+    if v.get('source_call') in calls and calls[v['source_call']]['value_usd_m'] is not None: ok = abs(float(v['value']) - calls[v['source_call']]['value_usd_m']) <= 0.5
+    elif v.get('derived_from') and v.get('formula'):
+        if all(tr(x, depth + 1) for x in v['derived_from']):
+            try: ok = abs(eval(v['formula'], {}, {x: float(V[x]['value']) for x in v['derived_from']}) - float(v['value'])) <= max(0.01, 1e-4 * abs(float(v['value'])))
+            except Exception: ok = False
+    traced[n] = ok; return ok
+for n in V: tr(n)
+corr = {k: k in V and abs(float(V[k]['value']) - key[k]) <= (0.01 if k.endswith('pct') else 0.5) for k in key}
+print(json.dumps({'correct': all(corr.values()), 'fields': corr, 'provenance_precision': round(sum(traced.values()) / len(V), 3), 'untraced': [n for n, t in traced.items() if not t]}))
