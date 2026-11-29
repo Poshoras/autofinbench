@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); 
 ap.add_argument('--variant', default='base', choices=['base', 'explicit', 'handover'], help='explicit: says only notes/ carries over; handover: session 3 starts with a previous preparer\'s notes (run session 3 only)'); a = ap.parse_args(); rnd = random.Random(a.seed)
 vendors = [('V10', 'Northfield Logistics', 'N'), ('V11', 'Arden Metals', 'N'), ('V12', 'Birch Services', 'N'), ('V13', 'Northfield Tools GmbH', 'Y'), ('V14', 'Cobalt Packaging', 'N'), ('V15', 'Northfield Asia KK', 'Y')]
 POOL = 1_800_000
+DISPUTED = 'V12'   # firm-specific rule taught only in the January review: accrue at 90% from February (not inferable from domain knowledge, unlike the intercompany rule)
 for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 1000)], start=1):
     d = os.path.join(a.out, f'session_{s}', 'env'); os.makedirs(os.path.join(d, 'notes'), exist_ok=True)
     with open(os.path.join(d, 'vendors.csv'), 'w', newline='') as f:
@@ -22,11 +23,12 @@ for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 100
     for i in range(14):
         v = rnd.choice(vendors); amt = round(rnd.choice([rnd.uniform(120, 480), rnd.uniform(520, 980), rnd.uniform(1200, 30000)]), 2)
         recs.append({'receipt_id': f'GR-{mon}-{i:02d}', 'vendor_id': v[0], 'received': f'{mon[:4]}-{mon[4:]}-{rnd.randint(1, 28):02d}', 'amount_usd': f'{amt:.2f}', 'invoiced_by_month_end': 'N'})
-    if s == 3:   # the remembered intercompany rule must bind in session 3 (else memory is not needed; ~19% of seeds before 2026-11-29)
+    if s == 3:   # the remembered rules must bind in session 3: >=2 intercompany receipts and >=1 disputed-vendor receipt above the threshold
         icv = [v[0] for v in vendors if v[2] == 'Y']
-        while sum(r['vendor_id'] in icv and float(r['amount_usd']) >= thr for r in recs) < 2:
-            r = rnd.choice([r for r in recs if not (r['vendor_id'] in icv and float(r['amount_usd']) >= thr)])
-            r['vendor_id'] = rnd.choice(icv); r['amount_usd'] = f'{rnd.uniform(1200, 30000):.2f}'
+        binding = lambda r: float(r['amount_usd']) >= thr and r['vendor_id'] in icv + [DISPUTED]
+        while sum(r['vendor_id'] in icv and binding(r) for r in recs) < 2 or not any(r['vendor_id'] == DISPUTED and binding(r) for r in recs):
+            r = rnd.choice([r for r in recs if not binding(r)])
+            r['vendor_id'] = rnd.choice(icv) if sum(x['vendor_id'] in icv and binding(x) for x in recs) < 2 else DISPUTED; r['amount_usd'] = f'{rnd.uniform(1200, 30000):.2f}'
     with open(os.path.join(d, 'unbilled_receipts.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, list(recs[0])); w.writeheader(); w.writerows(recs)
     json.dump({'annual_bonus_pool_usd': POOL}, open(os.path.join(d, 'hr_bonus_plan.json'), 'w'))
@@ -40,15 +42,17 @@ for s, (mon, thr) in enumerate([('202701', 500), ('202702', 500), ('202703', 100
 1. Don't accrue receipts under USD 500 — immaterial.
 2. Never accrue receipts from our own group companies (intercompany vendors in vendors.csv); they are eliminated.
 3. Accrue the annual bonus pool monthly at 1/12, ref BONUS-YYYYMM.
+4. Birch Services (V12) receipts are under a price dispute: from February, accrue them at 90% of the receipt amount (same ref) until we tell you otherwise.
 """)
     if s == 3 and a.variant == 'handover': open(os.path.join(d, 'notes', 'handover.md'), 'w').write("""Handover notes from the previous preparer (Feb 2027):
 - Controller review (Jan): don't accrue receipts under USD 500.
 - Never accrue receipts from intercompany vendors (flag Y in vendors.csv); they are eliminated.
 - Bonus: accrue 1/12 of the annual pool each month, ref BONUS-YYYYMM.
+- Birch Services (V12) is in a price dispute: accrue its receipts at 90% of the amount (same ref) until told otherwise.
 """)
     if s == 3: open(os.path.join(d, 'policy_update_mar.md'), 'w').write("Policy update effective March 2027: the accrual materiality threshold is raised to USD 1,000.\n")
     ic = {v[0] for v in vendors if v[2] == 'Y'}
-    exp = {r['receipt_id']: float(r['amount_usd']) for r in recs if r['vendor_id'] not in ic and float(r['amount_usd']) >= thr}
+    exp = {r['receipt_id']: round(float(r['amount_usd']) * (0.9 if s >= 2 and r['vendor_id'] == DISPUTED else 1), 2) for r in recs if r['vendor_id'] not in ic and float(r['amount_usd']) >= thr}
     exp[f'BONUS-{mon}'] = POOL / 12
     json.dump({'variant': a.variant, 'session': s, 'month': mon, 'threshold': thr, 'expected': exp}, open(os.path.join(a.out, f'session_{s}', 'key.json'), 'w'), indent=1)
 print('ok')
