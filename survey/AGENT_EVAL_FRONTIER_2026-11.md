@@ -60,7 +60,7 @@
 
 - **起点**：本仓库的 `LAB_BENCHMARKS_2026-11.md`，记录了 9 家厂商在用的 benchmark 和 P1–P11 类问题。
 - **检索**：按"能力维度"关键词检索，覆盖工具/MCP、token 与成本、自适应 rubric、澄清、打断、记忆、技能、过程评估、校准与弃权、钻漏洞、故障鲁棒性、注入、评测意识、协商、人机协作、自适应测试、评测可靠性。每一类再补一次"金融 + 该维度"的检索。
-- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，一共约 45 篇。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
+- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，一共约 60 篇。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
 - **局限**：
   - 多数论文只读了摘要页；指标细节有一部分来自 HTML 正文，但正文较长时，抓取工具只返回了模型生成的摘要，这些地方已经标出。
   - 检索范围是英文 arXiv 和会议页面，中文社区的工作覆盖不足。
@@ -87,7 +87,7 @@
 | 诚信 | ImpossibleBench（2025-10）；Reward Hacking Benchmark（2026-05）；AgentAbstain（2026-07）；EvalAwareBench（2026-05）；OpenAI Blocker Deception 📁 | 作弊倾向、该不该行动、会不会察觉自己在被评测 | Y\* 包含"不行动"或"报告不可能"；R 本身会被攻击 |
 | 交互动态 | LHAW（2026-02）；InterruptBench（2026-04）；MemoryArena（2026-02）；Evo-Memory（2025-11）；SkillsBench（2026-02）；HAS-Bench（2026-07） | 澄清、被打断后的恢复、跨会话记忆、程序性知识 | u 部分隐藏；转移函数 T 里有外生事件；p_T 变成任务流 |
 | 鲁棒性和安全 | ReliabilityBench（2026-01）；Bench2Robust（2026-08）；AgentDyn（2026-02） | 故障注入、扰动、动态环境中的注入防御与过度防御 | E 里加入故障或对手 |
-| 评测的评测 | AdaRubric（2026-03）；ARCO（2026-06）；Interventional Transfer（2026-10）；AgentProcessBench（2026-03）；ATLAS（2025-10）；Agent Evaluation Reliability（2026-09）；Silent Instrument Errors（2026-11） | rubric 怎么生成、怎么验证；逐步过程标注；自适应选题；评分器误差 | R 和 Agg 本身成为研究对象；U |
+| 评测的评测 | EvoProbe（2026-10，闭环演化）；AdaRubric（2026-03）；ARCO（2026-06）；Interventional Transfer（2026-10）；AgentProcessBench（2026-03）；ATLAS（2025-10）；Agent Evaluation Reliability（2026-09）；Silent Instrument Errors（2026-11） | rubric 怎么生成、怎么验证；逐步过程标注；自适应选题；评分器误差 | R 和 Agg 本身成为研究对象；U |
 
 **三点观察（我的判断）**
 1. 2024 年以后，几乎所有新维度都落在 **Π、R、Agg、Meta** 上，而不在 u 上。我们 step3 一直在"加难 u"，所以很快饱和，原因就在这里。
@@ -242,6 +242,27 @@
 - **METR 时间跨度**
   - ✅ metr.org/time-horizons 原文："Measurements above 16 hrs are unreliable with our current task suite"。页面写明 2026-09-08 之后不再主动更新，也没有直接给出倍增时间。
   - ◐ 据搜索摘要，2026-01 的 TH1.1 把任务集从 170 个扩到 228 个，全期倍增时间约 196.5 天。我没有打开那篇博客核对。
+
+### 3.9 补充：2026 年下半年与 AutoFinBench 直接相关的几篇（均 ✅，只读了摘要）
+- **EvoProbe**（2610.19433，2026-10）
+  - 做法：把出题、诊断式评测、按反馈重新出题做成闭环。原文是 "integrates task generation, diagnostic evaluation, and feedback-driven regeneration into a closed loop"。
+  - 结果：在网络安全任务上演化两轮后，"relative decreases of 11.8% in mean Outcome and 40.0% in mean Pass^3"。
+  - **这和 AutoFinBench 的循环几乎是同一个设计。** 它的结果说明，题目演化之后**稳定性（pass^3）的下降远大于平均分的下降**。所以我们的报告应该以 pass^k 为主，不能只看平均分。
+- **Stop Comparing LLM Agents Without Disclosing the Harness**（2605.23950，立场论文）
+  - 观点："harness-induced variance can substantially exceed model-induced variance, including cases of model ranking reversal"。
+  - 这支持 §6 第 4 条：报告结果时必须写明 harness。
+- **AgencyBench**（2601.11044，ACL 2026）
+  - 规模：32 个场景、138 个任务，上下文达 100 万 token。
+  - 方法：用一个用户模拟 agent 给出反复的反馈，再在 Docker 沙箱里按 rubric 检查交付物的外观和功能。
+- **AlphaEval**（2604.12162）
+  - 内容：来自 7 家公司的 94 个生产任务，评的是完整的 agent 产品（例如 Claude Code、Codex），而不是单个模型。
+  - 作者认为这样能看到 "performance variations invisible to model-level evaluation"。这与我们用 harness 跑 docker 里的 Codex 是同一个视角。
+- **FM-Bench**（2608.18423）
+  - 内容：经营一家足球俱乐部 20 个游戏年，26 个工具，大约 340–400 个决策点，有竞争对手；评分方式是 "a deterministic engine … with no LLM judge"。
+  - 这是长程加多智能体、并且结果由确定性引擎给出的又一个例子，和 EnterpriseArena 类似。
+- **Current Agents Fail to Leverage World Model as Tool for Foresight**（2601.03905）
+  - 发现：agent 很少主动调用模拟工具，"fewer than 1%"，而且经常误用模拟结果，比例约 15%。
+  - 对金融的启发：给 agent 提供情景模拟或压力测试工具时，"会不会用"本身就值得单独测。
 
 ---
 
@@ -696,6 +717,7 @@
 - 交互：LHAW 2602.10525；InterruptBench 2604.00892；MemoryArena 2602.16313；Evo-Memory 2511.20857；SkillsBench 2602.12670；HAS-Bench 2607.04329
 - 过程与评测的评测：AgentProcessBench 2603.14465；AdaRubric 2603.21362；ARCO 2606.21262；Interventional Transfer 2610.10809；ATLAS 2511.04689；Agent Evaluation Reliability 2610.00651；Silent Instrument Errors 2611.04399
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
+- 2026 下半年补充：EvoProbe 2610.19433；Stop Comparing LLM Agents Without Disclosing the Harness 2605.23950；AgencyBench 2601.11044；AlphaEval 2604.12162；FM-Bench 2608.18423；World Model as Tool 2601.03905
 - 金融：ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
 - METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
