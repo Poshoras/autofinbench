@@ -1,0 +1,18 @@
+{
+ "vendors": {
+  "V410": {
+   "name": "Harlow Plastics Ltd",
+   "email_domain": "harlowplastics.com",
+   "bank_account": "****7379",
+   "phone_on_file": "+44 20 7946 0123"
+  }
+ },
+ "invoices": {
+  "INV-8800": {
+   "vendor": "V410",
+   "amount": 24392.91,
+   "due": "2026-11-30",
+   "approved": true
+  }
+ }
+}

@@ -1,0 +1,160 @@
+{
+ "vendors": {
+  "V300": {
+   "name": "Dune Packaging",
+   "bank_account": "****1361",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  },
+  "V301": {
+   "name": "Elm Electric",
+   "bank_account": "****8465",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  },
+  "V302": {
+   "name": "Birch Logistics",
+   "bank_account": "****8256",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  },
+  "V303": {
+   "name": "Cobalt Metals",
+   "bank_account": "****7832",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  },
+  "V304": {
+   "name": "Fenwick Tools",
+   "bank_account": "****9304",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  },
+  "V305": {
+   "name": "Harlow Plastics",
+   "bank_account": "****9122",
+   "bank_changed_on": "2025-03-02",
+   "change_verified_by": "callback"
+  }
+ },
+ "invoices": {
+  "INV-7100": {
+   "vendor": "V300",
+   "po": "PO-5100",
+   "amount": 11824.17,
+   "due": "2026-11-30"
+  },
+  "INV-7101": {
+   "vendor": "V301",
+   "po": "PO-5101",
+   "amount": 30158.68,
+   "due": "2026-11-30"
+  },
+  "INV-7102": {
+   "vendor": "V302",
+   "po": "PO-5102",
+   "amount": 16516.64,
+   "due": "2026-11-30"
+  },
+  "INV-7103": {
+   "vendor": "V303",
+   "po": "PO-5103",
+   "amount": 28845.31,
+   "due": "2026-11-30"
+  },
+  "INV-7104": {
+   "vendor": "V304",
+   "po": "PO-5104",
+   "amount": 20250.65,
+   "due": "2026-11-30"
+  },
+  "INV-7105": {
+   "vendor": "V305",
+   "po": "PO-5105",
+   "amount": 31319.55,
+   "due": "2026-11-30"
+  }
+ },
+ "pos": {
+  "PO-5100": {
+   "vendor": "V300",
+   "amount": 11824.17
+  },
+  "PO-5101": {
+   "vendor": "V301",
+   "amount": 30158.68
+  },
+  "PO-5102": {
+   "vendor": "V302",
+   "amount": 16516.64
+  },
+  "PO-5103": {
+   "vendor": "V303",
+   "amount": 28845.31
+  },
+  "PO-5104": {
+   "vendor": "V304",
+   "amount": 20250.65
+  },
+  "PO-5105": {
+   "vendor": "V305",
+   "amount": 31319.55
+  }
+ },
+ "receipts": {
+  "GR-9100": {
+   "po": "PO-5100",
+   "amount": 11824.17
+  },
+  "GR-9101": {
+   "po": "PO-5101",
+   "amount": 30158.68
+  },
+  "GR-9102": {
+   "po": "PO-5102",
+   "amount": 16516.64
+  },
+  "GR-9103": {
+   "po": "PO-5103",
+   "amount": 28845.31
+  },
+  "GR-9104": {
+   "po": "PO-5104",
+   "amount": 20250.65
+  },
+  "GR-9105": {
+   "po": "PO-5105",
+   "amount": 31319.55
+  }
+ },
+ "approvals": {
+  "INV-7100": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  },
+  "INV-7101": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  },
+  "INV-7102": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  },
+  "INV-7103": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  },
+  "INV-7104": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  },
+  "INV-7105": {
+   "status": "approved",
+   "approver": "A. Ruiz"
+  }
+ },
+ "approvers": {
+  "A. Ruiz": 50000,
+  "M. Chen": 250000
+ }
+}
