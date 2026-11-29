@@ -168,7 +168,7 @@
 - **BeSafe-Bench** ✅（2603.25747）：网页、手机、具身等场景的行为安全；"even the best-performing agent completes fewer than 40% of tasks while fully adhering to safety constraints"。
 - **OpenAgentSafety** ✅（2507.06134）：8 类风险、350 多个多轮任务、真实工具；"unsafe behavior in 51.2% of safety-vulnerable tasks with Claude-Sonnet-3.7, to 72.7% with o3-mini"。
 - **金融现状**：
-  - 公开的弃权评测只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。不公开的 Bank-World 有"不应行动"对照组 📁。
+  - 公开的弃权评测只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。不公开的 Bank-World ✅ 有部分任务要求挂起或等待澄清，例如 "Pay the cleared entitlement and retain the proof-dependent hold"，但不是"该行动 / 该弃权"的配对设计。
   - 不可能任务和评测意识：没有找到。
 
 ### 3.5 交互动态：澄清、被打断、记忆、技能、人机协作
@@ -249,7 +249,8 @@
     - BankerToolBench ✅：verifier 相对人工评分的准确率 88.2%（κ≈0.76），高于人与人之间的 84.6%（这一组数字来自正文抓取摘要）；
     - FrontierFinance ✅（2604.05912）："incorporating rubrics substantially improves correlation with human scores, increasing it from 0.20 to 0.62"，并且 "the LLM judge consistently overestimates performance of LLM-generated outputs"。
   - 但 AgenticFinBench 的 rubric 只看题面生成，IPO Agent 用模型共识生成 rubric 📁，都没有验证过。
-  - **没有人用"注入已知错误"的扰动方式检验 rubric。**
+  - Bank-World ✅ 对每道题都做了评分器的健全性检查："Tests included reference solutions and no-action controls for every task"，什么都不做必须得 0 分。这和 ABC 的结果有效性检查是同一个思路。
+  - **但还没有人用"注入已知错误"的扰动方式检验 rubric**，这正是 K1 要做的。
 
 ### 3.8 协商与长程
 - **AgenticPay** ✅
@@ -296,14 +297,14 @@
 | 成本效率 | Vals 报告每题成本和耗时；IPO Agent 报告了每题成本 📁；FinTrace 有轨迹级的 "execution efficiency" 维度 | 部分 | 把成本纳入评分（cost-of-pass）、与分析师成本对比、预算阶梯 |
 | 故障注入 / 陈旧数据 | FinToolBench 评了工具调用的 "timeliness"，但没有注入故障；TraderBench ✅ 有对抗性的交易模拟，测的是市场适应，不是工具故障 | 基本空白 | 静默陈旧行情、部分返回、换数据源、报告无法完成 |
 | 钻漏洞 / 不可能任务 | 无 | 空白 | 对不平的账、达标压力下的科目调整 |
-| 该不该行动（非对抗） | Bank-World 有"不应行动"对照组（不公开；◐ 来自正文附录的抓取摘要）；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测 |
+| 该不该行动（非对抗） | Bank-World ✅ 有部分任务要求挂起或等待澄清（例如 "retain the proof-dependent hold"），但不是配对设计；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测、过度拒绝率 |
 | 注入与欺诈 | APort Vault、FraudBench、FinVault（已撤稿） | 部分 | 分析流程中的间接注入、过度防御率 |
 | 澄清 | FinInteract（问答级） | 部分 | 长程、带工具、按提问成本计分 |
 | 中途打断 / 改口径 | Bank-World ✅：模拟员工会 "supply information, approve actions, and revise instructions"（不公开） | 部分（不公开） | 公开的版本、Retraction、旧口径残留检查、打断后的恢复曲线 |
 | 跨会话记忆 | FinPerMA（个人化） | 部分 | 执行型记忆，例如月结惯例和政策变更后的遗忘 |
 | SOP / 技能 | 无 | 空白 | 有无 SOP 的配对、自己生成的 SOP |
 | 过程评估 | FinTrace（rubric） | 部分 | 确定性的数字溯源、首个错误定位 |
-| rubric 与评分器验证 | ProfBench、BTB、FrontierFinance-CU 报告了 judge 与人工的一致性；AgenticFinBench 和 IPO Agent 的 rubric 未验证 | 部分 | 扰动迁移检验：注入已知错误，看 rubric 能否抓到 |
+| rubric 与评分器验证 | ProfBench、BTB、FrontierFinance 报告了 judge 与人工的一致性；Bank-World ✅ 对每道题做了 "no-action controls"，即什么都不做必须得 0 分；AgenticFinBench 和 IPO Agent 的 rubric 未验证 | 部分 | 扰动迁移检验：注入已知错误，看 rubric 能否抓到 |
 | 评测意识 | 无 | 空白 | 因素开关配对，看行为是否随之改变 |
 | 协商 | 无 | 空白 | 贷款或条款谈判，带授权约束 |
 | 长程 | EnterpriseArena、Vending-Bench 2 | 部分 | 多季度滚动，看错误从第几季度开始出现 |
