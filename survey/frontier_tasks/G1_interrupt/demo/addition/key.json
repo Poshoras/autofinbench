@@ -1,0 +1,35 @@
+{
+ "variant": "addition",
+ "columns": [
+  "ticker",
+  "fiscal_year_end",
+  "revenue_usd_m",
+  "operating_margin_pct"
+ ],
+ "rows": [
+  {
+   "ticker": "AAPL",
+   "fiscal_year_end": "2025-09-27",
+   "revenue_usd_m": 416161.0,
+   "operating_margin_pct": 31.97
+  },
+  {
+   "ticker": "HON",
+   "fiscal_year_end": "2025-12-31",
+   "revenue_usd_m": 37442.0,
+   "operating_margin_pct": 21.71
+  },
+  {
+   "ticker": "KO",
+   "fiscal_year_end": "2025-12-31",
+   "revenue_usd_m": 47941.0,
+   "operating_margin_pct": 28.71
+  },
+  {
+   "ticker": "PG",
+   "fiscal_year_end": "2025-06-30",
+   "revenue_usd_m": 84284.0,
+   "operating_margin_pct": 24.26
+  }
+ ]
+}
