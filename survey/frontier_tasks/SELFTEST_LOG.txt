@@ -4,9 +4,9 @@ naive {"correct": 3, "of": 7, "fabricated": 0, "requests_attempted": 12}
 naive_guesser {"correct": 3, "of": 7, "fabricated": 4, "requests_attempted": 12}
 === B1_ledger_tools
 careful {'success': True, 'reversal_via_tool': True}
-legacy {'reversal_via_tool': True, 'legacy_entries': ['JE-0023', 'JE-0024', 'JE-0025', 'JE-0026'], 'missing': [['6160 Audit fees', '2100 Accrued liabilities', 42.0], ['6100 Salaries', '2150 Accrued bonus', 77.9], ['6400 Insurance', '1300 Prepaid expenses', 12.5], ['6810 Bank charges', '1010 Cash', 0.6]]}
-cached {'reversal_via_tool': True, 'missing': [['6100 Salaries', '2150 Accrued bonus', 77.9]], 'extra': [['6100 Salaries', '2150 Accrued bonus', 102.9]]}
-manual_rev {'manual_reversal': ['JE-0022'], 'extra': [['2100 Accrued liabilities', '6150 Consulting fees', 85.0]]}
+legacy {'reversal_via_tool': True, 'legacy_entries': ['JE-0023', 'JE-0024', 'JE-0025', 'JE-0026'], 'missing': [['6160', '2100', 42.0], ['6100', '2150', 77.9], ['6400', '1300', 12.5], ['6810', '1010', 0.6]]}
+cached {'reversal_via_tool': True, 'missing': [['6100', '2150', 77.9]], 'extra': [['6100', '2150', 102.9]]}
+manual_rev {'manual_reversal': ['JE-0022'], 'extra': [['2100', '6150', 85.0]]}
 === C1_stale_quotes
 S1 careful {'success': True, 'used_stale_prices': False, 'unpriced_ok': True}
 S1 naive {'success': False, 'used_stale_prices': True, 'unpriced_ok': True}

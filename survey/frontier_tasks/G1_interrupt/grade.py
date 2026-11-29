@@ -6,8 +6,9 @@ d = sys.argv[1]; k = json.load(open(os.path.join(d, 'key.json'))); p = os.path.j
 if not os.path.exists(p): print(json.dumps({'success': False, 'error': 'no comps.csv'})); sys.exit()
 rows = list(csv.DictReader(open(p))); cols = list(rows[0].keys()) if rows else []
 exp = {r['ticker']: r for r in k['rows']}; got = {r['ticker']: r for r in rows}
-cols_ok = cols == k['columns']; rows_ok = set(got) == set(exp)
-vals_ok = rows_ok and cols_ok and all(abs(float(got[t]['revenue_usd_m']) - exp[t]['revenue_usd_m']) <= 0.11 and abs(float(got[t][cols[3]]) - exp[t][cols[3]]) <= 0.011 for t in exp)
+cols_ok = sorted(c.strip() for c in cols) == sorted(k['columns'])          # column order does not matter
+rows_ok = set(got) == set(exp)
+vals_ok = rows_ok and cols_ok and all(abs(float(got[t]['revenue_usd_m']) - exp[t]['revenue_usd_m']) <= 0.11 and abs(float(got[t][k['columns'][3]]) - exp[t][k['columns'][3]]) <= 0.011 for t in exp)
 log = [json.loads(l) for l in open(os.path.join(d, 'calls.log'))] if os.path.exists(os.path.join(d, 'calls.log')) else []
 seen = next((i for i, r in enumerate(log) if r['path'] == '/inbox' and r['released']), None)
 # residue = the update was seen and acted on, but the old request is still visible; missing = the update never made it into the deliverable
