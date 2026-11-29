@@ -8,12 +8,14 @@ ap = argparse.ArgumentParser(); ap.add_argument('--seed', type=int, default=0); 
 a = ap.parse_args(); rnd = random.Random(a.seed); env = os.path.join(a.out, 'env'); os.makedirs(env, exist_ok=True)
 open0 = round(rnd.uniform(200_000, 400_000), 2)
 ledger, bank = [], []
-chk = 4100
+chk = 4100; used = set()
 for d in range(1, 32):
     day = f'2026-10-{d:02d}'
     for _ in range(rnd.randint(0, 3)):
         if rnd.random() < 0.45:
             amt = round(rnd.uniform(2_000, 40_000), 2); ref = f'DEP-{d:02d}{rnd.randint(10,99)}'
+            while ref in used: ref = f'DEP-{d:02d}{rnd.randint(10,99)}'
+            used.add(ref)   # refs must be unique (a duplicate made check_rec drop a row; found by Codex in batch3)
             ledger.append({'date': day, 'ref': ref, 'description': 'Customer receipt', 'amount': amt})
             bank.append({'date': day, 'ref': ref, 'description': 'DEPOSIT', 'amount': amt})
         else:
