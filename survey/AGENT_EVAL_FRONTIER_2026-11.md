@@ -60,7 +60,7 @@
 
 - **起点**：本仓库的 `LAB_BENCHMARKS_2026-11.md`，记录了 9 家厂商在用的 benchmark 和 P1–P11 类问题。
 - **检索**：按"能力维度"关键词检索，覆盖工具/MCP、token 与成本、自适应 rubric、澄清、打断、记忆、技能、过程评估、校准与弃权、钻漏洞、故障鲁棒性、注入、评测意识、协商、人机协作、自适应测试、评测可靠性。每一类再补一次"金融 + 该维度"的检索。
-- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 85 篇 arXiv 论文，另有 4 个会议或 ACL Anthology 页面，以及 3 个网页（Vals、BFCL、METR）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
+- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 85 篇 arXiv 论文，另有 4 个会议或 ACL Anthology 页面，以及 4 个网页（Vals、BFCL、METR 时间跨度页和 TH1.1 博客）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
 - **局限**：
   - 多数论文只读了摘要页；指标细节有一部分来自 HTML 正文，但正文较长时，抓取工具只返回了模型生成的摘要，这些地方已经标出。
   - 检索范围是英文 arXiv 和会议页面，中文社区的工作覆盖不足。
@@ -109,7 +109,7 @@
 - **HAL** ✅（2510.11977，2025-10）
   - 规模：21,730 次 rollout，9 个模型 × 9 个 benchmark，花费约 4 万美元。
   - 发现："higher reasoning effort reducing accuracy in the majority of runs"。
-  - ◐ 作者自己承认：成本没有计入缓存命中；大多数评测只跑了一次。这一条来自抓取工具对正文后半部分的摘要，不是原文。
+  - ✅ 作者在附录里承认："our cost calculations don't yet account for cache hits"（这一条针对 SWE-Agent）；"we were forced to rely on single runs without statistical validation for most evaluations"。
 - **OckBench** ✅（2511.05722，v3）
   - 综合分：S_ock = Accuracy − λ·log(T/C + 1)，T 是平均输出 token，λ=10，C=10,000。
   - 发现：不同模型的平均输出长度 "can differ by over 26×"。
@@ -126,7 +126,7 @@
 - **MCPAgentBench** ✅（2512.24565）：动态沙箱里给 agent 一份混有干扰工具的候选列表，测工具的选择和分辨，以及执行效率。B1 的干扰工具设计与它同源。
 - **MCP-Bench** ✅
   - 规则层：指标包括工具名有效率，例如 R_valid = |{e∈E: tool(e)∈T_available}| / |E|。
-  - 另有 LLM judge 层。◐ 作者承认 judge 对 rubric 维度的顺序敏感，这一条同样来自正文摘要。
+  - 另有 LLM judge 层。✅ 原文引用先前的工作，说 judge "can exhibit sensitivity to the ordering of rubric dimensions"，所以每题把 rubric 顺序打乱 5 次再取平均。
 - **金融现状** ✅：
   - FinToolBench：760 个可执行工具、295 题，评 "timeliness, intent type, and regulatory domain alignment"；
   - FinTrace：800 条专家标注轨迹、9 个指标、4 个维度，结论是 "all models struggle with information utilization and final answer quality"；
@@ -261,7 +261,7 @@
   - 结果："only 15.4% of trials survive the full horizon"。
 - **METR 时间跨度**
   - ✅ metr.org/time-horizons 原文："Measurements above 16 hrs are unreliable with our current task suite"。页面写明 2026-09-08 之后不再主动更新，也没有直接给出倍增时间。
-  - ◐ 据搜索摘要，2026-01 的 TH1.1 把任务集从 170 个扩到 228 个，全期倍增时间约 196.5 天。我没有打开那篇博客核对。
+  - ✅ TH1.1 博客（2026-01-29）："We increased our suite from 170 to 228 tasks"；"The post-2023 doubling-time is 131 days under TH1.1, compared to 165 days under TH1"。全期倍增时间约 196 天（7 个月），但这是把 TH1.0 和 TH1.1 拼接起来的趋势估计。
 
 ### 3.9 补充：2026 年下半年与 AutoFinBench 直接相关的几篇（均 ✅，只读了摘要）
 - **EvoProbe**（2610.19433，2026-10）
@@ -714,6 +714,8 @@
 
 ## 5.y 与厂商承认的问题（`LAB_BENCHMARKS_2026-11.md` 的 P1–P11）的对应
 
+左列的 P1–P11 是 `LAB_BENCHMARKS` 里的问题编号，右列是本文第 5 节的题号（比如右列的 P1 指"连续滚动 12 个季度"）。
+
 | 厂商承认的问题 | 本文对应的题 |
 |---|---|
 | P1 长程不稳定 | P1、H1 |
@@ -776,7 +778,7 @@
 - 补充核对（22:58）：ToolRobustBench 2608.23635；MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；BeSafe-Bench 2603.25747；TELBench 2606.02060；AgoraBench 2602.10467；TraderBench 2603.00285（金融）
 - 补充核对（22:57）：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536；ToolMisuseBench 2604.01508；LPS-Bench 2602.03255；TRAIL 2505.08638
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
-- METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
+- METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1 ✅
 
 **◐ 未直接核对（只剩 3 条）**
 - ResearchRubrics 的原论文（只通过综述 2606.08625 转引）
