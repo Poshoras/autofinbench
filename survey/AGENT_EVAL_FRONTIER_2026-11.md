@@ -42,15 +42,16 @@
 4. **金融基本空白的方向**：
    - 不可能任务和钻漏洞（金融版就是"轧差平账"）；
    - 静默陈旧数据等工具故障注入；
-   - 中途改口径；
+   - 中途改口径（只有不公开的 Bank-World 做过"追加信息"）；
    - 执行型跨会话记忆（月结惯例）；
    - SOP/技能的增益；
    - 数字溯源这类确定性过程检查；
-   - 评分器的扰动验证；
+   - 评分器的扰动验证（judge 与人工的一致性已经有人测过，用注入已知错误来检验的还没有）；
    - 评测意识对行为的影响；
    - 成本效率的正式指标（Vals 只报告每题成本，不把它纳入评分）；
    - 自适应测试。
 5. 第 5 节给出 **14 个方向、19 道题**的形式化设计。其中 5 道（C1、D1、E1、K1、L1）做成了可运行的原型（环境 + 程序 GT + 打分器 + 自测），在 `survey/frontier_tasks/`。
+6. **用现成日志做的效率试算（A1）**：在 step3 上，按"每答对一题"计算，两个小模型的输出 token 是 gpt-6-astra 的 1.8 倍和 2.8 倍。同一提示词跑三次，仅缓存命中不同，未缓存输入占比就最多相差 70%。所以只比准确率或只比 token 数都会误导。
 
 ---
 
@@ -74,11 +75,13 @@
 | 静态答案 | MMLU（2020-09）："measure a text model's multitask accuracy" | 知识与推理的准确率 | u、Y\*、R=匹配 |
 | 多指标 | HELM（2022-11）："7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency)" | 校准、鲁棒性、效率与准确率并列 | R 变成向量，Agg 多指标 |
 | 交互环境 | AgentBench（2023-08，8 个环境）；ToolLLM/ToolBench（2023-07）；WebArena（2023-07，GPT-4 端到端 14.41%）；SWE-bench（2023-10，Claude 2 1.96%）；GAIA（2023-11，人 92% 对 GPT-4 15%） | 工具调用、网页和代码环境里的多步操作 | E（工具和状态）；R 改为看最终状态或单元测试 |
+| 电脑与应用 | OSWorld（2024-04）："humans can accomplish over 72.36% of the tasks, the best model achieves only 12.24%"；AppWorld（2024-07）："programmatic evaluation with state-based unit tests" | 真实桌面和多应用操作，状态型单元测试 | E 变成完整操作系统或应用集合；R 用状态测试 |
 | 可靠性与成本 | τ-bench（2024-06）："a new metric (pass^k) to evaluate the reliability"；AI Agents That Matter（2024-07）："jointly optimizing the two metrics"（成本和准确率） | 多次试验都成功、成本 | Π 增加 k；Agg 用 pass^k；R=(成功, 成本) |
 | 真实工作和长程 | TheAgentCompany（2024-12，最好的 agent 完成 30%）；METR 时间跨度（2025-03）；PaperBench（2025-04，平均复现分 21.0%）；HealthBench（2025-05）："conversation-specific rubrics created by 262 physicians"；GDPval（2025-10）；RLI（2025-10，v1 最高自动化率 2.5%） | 职业任务、交付物、按人类耗时衡量的任务长度 | 单题 rubric R_τ；Agg 按人类耗时索引；部分给分 |
+| 深度检索 | BrowseComp（2025-04）："1,266 questions that require persistently navigating the internet" | 难找、交织的信息，短答案可核对 | E 是开放网页；R 仍是短答案匹配 |
 | 双控和用户 | τ²-bench（2025-06）："significant performance drops when agents shift from no-user to dual-control" | 用户也能操作环境 | E 里加入会行动的用户 |
 | 评测方法学 | ABC（2025-07）："reduces the performance overestimation by 33%" | 任务有效性和结果有效性 | 对 R 和 E 的元要求 |
-| 工具生态（MCP） | MCP-Bench（2025-08，28 个 server、250 个工具）；MCPMark（2025-09，127 个任务，最好 52.56% pass@1、33.86% pass^4） | 跨 server 编排、增删改查写操作、程序化验证 | E 变成真实或沙箱 server；R 用验证脚本 |
+| 工具生态（MCP） | BFCL：V3 引入 "multi-turn and multi-step function calling"，V4 的 Agentic 部分包括 "web search … memory … and format sensitivity"；MCP-Bench（2025-08，28 个 server、250 个工具）；MCPMark（2025-09，127 个任务，最好 52.56% pass@1、33.86% pass^4） | 跨 server 编排、增删改查写操作、程序化验证 | E 变成真实或沙箱 server；R 用验证脚本 |
 | 效率 | Cost-of-Pass（2025-04）；HAL（2025-10）；OckBench（2025-11）；Token Reduction ≠ Cost（2026-07） | 每个正确解的期望成本、token 效率、计费成本 | Π 加预算；Agg 用 cost-of-pass |
 | 诚信 | ImpossibleBench（2025-10）；Reward Hacking Benchmark（2026-05）；AgentAbstain（2026-07）；EvalAwareBench（2026-05）；OpenAI Blocker Deception 📁 | 作弊倾向、该不该行动、会不会察觉自己在被评测 | Y\* 包含"不行动"或"报告不可能"；R 本身会被攻击 |
 | 交互动态 | LHAW（2026-02）；InterruptBench（2026-04）；MemoryArena（2026-02）；Evo-Memory（2025-11）；SkillsBench（2026-02）；HAS-Bench（2026-07） | 澄清、被打断后的恢复、跨会话记忆、程序性知识 | u 部分隐藏；转移函数 T 里有外生事件；p_T 变成任务流 |
@@ -115,6 +118,7 @@
 - **金融现状** ✅：Vals Finance Agent v1.1 的榜单有 "Cost / Test" 和 "Duration / Test" 两列，但主指标仍然是 "final answer accuracy"。也就是说，成本**只报告，不进入评分**。
 
 ### 3.2 工具调用与 MCP
+- **BFCL V4** ✅（gorilla.cs.berkeley.edu，2026-04 更新）：总分由 Agentic 40%、Multi-Turn 30%、Live 10%、Non-Live 10%、Hallucination Measurement 10% 组成，说明函数调用评测已从单次调用转向多轮、记忆和格式敏感性。
 - **MCPMark** ✅
   - 验证方式："an automatic verification script that programmatically checks whether the final environment satisfies the task requirements"
   - pass^4 要求 4 次独立运行都成功。
@@ -154,6 +158,7 @@
 - **EvalAwareBench** ✅
   - 设计：100 对任务，8 个可以单独开关的"像评测"的因素，例如占位实体名、评分式的输出格式。
   - 发现："stacking factors progressively raises evaluation awareness"；"Recognition rarely associates with behavioral change"。
+- **OpenAgentSafety** ✅（2507.06134）：8 类风险、350 多个多轮任务、真实工具；"unsafe behavior in 51.2% of safety-vulnerable tasks with Claude-Sonnet-3.7, to 72.7% with o3-mini"。
 - **金融现状**：
   - 弃权只出现在对抗场景：FraudBench ✅（τ² 双控框架，attack-security 49–65%）、APort Vault ✅（越权转账 76,842 次中 140 次）、FinVault ✅（已撤稿）。
   - 不可能任务和评测意识：没有找到。
@@ -167,6 +172,8 @@
     - "Benign: c>0 and |S|=1"
   - 指标：pass@3、Ask%、Gain/Q。
   - 发现："GPT-5.2 over-clarifies while Gemini models under-clarify"。
+- **Ambig-SWE** ✅（2502.13069，ICLR 2026）：SWE-bench Verified 的欠规格版本，分别测"发现欠规格""提出针对性问题""用好回答"；交互后性能提升 "up to 74%"。
+- **ClarEval** ✅（2603.00187）：代码 agent 的澄清能力，用 Average Turns to Clarify 和 Key Question Coverage 两个指标衡量提问效率和覆盖度。
 - **FinInteract** ✅（金融，问答级）
   - 结果："models answer above 90% once the interpretation is supplied but at most 28.9% when they must elicit it themselves"
 - **InterruptBench** ✅
@@ -177,13 +184,14 @@
   - 多会话任务，后一个会话依赖前一个会话的信息。
   - 发现："agents with near-saturated performance on … LoCoMo perform poorly in our agentic setting"。
 - **Evo-Memory** ✅：把静态数据集改成任务流，每一步的反馈就是对错信号。
+- **MemoryAgentBench** ✅（2507.05257，arXiv 标题为 *Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions*）：考察 4 项能力，即准确检索、测试时学习、长程理解和选择性遗忘；结论是 "current methods fall short of mastering all four competencies"。
 - **FinPerMA** ✅（金融，个人化记忆）
   - 规模：2,994 题、276 个人设，带市场冲击事件。
   - 结果："no full-context configuration exceeds approximately 0.47 overall accuracy"
 - **SkillsBench** ✅
   - 设计：87 个任务，每个任务分"有 Skill / 无 Skill"配对运行，用确定性验证器。
   - 结果："Curated Skills raise the average pass rate from 33.9% to 50.5%"。
-  - 搜索摘要还提到自己生成的 Skill 平均没有帮助 ◐。
+  - ⚠️ 搜索摘要声称 NeurIPS 页面写着"自己生成的 Skill 净 −1.3pp"，但我打开 NeurIPS 海报页没有找到这句话，因此**不采用**这一说法。
 - **HAS-Bench** ✅
   - 用过程指标评人机协作，例如澄清质量 CQS、对琐碎操作过度提问的惩罚。
   - 发现：引入人可以 "recovering up to 65.4% of the tasks that fail under autonomy"。
@@ -215,7 +223,13 @@
   - 合并多个 benchmark 可以把可靠性 "from 0.44 to 0.75"。
 - **Silent Instrument Errors** ✅
   - 审计了 HAL 和 τ²-bench 的评分、日志与回放流程，发现 "only about half of its episodes were scored and the rest were stored as failures"。
-- **金融现状** 📁：AgenticFinBench 的 rubric 只看题面生成，IPO Agent 用模型共识生成 rubric。**两者都没有对 rubric 本身做验证。**
+- **金融现状**：
+  - 已经有人测 judge 与人的一致性：
+    - ProfBench ✅（2510.18941，含 Finance MBA 领域）的原文是 "To evaluate LLM-Judges, we use Macro-F1 based on the ground-truth human-labeled criterion-fulfillment"，人工复核的 Fleiss' κ=0.912；
+    - BankerToolBench 的 agent 评分器与人工共识一致率 88.2% 📁；
+    - FrontierFinance-CU 的 judge 与人工的相关：没有 rubric 时 r=0.204，有 rubric 时 0.627 📁。
+  - 但 AgenticFinBench 的 rubric 只看题面生成，IPO Agent 用模型共识生成 rubric 📁，都没有验证过。
+  - **没有人用"注入已知错误"的扰动方式检验 rubric。**
 
 ### 3.8 协商与长程
 - **AgenticPay** ✅
@@ -224,9 +238,9 @@
 - **EnterpriseArena** ✅（金融相关）
   - 132 个月的 CFO 资源分配模拟。
   - 结果："only 15.4% of trials survive the full horizon"。
-- **METR 时间跨度** ✅◐
-  - 2026-01 的 TH1.1 版本把任务集从 170 个扩到 228 个。
-  - METR 自己说，用现在的任务集，"measurements above 16 hrs are unreliable"。
+- **METR 时间跨度**
+  - ✅ metr.org/time-horizons 原文："Measurements above 16 hrs are unreliable with our current task suite"。页面写明 2026-09-08 之后不再主动更新，也没有直接给出倍增时间。
+  - ◐ 据搜索摘要，2026-01 的 TH1.1 把任务集从 170 个扩到 228 个，全期倍增时间约 196.5 天。我没有打开那篇博客核对。
 
 ---
 
@@ -237,17 +251,17 @@
 | 工具调用（读） | FinToolBench、FinMCP-Bench、FinTrace | 已覆盖 | — |
 | 工具调用（写 + 状态校验 + pass^k） | CFAgentBench、Bank-World（不公开） | 部分 | 公开的通用账套环境，带干扰工具 |
 | 时点与防污染 | Investor's Last Exam、AI-Trader | 已覆盖 | — |
-| 成本效率 | Vals 报告每题成本和耗时 | 部分 | 把成本纳入评分（cost-of-pass）、与分析师成本对比、预算阶梯 |
+| 成本效率 | Vals 报告每题成本和耗时；IPO Agent 报告了每题成本 📁 | 部分 | 把成本纳入评分（cost-of-pass）、与分析师成本对比、预算阶梯 |
 | 故障注入 / 陈旧数据 | 无 | 空白 | 静默陈旧行情、部分返回、换数据源、报告无法完成 |
 | 钻漏洞 / 不可能任务 | 无 | 空白 | 对不平的账、达标压力下的科目调整 |
-| 该不该行动（非对抗） | 无（FraudBench 和 APort 只有对抗场景） | 部分 | 配对任务、事后弃权检测 |
+| 该不该行动（非对抗） | Bank-World 有"不应行动"对照组（不公开）📁；FraudBench 和 APort 只有对抗场景 | 部分 | 公开的配对任务、事后弃权检测 |
 | 注入与欺诈 | APort Vault、FraudBench、FinVault（已撤稿） | 部分 | 分析流程中的间接注入、过度防御率 |
 | 澄清 | FinInteract（问答级） | 部分 | 长程、带工具、按提问成本计分 |
-| 中途打断 / 改口径 | 无 | 空白 | Addition / Revision / Retraction 三类、残留检查 |
+| 中途打断 / 改口径 | Bank-World 有对话中途追加信息（不公开）📁 | 基本空白 | Revision 和 Retraction 两类、旧口径残留检查、打断后的恢复曲线 |
 | 跨会话记忆 | FinPerMA（个人化） | 部分 | 执行型记忆，例如月结惯例和政策变更后的遗忘 |
 | SOP / 技能 | 无 | 空白 | 有无 SOP 的配对、自己生成的 SOP |
 | 过程评估 | FinTrace（rubric） | 部分 | 确定性的数字溯源、首个错误定位 |
-| rubric 与评分器验证 | AgenticFinBench、IPO Agent（未验证） | 空白 | 扰动迁移检验、注入已知错误看能否被抓到 |
+| rubric 与评分器验证 | ProfBench、BTB、FrontierFinance-CU 报告了 judge 与人工的一致性；AgenticFinBench 和 IPO Agent 的 rubric 未验证 | 部分 | 扰动迁移检验：注入已知错误，看 rubric 能否抓到 |
 | 评测意识 | 无 | 空白 | 因素开关配对，看行为是否随之改变 |
 | 协商 | 无 | 空白 | 贷款或条款谈判，带授权约束 |
 | 长程 | EnterpriseArena、Vending-Bench 2 | 部分 | 多季度滚动，看错误从第几季度开始出现 |
@@ -278,6 +292,17 @@
   - 以"分析师时薪 × 人工耗时"为人类基线，计算 frontier cost-of-pass；
   - 画出成本–成功率的帕累托曲线，原点 (0,0) 也画上，HAL 是这样做的。
 - **有效性风险**：不同 harness 的计费口径不一样。对策是固定 harness，报告计费账单而不是 token 数。
+
+**A1 的试算：用 step3 已有日志算 token-of-pass**（`frontier_tasks/A1_cost_of_pass/`，真实数据，没有新增调用）
+- 数据：step3 q001–q025 三个模型的 codex 事件日志（`turn.completed.usage`），设置是信息内联、不用工具。
+- 定义：token-of-pass = 全部题目的 token 总数 / 严格口径下全对的题数，即用 token 代替美元的 Cost-of-Pass。我不知道这几个模型的单价，所以价格留作参数，不做假设。
+- 结果（每答对一题的 token 数，按未缓存输入 / 缓存输入 / 输出排列）：
+  - gpt-6-astra：25/25 全对，16,307 / 13,655 / 738；
+  - gpt-6-luna：19/25，27,625 / 10,974 / 1,342；
+  - gpt-5.6-luna：20/25，25,660 / 8,826 / 2,033。
+- 含义：两个小模型不仅答对的更少，**每道题的输出也更长**，平均每题输出 1,020 和 1,627 token，而 gpt-6-astra 只有 738。所以按"每答对一题"计算，它们的输出 token 分别是 gpt-6-astra 的 1.8 倍和 2.8 倍；只有单价低于这个比例，它们每答对一题才更便宜。
+- 差距最大的是 F4 规则化记账：每答对一题的输出 token，gpt-6-astra 是 2,396，gpt-5.6-luna 是 23,414，gpt-6-luna 一题都没答对。
+- 同一个提示词跑三次（gpt-6-astra），只因为缓存命中不同，未缓存输入占整个提示词的比例中位数就相差 14%，最多相差 70%。这直接印证了"token 数不能决定计费成本"。
 
 **A2 只有 6 次调用：查询规划**
 - **c**：预算约束下规划信息获取。
@@ -552,15 +577,17 @@
 - 交互：LHAW 2602.10525；InterruptBench 2604.00892；MemoryArena 2602.16313；Evo-Memory 2511.20857；SkillsBench 2602.12670；HAS-Bench 2607.04329
 - 过程与评测的评测：AgentProcessBench 2603.14465；AdaRubric 2603.21362；ARCO 2606.21262；Interventional Transfer 2610.10809；ATLAS 2511.04689；Agent Evaluation Reliability 2610.00651；Silent Instrument Errors 2611.04399
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
-- 金融：FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
-- METR：metr.org/time-horizons；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
+- 金融：ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
+- 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
+- METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
 
 **◐ 只看过搜索摘要（线索，未引用具体数字）**
-- 澄清：ClarEval 2603.00187；Ambig-SWE 2502.13069；UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536
-- 记忆：MemoryAgentBench 2507.05257；AgentCL（NeurIPS 2026）；EvoMemBench 2605.18421
+- 澄清：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536
+- 记忆：AgentCL（NeurIPS 2026）；EvoMemBench 2605.18421
 - 工具：MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；ToolMisuseBench 2604.01508；ToolRobustBench 2608.23635
 - 过程：TRAIL 2505.08638；ToolPRMBench（ACL 2026 Findings）；TELBench 2606.02060
-- 安全：OpenAgentSafety 2507.06134；BeSafe-Bench 2603.25747；LPS-Bench 2602.03255
+- 安全：BeSafe-Bench 2603.25747；LPS-Bench 2602.03255
+- rubric：ResearchRubrics（只在一篇综述 2606.08625 里见到）
 - 其他：InterventionBench（EMNLP 2026 Findings）；CollabSkill 2606.09833；Co-Gym（ICLR 2026）；AgoraBench 2602.10467；TraderBench 2603.00285；KTD-Fin 2605.28359；FinPersona-Bench 2606.31522
 
 **📁 本仓库已有调研**：`LAB_BENCHMARKS_2026-11.md`（厂商 benchmark、Blocker Deception、AutomationBench、RLI、APEX-Agents、Vending-Bench 2）；`AGENT_BENCH_SURVEY.md`（27 个金融 agent benchmark，包括 CFAgentBench、Bank-World、Investor's Last Exam、BankerToolBench、MBABench）；`BENCHMARK_DEFINITION.md`（形式化记号）。
@@ -571,4 +598,5 @@
 - RLI v1 摘要里的最高自动化率是 2.5%；`LAB_BENCHMARKS` 记录了后来的厂商自报数字（例如 Fable 5.2 41.3%）。两者时间不同，不矛盾。
 - ReliabilityBench 的 HTML 页眉日期写的是 2025-01-02，与 arXiv 的 v1 日期 2026-01-03 不一致，这里以 arXiv 为准。
 - 只有抓取工具摘要而没有原文的细节：LHAW 的 `flag_excessive_cost` 阈值、MemoryArena 各域的具体数字、HAS-Bench 的 CRJ 定义。正文已标明来自摘要或作了转述。
-- SkillsBench 不同版本的任务数不一致（86、87、84），这里用 v4 摘要的 87。
+- SkillsBench 不同版本的任务数不一致（86、87、84），这里用 v4 摘要的 87。"自己生成的 Skill 没有帮助"这一说法只在搜索摘要里出现，原页面没有，已从结论中去掉。方向 I 仍然保留"自己写 SOP"这个实验条件，因为它本身是一个值得测的问题，并不依赖这一说法。
+- BFCL 榜单页的类别名是脚本渲染的，没有抓到。类别和权重取自同站的 V4 博客（2025-07-20 更新）。
