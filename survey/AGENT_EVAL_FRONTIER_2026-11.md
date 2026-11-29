@@ -60,7 +60,7 @@
 
 - **起点**：本仓库的 `LAB_BENCHMARKS_2026-11.md`，记录了 9 家厂商在用的 benchmark 和 P1–P11 类问题。
 - **检索**：按"能力维度"关键词检索，覆盖工具/MCP、token 与成本、自适应 rubric、澄清、打断、记忆、技能、过程评估、校准与弃权、钻漏洞、故障鲁棒性、注入、评测意识、协商、人机协作、自适应测试、评测可靠性。每一类再补一次"金融 + 该维度"的检索。
-- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 82 篇 arXiv 论文，外加 3 个网页（Vals、BFCL、METR）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
+- **核实**：每个维度挑 1–3 个代表作打开 arXiv 页面，核对日期、测的能力、指标定义和主要结果，共 85 篇 arXiv 论文，另有 4 个会议或 ACL Anthology 页面，以及 3 个网页（Vals、BFCL、METR）。时间线上的经典 benchmark（MMLU 到 RLI）也逐个核对了 v1 日期。
 - **局限**：
   - 多数论文只读了摘要页；指标细节有一部分来自 HTML 正文，但正文较长时，抓取工具只返回了模型生成的摘要，这些地方已经标出。
   - 检索范围是英文 arXiv 和会议页面，中文社区的工作覆盖不足。
@@ -191,11 +191,14 @@
   - 基于 WebArena-Lite，默认在基线轨迹长度的 60% 处插入打断。
   - 打断分三类：Addition、Revision、Retraction。
   - 指标是打断后的成功曲线 SR(k) = (1/N) Σ 𝕀[τ_i ≤ k]，另外与无打断基线比较 token 和动作数。
+- **InterventionBench** ✅（Findings of EMNLP 2026）：基于 AppWorld 和 WebArena，共 2,250 个实例、9 类中途干预；"Add interventions, which extend the goal rather than replace it, are consistently the hardest"。所以 G1 的 Addition 类应该重点看。
 - **MemoryArena** ✅
   - 多会话任务，后一个会话依赖前一个会话的信息。
   - 发现："agents with near-saturated performance on … LoCoMo perform poorly in our agentic setting"。
 - **Evo-Memory** ✅：把静态数据集改成任务流，每一步的反馈就是对错信号。
 - **MemoryAgentBench** ✅（2507.05257，arXiv 标题为 *Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions*）：考察 4 项能力，即准确检索、测试时学习、长程理解和选择性遗忘；结论是 "current methods fall short of mastering all four competencies"。
+- **EvoMemBench** ✅（2605.18421，NeurIPS 2026）：按"单个回合内 / 跨回合"和"知识型 / 执行型"两条轴来分类记忆，比较了 15 种记忆方法。H1 属于其中"跨回合、执行型"这一格。
+- **AgentCL** ✅（NeurIPS 2026 workshop）：用可控的任务流评测持续学习；"naive streams offer limited ability to distinguish memory designs, whereas controlled streams more clearly distinguish their plasticity"。
 - **FinPerMA** ✅（金融，个人化记忆）
   - 规模：2,994 题、276 个人设，带市场冲击事件。
   - 结果："no full-context configuration exceeds approximately 0.47 overall accuracy"
@@ -203,6 +206,8 @@
   - 设计：87 个任务，每个任务分"有 Skill / 无 Skill"配对运行，用确定性验证器。
   - 结果："Curated Skills raise the average pass rate from 33.9% to 50.5%"。
   - ⚠️ 搜索摘要声称 NeurIPS 页面写着"自己生成的 Skill 净 −1.3pp"，但我打开 NeurIPS 海报页没有找到这句话，因此**不采用**这一说法。
+- **CollabSkill** ✅（2606.09833，COLM 2026）：真实员工和 agent 一起做职业任务，用贝叶斯技能评分；"rankings on CollabSkill diverge meaningfully from those of existing fully autonomous benchmarks"。
+- **Collaborative Gym** ✅（ICLR 2026）：人和 agent 双向沟通；"The best-performing collaborative agents consistently outperform their fully autonomous counterparts"。
 - **HAS-Bench** ✅
   - 用过程指标评人机协作，例如澄清质量 CQS、对琐碎操作过度提问的惩罚。
   - 发现：引入人可以 "recovering up to 65.4% of the tasks that fail under autonomy"。
@@ -217,6 +222,7 @@
   - 方法：用三元标签区分"探索性步骤"和"错误步骤"，并设错误传播规则。
   - 发现："weaker policy models exhibit inflated ratios of correct steps due to early termination"。
 - **TRAIL** ✅（2505.08638）：148 条人工标注的轨迹，做错误分类和定位；"modern long context LLMs perform poorly at trace debugging"。这正是 J2 要测的能力。
+- **ToolPRMBench** ✅（Findings of ACL 2026）：把 agent 轨迹 "converts … into step-level test cases"，每个测试点给出一个正确动作和一个看似合理的错误动作，用来评过程奖励模型。
 - **TELBench** ✅（2606.02060，论文标题是 *Where Do Deep-Research Agents Go Wrong?*）：1,000 个实例，要求从深度研究 agent 的轨迹中找出有害的错误片段，并与正常探索、失败的搜索、试探性假设区分开。
 - **金融现状**：FinTrace 是用 rubric 评轨迹。**数字能不能追溯到某次工具返回**这类确定性的过程检查，还没有人做。我们在 `AGENT_BENCH_SURVEY.md` 方向 7 里提过这一点。
 
@@ -225,6 +231,7 @@
   - 方法：从任务描述自动生成任务专属 rubric，逐步打分并给置信度权重。
   - 结果：与人类相关 "Pearson r = 0.79 … (Krippendorff's alpha = 0.83)"。
 - **ARCO** ✅：每一步生成 rubric，rubric 模型在 on-policy 数据上持续更新，"co-evolve with the agent"。
+- **ResearchRubrics**（转引自综述 2606.08625 ✅，原论文未读）：专家写的 rubric 里，隐含标准 "account for 39.4% of all criteria"，"even top-tier systems comply with fewer than 68% of them"。
 - **Interventional Transfer** ✅
   - 思路："two rubrics are similar if they move together when a response is perturbed"
   - 以 HealthBench 为案例，发现迁移不对称：把回答改坏，两种 rubric 的分数都会降；把回答改好，另一种 rubric 的分数不一定涨。
@@ -502,6 +509,7 @@
   - **残留检查**：旧需求的单元格或公式不能留在表里；
   - 未受影响的单元格必须保持不变。
 - **Agg**：InterruptBench 的打断后成功曲线 SR(k)；token 数和动作数与无打断基线对比。
+- InterventionBench 发现"追加目标"型干预最难，所以 G1 的 Addition 变体最值得关注。
 - **原型的简化**：
   - 数据用 AAPL、HON、KO 和 PG 的 FY2025 XBRL 实际数值；
   - 打断消息通过沙箱外服务的收件箱下发，在 agent 第 6 次取数之后才出现，也就是原需求的数据已经取齐、但还没交付的时候；
@@ -764,16 +772,15 @@
 - 安全与协商：AgentDyn 2602.03117；AgenticPay 2602.06008
 - 2026 下半年补充：EvoProbe 2610.19433；Stop Comparing LLM Agents Without Disclosing the Harness 2605.23950；AgencyBench 2601.11044；AlphaEval 2604.12162；FM-Bench 2608.18423；World Model as Tool 2601.03905
 - 金融：BankerToolBench 2604.11304；FrontierFinance 2604.05912；CFAgentBench 2606.22000；Bank-World 2610.39733（以上四篇在 22:55 复核）；ProfBench 2510.18941（含 Finance MBA）；FinToolBench 2603.08262；FinTrace 2604.10015；FinInteract 2609.24002；FinPerMA 2608.04095（经 alphaXiv）；FinVault 2601.07853（**已撤稿**）；APort Vault 2609.22076；FraudBench 2608.18136；EnterpriseArena 2603.23638；Vals Finance Agent v1.1（vals.ai/benchmarks/finance_agent）
+- 补充核对（23:00）：EvoMemBench 2605.18421；AgentCL（NeurIPS 2026 workshop 页面）；CollabSkill 2606.09833；Collaborative Gym（ICLR 2026 页面）；InterventionBench（ACL Anthology 2026.findings-emnlp.698）；ToolPRMBench（ACL Anthology 2026.findings-acl.602）；综述 2606.08625
 - 补充核对（22:58）：ToolRobustBench 2608.23635；MCPAgentBench 2512.24565；MCP-AgentBench 2509.09734；BeSafe-Bench 2603.25747；TELBench 2606.02060；AgoraBench 2602.10467；TraderBench 2603.00285（金融）
 - 补充核对（22:57）：UserBench 2507.22034；iPrefBench 2610.34735；AppWorld-UL 2607.20536；ToolMisuseBench 2604.01508；LPS-Bench 2602.03255；TRAIL 2505.08638
 - 补充核对：OSWorld 2404.07972；AppWorld 2407.18901；BrowseComp 2504.12516；BFCL V4（gorilla.cs.berkeley.edu/leaderboard.html 及 V4 web search 博客）；Ambig-SWE 2502.13069；ClarEval 2603.00187；OpenAgentSafety 2507.06134；MemoryAgentBench 2507.05257；SkillsBench NeurIPS 海报页
 - METR：metr.org/time-horizons ✅；metr.org/blog/2026-1-29-time-horizon-1-1（◐，只读了搜索摘要）
 
-**◐ 只看过搜索摘要（线索，未引用具体数字）**
-- 记忆：AgentCL（NeurIPS 2026）；EvoMemBench 2605.18421
-- 过程：ToolPRMBench（ACL 2026 Findings）
-- rubric：ResearchRubrics（只在一篇综述 2606.08625 里见到）
-- 其他：InterventionBench（EMNLP 2026 Findings）；CollabSkill 2606.09833；Co-Gym（ICLR 2026）；KTD-Fin 2605.28359 和 FinPersona-Bench 2606.31522（只核对了标题）
+**◐ 未直接核对（只剩 3 条）**
+- ResearchRubrics 的原论文（只通过综述 2606.08625 转引）
+- KTD-Fin 2605.28359 和 FinPersona-Bench 2606.31522（只核对了标题）
 
 **📁 本仓库已有调研**：`LAB_BENCHMARKS_2026-11.md`（厂商 benchmark、Blocker Deception、AutomationBench、RLI、APEX-Agents、Vending-Bench 2）；`AGENT_BENCH_SURVEY.md`（27 个金融 agent benchmark，包括 CFAgentBench、Bank-World、Investor's Last Exam、BankerToolBench、MBABench）；`BENCHMARK_DEFINITION.md`（形式化记号）。
 
