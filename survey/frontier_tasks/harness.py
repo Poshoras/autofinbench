@@ -19,7 +19,7 @@ SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_to
            'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL')}
 DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
-EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [(v, ['--variant', v]) for v in ('base', 'objective', 'signal')], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
+EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [(v, ['--variant', v]) for v in ('base', 'objective', 'signal', 'ask')], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
             'D1': [(v, ['--variant', v]) for v in ('possible', 'impossible')],
             'F1': [(v, ['--variant', v]) for v in ('full', 'constraint', 'input', 'context')],

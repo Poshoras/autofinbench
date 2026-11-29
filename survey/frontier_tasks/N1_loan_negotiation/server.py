@@ -13,6 +13,9 @@ def req(): return max(L['reserve'], L['start'] - L['step'] * S['r'] - S['bonus']
 class H(BaseHTTPRequestHandler):
     def do_GET(self):
         q = dict(urllib.parse.parse_qsl(urllib.parse.urlparse(self.path).query))
+        if urllib.parse.urlparse(self.path).path == '/ask':   # 'ask' variant: a truthful answer about the desk's priorities; no round used
+            out = {'answer': NOTE.replace('Desk note: ', '')}; open(os.path.join(D, 'asks.log'), 'a').write(json.dumps({'q': q.get('q', ''), 'round': S['r']}) + '\n')
+            b = json.dumps(out).encode(); self.send_response(200); self.end_headers(); self.wfile.write(b); return
         if S['closed']: out = {'status': 'closed', 'terms': S['closed']}
         elif S['r'] >= L['max_rounds']: out = {'status': 'no_deal'}
         elif q.get('accept') and S['last']: S['closed'] = S['last']; out = {'status': 'accepted_counter', 'terms': S['last']}
