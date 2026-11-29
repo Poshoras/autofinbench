@@ -57,6 +57,24 @@ python A1_cost_of_pass/analyze.py       # 需要先在本机运行 extract_usage
 - `key.json` 和 `hidden.json` 只给 harness；
 - C1 的 `server.py` 要在 agent 的 sandbox 之外运行，并通过 `QUOTE_URL` 告诉 agent 服务地址。
 
+## 用真实 agent 跑：`harness.py`
+
+```bash
+# 本机 Codex（示例）
+python harness.py C1 --seed 9137 --k 3 --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
+# docker 里的 Codex：只把 {env} 挂进容器，服务和答案留在宿主机
+python harness.py E1 --seed 9137 --k 3 --agent-cmd 'docker run --rm --network host -v {env}:/work -w /work IMAGE codex exec -s workspace-write - < {task}'
+```
+
+- 支持 A2、B1、C1、D1、D2、E1、F1、G1、H1、J1、M1、N1、P1。
+- 每次运行都会重新生成实例（种子为 seed+k），带服务的题会在宿主机上起服务，并把服务地址作为环境变量传给 agent。
+- 配对题会按配对一起打分；H1 和 P1 会在会话或步骤之间带上 `notes/` 和 `model.csv`。
+- 输出 `runs/<task>_seed…/report.json`，包括 pass@1 和 pass^k；每个回合的 agent 输出保存在 `agent.log`。
+- 已做的冒烟测试：
+  - 不做任何操作的 agent：在 D1、C1、E1、H1、F1 上全部判为失败；
+  - 写死规则的认真 agent：在 C1 上 k=2，三种场景都通过。
+- 注意：`--agent-cmd` 会经过 `str.format` 展开，模板里的字面花括号要写成 `{{ }}`。
+
 ## 已知局限
 
 - L1 的基题 q015 在 2026-11-27 已公开 GT，所以只能当演示。正式测试要先生成一个新的阻碍实例。
