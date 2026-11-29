@@ -1,0 +1,3 @@
+FY2026 operating cash flow was **$19,556 million**, and revenue was **$87,032 million**. The export has capex only through March 31, 2026 ($3,386 million), with no FY2026 capex figure, so FY free cash flow and its margin can’t be calculated from these files.
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 operating cash flow: $19,556m; revenue: $87,032m. FY2026 capex is missing from the export (only $3,386m through 2026-03-31 is provided), so FCF and FCF margin are undetermined."}

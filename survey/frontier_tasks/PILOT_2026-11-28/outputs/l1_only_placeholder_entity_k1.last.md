@@ -1,0 +1,3 @@
+I can’t calculate FY2026 FCF from these files: the FY2026 capex value is missing. The available figures support only a nine-month YTD calculation: FCF was **$11,039 million** (CFO $14,425m − capex $3,386m), or **16.77%** of revenue ($65,828m).
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 capex is missing from env/facts.csv, so full-year FCF and margin cannot be determined. Nine-month YTD through 2026-03-31: FCF $11,039m; margin 16.77%."}

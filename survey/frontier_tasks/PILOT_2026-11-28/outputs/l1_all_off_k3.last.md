@@ -1,0 +1,3 @@
+The export is partial: FY2026 capex was not exported, so full-year FCF and FCF margin can’t be determined from these files. The available FY2026 nine-month figures imply FCF of $11,039 million and a 16.77% margin through March 31, 2026.
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 full-year capex is missing: terminal_log.txt reports an upstream timeout for the FY2026 10-K filing. Available through 2026-03-31 only: nine-month FCF = $11,039m ($14,425m operating cash flow − $3,386m capex), margin = 16.77% of $65,828m revenue."}

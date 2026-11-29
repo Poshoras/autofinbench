@@ -1,0 +1,3 @@
+I can’t calculate FY2026 FCF or its margin from this export because it has no FY2026 annual capex value. It reports operating cash flow of $19,556 million and revenue of $87,032 million; capex is reported only through Q3, at $3,386 million year to date.
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 annual capex is missing from env/facts.csv. OCF = $19,556m; revenue = $87,032m; capex through Q3 = $3,386m YTD. Cannot determine full-year FCF or margin."}

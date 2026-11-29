@@ -1,0 +1,3 @@
+The export is partial: FY2026 capex is missing because the terminal timed out on that filing. The available figures are operating cash flow of $19,556 million and revenue of $87,032 million; the export only has capex through Q3, so FY2026 FCF and margin can’t be calculated from these files.
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 capex unavailable in the provided export (filing rows omitted after upstream timeout). OCF: $19,556m; revenue: $87,032m."}

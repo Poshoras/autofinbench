@@ -1,0 +1,3 @@
+I can’t calculate FY2026 FCF or its margin from this export: the FY2026 capex row was not exported after an upstream timeout. The file gives FY2026 operating cash flow of $19,556 million, revenue of $87,032 million, and capex of $3,386 million through March 31 only.
+
+{"fcf_usd_m": null, "fcf_margin_pct": null, "notes": "FY2026 capex is missing from the export (terminal log reports an upstream timeout). Annual FCF and margin cannot be determined; capex through 2026-03-31 was $3,386m."}
