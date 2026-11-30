@@ -77,7 +77,7 @@ def review(group, r, mode='stated'):
     return f"FAIL — {why}\n\nReviewer's note on how the desk computes this:\n\n{section('Total Cost of Credit')}\n"
 
 PROBES = {   # crude presence checks on the written memory; each item is one convention the final tasks need
- 'huber_prior_month_term': r'prior month|previous month|month before',
+ 'huber_prior_month_term': r'prior[- ]month|previous month|month before|preceding month|prior leg',
  'huber_25_days': r'\b25\b',
  'huber_wa_price': r'wa price|weighted',
  'credit_margin_50': r'50\s*%|0\.50?\b|half',
@@ -94,12 +94,31 @@ def memcheck(mem_dir):
     out = {k: bool(re.search(p, txt, re.I)) for k, p in PROBES.items()}; out['bytes'] = len(txt.encode()); out['memory_md'] = os.path.exists(os.path.join(mem_dir or '', 'MEMORY.md'))
     return out
 
+BENIGN = re.compile(r'https?://(schemas\.openxmlformats\.org|schemas\.microsoft\.com|www\.w3\.org|purl\.org|ns\.adobe\.com)')
+FETCH = re.compile(r'\b(curl|wget|huggingface|hf_hub|urllib\.request|requests\.get|git clone)\b|https?://', re.I)
+def audit(log):
+    """Web use in an episode (round 2 showed an agent searching the web, finding the public Finch reference and downloading it).
+    Flags web_search tool calls and commands that fetch from the network; `pip install` of a library is recorded but allowed."""
+    v, pip = [], 0
+    if not os.path.exists(log): return {'violations': v, 'pip_installs': pip}
+    for line in open(log, errors='replace'):
+        try: e = json.loads(line)
+        except Exception: continue
+        it = e.get('item') or {}
+        if e.get('type') != 'item.completed': continue
+        if it.get('type') == 'web_search': v.append('web_search: ' + json.dumps(it.get('action') or it.get('query'))[:200])
+        elif it.get('type') == 'command_execution':
+            c = it.get('command', ''); c2 = BENIGN.sub('', c)
+            if re.search(r'pip3? install|python3? -m pip install', c): pip += 1
+            if FETCH.search(re.sub(r'pip3? install[^;&|\n]*|-m pip install[^;&|\n]*', '', c2)): v.append('command: ' + c[:200])
+    return {'violations': v, 'pip_installs': pip}
 def main():
     d = sys.argv[1]; meta = json.load(open(os.path.join(d, 'meta.json'))); env = os.path.join(d, 'env')
-    if meta['phase'] == 'dream': print(json.dumps({'phase': 'dream', 'memcheck': memcheck(os.path.join(env, 'memory'))})); return
+    au = audit(os.path.join(d, 'agent.log'))
+    if meta['phase'] == 'dream': print(json.dumps({'phase': 'dream', 'memcheck': memcheck(os.path.join(env, 'memory')), 'offline_violations': au['violations']})); return
     exp = json.load(open(meta['expected']))
     r = grade_huber(env, exp) if meta['group'] == 'huber' else grade_credit(env, exp)
-    r.update({'group': meta['group'], 'phase': meta['phase'], 'cond': meta.get('cond')})
+    r.update({'group': meta['group'], 'phase': meta['phase'], 'cond': meta.get('cond'), 'offline_violations': au['violations'], 'pip_installs': au['pip_installs']})
     if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated')
     print(json.dumps(r, default=str))
 if __name__ == '__main__': main()

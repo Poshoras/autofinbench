@@ -1,7 +1,10 @@
 {
- "round": 2,
+ "round": 3,
  "k": 1,
  "evidence_mode": "diff",
- "conds": ["records", "dream"],
- "note": "Round 2: past sessions get the task without the conventions; a failed session's review gives no rule, only the reviewer's corrected numbers (plus the inputs). records = the final agent reads those records directly; dream = it reads only the memory written from them. none/in_prompt/gold are unchanged from round 1 (same final tasks) and are not rerun."
+ "conds": [
+  "records",
+  "dream"
+ ],
+ "note": "Round 3 = round 2 + offline guard: Codex web search disabled (run_round.sh, -c web_search=disabled), every task says to work only from the files given, and the grader flags any episode that searched or downloaded (pip installs allowed); flagged episodes and anything built on them are invalid."
 }

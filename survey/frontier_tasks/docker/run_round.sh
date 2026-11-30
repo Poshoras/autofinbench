@@ -5,7 +5,7 @@
 #   bash docker/run_round.sh G1 F1          # only these tasks
 # Nothing is downloaded: the episode containers use the same base image as your Codex container, and the Codex CLI
 # plus auth.json are copied out of that container once (into BENCH_HOME). The repo and everything else in it stay out.
-# Env (optional): K, SEED, SANDBOX, BENCH_HOME, VARIANTS (comma-separated subset of variants), MEMORY (full_context,rag,rag_tool for H1 R1 MEM1 MEM2), IMAGE (an image that already has `codex` on PATH, e.g. built from docker/Dockerfile)
+# Env (optional): CODEX_ARGS (extra codex exec arguments; FM defaults to -c web_search=disabled), K, SEED, SANDBOX, BENCH_HOME, VARIANTS (comma-separated subset of variants), MEMORY (full_context,rag,rag_tool for H1 R1 MEM1 MEM2), IMAGE (an image that already has `codex` on PATH, e.g. built from docker/Dockerfile)
 set -uo pipefail
 cd "$(dirname "$0")/.."                                   # survey/frontier_tasks
 [ -f /.dockerenv ] && { echo "Run this on the host, not inside a container."; exit 1; }
@@ -36,11 +36,12 @@ printf '#!/bin/sh\nexec python3 "$@"\n' > "$BENCH_HOME/bin/python"; chmod +x "$B
 # 2. how the container reaches the services the harness starts on this host
 if [ "$(uname)" = Linux ]; then NET="--network host"; URLHOST=127.0.0.1; else NET=""; URLHOST=host.docker.internal; fi
 
+case " $TASKS " in *" FM "*) CODEX_ARGS=${CODEX_ARGS:--c web_search=disabled};; esac   # FM: the agent must not look the Finch answers up online
 SEED=${SEED:-$(python3 -c 'import secrets; print(secrets.randbelow(10**6))')}; mkdir -p runs; echo "$SEED" >> runs/.seeds
 AGENT="docker run --rm -i $NET --user $(id -u):$(id -g) -e HOME=/codexhome -e CODEX_HOME=/codexhome \
  -e QUOTE_URL -e GL_URL -e A2_URL -e ASK_URL -e G1_URL -e J1_URL -e DESK_URL -e SIM_URL -e MEM_URL \
  -v $BENCH_HOME/home:/codexhome -v $BENCH_HOME/bin/python:/usr/local/bin/python:ro $MNT -v {env}:/work -w /work $BASE \
- $RUN exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true - < {task}"
+ $RUN exec --json --ephemeral --skip-git-repo-check -s $SANDBOX -c sandbox_workspace_write.network_access=true ${CODEX_ARGS:-} - < {task}"
 
 for T in $TASKS; do
   echo "=== $T (k=$K)"; python3 harness.py "$T" --seed "$SEED" --k "$K" --url-host "$URLHOST" ${VARIANTS:+--variants "$VARIANTS"} ${MEMORY:+--memory "$MEMORY"} --agent-cmd "$AGENT" || echo "!!! $T failed, continuing"

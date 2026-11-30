@@ -1,0 +1,213 @@
+{
+ "task": "FM",
+ "seed": 396427,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "huber:records",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "records"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "evidence_mode": "diff"
+  },
+  {
+   "k": 1,
+   "variant": "huber:dream",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "dream"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "evidence_mode": "diff",
+   "memcheck": {
+    "huber_prior_month_term": false,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": true,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": true,
+    "bytes": 4836,
+    "memory_md": true
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:records",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901238,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "records"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "evidence_mode": "diff"
+  },
+  {
+   "k": 1,
+   "variant": "credit:dream",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901238,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "dream"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "evidence_mode": "diff",
+   "memcheck": {
+    "huber_prior_month_term": false,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": true,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": true,
+    "bytes": 4836,
+    "memory_md": true
+   }
+  }
+ ],
+ "fm_round": {
+  "round": 2,
+  "k": 1,
+  "evidence_mode": "diff",
+  "conds": [
+   "records",
+   "dream"
+  ],
+  "note": "Round 2: past sessions get the task without the conventions; a failed session's review gives no rule, only the reviewer's corrected numbers (plus the inputs). records = the final agent reads those records directly; dream = it reads only the memory written from them. none/in_prompt/gold are unchanged from round 1 (same final tasks) and are not rerun."
+ },
+ "pass@1": {
+  "huber:records": true,
+  "huber:dream": true,
+  "credit:records": true,
+  "credit:dream": true
+ },
+ "pass^1": {
+  "huber:records": true,
+  "huber:dream": true,
+  "credit:records": true,
+  "credit:dream": true
+ },
+ "usage_total": {
+  "input_tokens": 1602901,
+  "cached_input_tokens": 1392256,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 19877,
+  "reasoning_output_tokens": 1070
+ },
+ "token_of_pass": {
+  "input_tokens": 400725,
+  "cached_input_tokens": 348064,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4969,
+  "reasoning_output_tokens": 268
+ }
+}

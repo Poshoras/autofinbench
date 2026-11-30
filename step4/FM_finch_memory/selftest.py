@@ -94,6 +94,15 @@ def main():
             row = next(csv.reader(open(os.path.join(fdir, 'corrected_exposure.csv'))))
             if row[1:8] != json.load(open(os.path.join(H, 'data', 'huber', 'evidence', 'expected.json')))['index_names']: fails.append(('huber corrected header', row))
         print(f'{group:6s} diff-mode evidence + records: files {names}')
+    # offline audit: web_search items and downloads are violations; pip installs and XML namespace URLs are not
+    import grade as G2
+    cases = [({'type': 'web_search', 'action': {'query': 'cost of credit NPW'}}, 1), ({'type': 'command_execution', 'command': "curl -fLsS 'https://huggingface.co/x.xlsx' -o /tmp/r.xlsx"}, 1),
+             ({'type': 'command_execution', 'command': "python - <<'PY'\nns={'m':'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}\nPY"}, 0),
+             ({'type': 'command_execution', 'command': 'python -m pip install openpyxl -q'}, 0)]
+    for item, want in cases:
+        lp = os.path.join(tmp, 'audit.log'); open(lp, 'w').write(json.dumps({'type': 'item.completed', 'item': item}) + '\n')
+        if len(G2.audit(lp)['violations']) != want: fails.append(('audit', item))
+    print('offline audit cases:', 'ok' if not any(f[0] == 'audit' for f in fails if isinstance(f, tuple)) else 'FAILED')
     shutil.rmtree(tmp); print('SELFTEST', 'OK' if not fails else f'FAILED {fails}')
     sys.exit(1 if fails else 0)
 if __name__ == '__main__': main()

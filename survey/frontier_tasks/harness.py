@@ -112,18 +112,20 @@ def fm_run(base, k, cmd, conds, mode='stated'):
     def fmgen(out, *args): subprocess.run([sys.executable, os.path.join(G, 'gen.py'), '--out', out, *args], check=True, capture_output=True)
     for grp in FM_GROUPS:
         ed = os.path.join(d, f'evidence_{grp}'); fmgen(ed, '--group', grp, '--phase', 'evidence', '--evidence-mode', mode); episode('FM', ed, cmd); r = grade('FM', ed)
-        open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed); evg[grp] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error')}
+        open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed); evg[grp] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error', 'offline_violations')}
     mem, mc = None, None
     if 'dream' in conds:
         dd = os.path.join(d, 'dream'); fmgen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd)); episode('FM', dd, cmd)
-        mem = os.path.join(dd, 'env', 'memory'); mc = grade('FM', dd).get('memcheck')
+        mem = os.path.join(dd, 'env', 'memory'); dg = grade('FM', dd); mc = dict(dg.get('memcheck') or {}, offline_violations=dg.get('offline_violations'))
     out = []
     for grp in FM_GROUPS:
         for c in conds:
             fd = os.path.join(d, f'final_{grp}_{c}')
             fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []), *(['--records-dirs', ','.join(evd)] if c == 'records' else []))
             episode('FM', fd, cmd); r = grade('FM', fd)
-            out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')), 'evidence': evg, 'evidence_mode': mode, **({'memcheck': mc} if c == 'dream' else {})})
+            tainted = any(v.get('offline_violations') for v in evg.values()) and c in ('records', 'dream') or (c == 'dream' and bool((mc or {}).get('offline_violations')))
+            out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')) and not r.get('offline_violations') and not tainted,
+                        'valid': not r.get('offline_violations') and not tainted, 'evidence': evg, 'evidence_mode': mode, **({'memcheck': mc} if c == 'dream' else {})})
     return out
 URL_HOST = '127.0.0.1'   # host name the agent uses to reach services; host.docker.internal for Docker Desktop (Mac/Windows)
 def grade(task, *dirs):

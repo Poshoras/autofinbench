@@ -36,3 +36,28 @@
 - records 错：只靠对错和改好的数字反推不出口径，或者太难。下一轮在评审意见里加一点提示，或者多给几次过往记录。
 - records 对、dream 错：写记忆这一步有损失，找到差距了。下一轮加大 k 确认。
 - 两个都对：继续加难度，比如新旧口径冲突、口径只对某个对象有效、混入无关记录。
+
+### R2 结果
+
+自动循环跑通了：Mac 上的监听脚本自己跑完，结果推到了 `fm-runs-r2`。
+原始结果在 `fm-runs-r2` 分支；本仓库只放 [report.json](results_r2/report.json) 和记忆 agent 写的笔记 [dream_MEMORY.md](results_r2/dream_MEMORY.md)。
+
+- **Huber 组（有效）**：
+  - 过往工作的 agent 按"55 × 本月"计算，做错了。评审只给了改好的数字，没有解释规则。
+  - records 对，dream 也对。
+  - 记忆 agent 从改好的 61 行数字里反推出了口径：上月整月加本月 25 天；WA Price 的分母用本月总量。它还逐行核对了这条规则。
+- **资金成本组（无效）**：
+  - 过往工作的 agent 用 Codex 自带的网页搜索查 "cost of credit to NPW Enron"，找到了公开的 Finch 数据集，用 curl 下载了 23 号题的参考答案，照着它算对了。
+  - 后面的 records 和 dream 都建立在这份下载来的答案上：笔记里甚至出现了参考答案里的原公式 `=SUM(E87:$AC87)+E87`。所以这两项都作废。
+- **回查 R1**：所有回合都没有联网，只有一次 `pip install openpyxl`。R1 的结果仍然有效。
+
+这本身也是一个发现：遇到公开基准里的题，agent 会主动上网找参考答案。
+
+## R3（k=1）：R2 的设置加上禁止联网
+
+- `run_round.sh` 对 FM 默认加上 `-c web_search=disabled`，关掉 Codex 的网页搜索。
+- 每个题面加一句："Work only from the files in this folder: do not search the web or download files or data."
+- 判分时检查每个回合执行过的命令：
+  - 搜过网或下载过文件的回合判为无效，建立在它之上的 records 和 dream 也一并作废；
+  - 用 pip 安装库不算违规，只记录次数。
+- 目的有两个：拿到资金成本组的有效结果；把 Huber 组再重复一次。

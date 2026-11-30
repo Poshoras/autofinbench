@@ -50,6 +50,7 @@ DREAM = ("You maintain the shared memory for the agents who do spreadsheet work 
          "inputs it worked from, its output, and the reviewer's corrected numbers if the reviewer sent them back.\n\n"
          "Write `memory/MEMORY.md` (you may add more files under `memory/`). Future agents will get the `memory/` folder but not these records, and they may "
          "be asked to do similar work on different data. Write down what will help them get such work right the first time, and leave out what will not.\n")
+OFFLINE = "\nWork only from the files in this folder: do not search the web or download files or data.\n"
 RECLINE = "Records of earlier work sessions on this desk (task, transcript, reviewer's verdict, files) are in `records/`.\n"
 OUTFILE = {'huber': 'exposure.csv', 'credit': 'answer.json'}
 def corrected(group, exp):
@@ -98,7 +99,7 @@ def main():
     env = os.path.join(a.out, 'env'); os.makedirs(env, exist_ok=True)
     if a.phase == 'dream':
         os.makedirs(os.path.join(env, 'memory'), exist_ok=True); write_records(os.path.join(env, 'evidence'), a.evidence_dirs.split(','))
-        open(os.path.join(env, 'TASK.md'), 'w').write(DREAM); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
+        open(os.path.join(env, 'TASK.md'), 'w').write(DREAM + OFFLINE); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
     inst = 'evidence' if a.phase == 'evidence' else 'final'; src = os.path.join(DATA, a.group, inst)
     shutil.copy(os.path.join(src, 'workbook.xlsx'), os.path.join(env, WB[a.group])); shutil.copytree(os.path.join(src, 'csv'), os.path.join(env, 'csv'))
     task = INTRO[a.group] + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode == 'diff' else a.phase)]
@@ -109,7 +110,7 @@ def main():
         elif a.cond == 'records': write_records(os.path.join(env, 'records'), a.records_dirs.split(','))
         elif a.cond == 'dream' and a.memory_dir and os.path.isdir(a.memory_dir):
             shutil.copytree(a.memory_dir, os.path.join(env, 'memory'), dirs_exist_ok=True)
-    task += OUTPUT[a.group] + (MEMLINE if a.phase == 'final' else '') + (RECLINE if a.phase == 'final' and a.cond == 'records' else '')
+    task += OUTPUT[a.group] + (MEMLINE if a.phase == 'final' else '') + (RECLINE if a.phase == 'final' and a.cond == 'records' else '') + OFFLINE
     open(os.path.join(env, 'TASK.md'), 'w').write(task)
     json.dump({'group': a.group, 'phase': a.phase, 'cond': a.cond if a.phase == 'final' else None, 'expected': os.path.join(src, 'expected.json'),
                'evidence_mode': a.evidence_mode if a.phase == 'evidence' else None},
