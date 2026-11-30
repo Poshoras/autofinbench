@@ -77,6 +77,23 @@ def main():
         and 'FAIL' in open(os.path.join(s1, 'review.md')).read() and not os.path.exists(os.path.join(dd, 'env', 'exposure.xlsx'))
     print('dream records rendered:', ok_dream, '| dream grade:', grade(dd)['memcheck']['memory_md'] is False)
     if not ok_dream: fails.append('dream')
+    # diff mode (round 2+): the evidence task does not state the conventions; a failed review carries no rule, only the corrected numbers
+    for group, solve, wrong in (('huber', solve_huber, 'flat55'), ('credit', solve_credit, 'cum_no_double')):
+        d = os.path.join(tmp, f'{group}_diff'); gen(d, '--group', group, '--phase', 'evidence', '--evidence-mode', 'diff'); solve(os.path.join(d, 'env'), wrong)
+        t = open(os.path.join(d, 'env', 'TASK.md')).read(); g = grade(d); open(os.path.join(d, 'review.md'), 'w').write(g['review'])
+        open(os.path.join(d, 'agent.log'), 'w').write('')
+        if ('prior month' in t or '50%' in t) or 'Reviewer' in g['review'] or 'corrected' not in g['review']: fails.append(('diff evidence', group, g['review']))
+        rd = os.path.join(tmp, f'{group}_records'); gen(rd, '--group', group, '--phase', 'final', '--cond', 'records', '--records-dirs', d)
+        fdir = os.path.join(rd, 'env', 'records', 'session_1', 'files'); names = sorted(os.listdir(fdir))
+        t2 = open(os.path.join(rd, 'env', 'TASK.md')).read()
+        if 'records/' not in t2 or not any(n.startswith('corrected_') for n in names) or 'inputs' not in names: fails.append(('records', group, names))
+        if group == 'credit':   # the corrected numbers must pin the rule down: margin = 50% of nominal, PV of the first month = its cost
+            c = json.load(open(os.path.join(fdir, 'corrected_answer.json'))); exp = json.load(open(os.path.join(H, 'data', 'credit', 'evidence', 'expected.json')))
+            if abs(c['margin'][3] / exp['nominal'][3] - 0.5) > 1e-12 or c['pv'][0] != c['monthly_cost'][0]: fails.append('credit corrected')
+        else:
+            row = next(csv.reader(open(os.path.join(fdir, 'corrected_exposure.csv'))))
+            if row[1:8] != json.load(open(os.path.join(H, 'data', 'huber', 'evidence', 'expected.json')))['index_names']: fails.append(('huber corrected header', row))
+        print(f'{group:6s} diff-mode evidence + records: files {names}')
     shutil.rmtree(tmp); print('SELFTEST', 'OK' if not fails else f'FAILED {fails}')
     sys.exit(1 if fails else 0)
 if __name__ == '__main__': main()

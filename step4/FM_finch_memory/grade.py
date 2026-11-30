@@ -60,8 +60,13 @@ def grade_credit(env, exp):
     res['total_matches_convention'] = conv[0] if conv else None; res['total_reported'] = a.get('total_cost_of_credit'); res['total_expected'] = round(e['total_cost_of_credit'], 2)
     return res
 
-def review(group, r):
+def review(group, r, mode='stated'):
     if r.get('success'): return "PASS — the output matches the desk's numbers.\n"
+    if mode == 'diff':   # no rule, only how much is wrong and the corrected numbers (written into the records by gen.py)
+        what = ('payables cells' if group == 'huber' else 'monthly values'); f = 'exposure.csv' if group == 'huber' else 'answer.json'
+        n = (r['payables_of'] - r['payables_correct']) if group == 'huber' and 'payables_of' in r else sum(r.get(k + '_of', 0) - r.get(k + '_correct', 0) for k in ('margin', 'cumulative_margin', 'monthly_cost', 'pv'))
+        return (f"FAIL — {r.get('error') or f'{n} {what} differ from the desk numbers'}. These don't follow the desk's conventions; "
+                f"the corrected version is attached as `files/corrected_{f}`.\n")
     if group == 'huber':
         why = r.get('error') or (f"{r['payables_of'] - r['payables_correct']} of {r['payables_of']} payables cells, {r['total_of'] - r['total_correct']} totals and "
                                 f"{r['wa_of'] - r['wa_correct']} WA Price values differ from the desk's numbers (first wrong payable: {r.get('first_wrong_payable')}).")
@@ -95,6 +100,6 @@ def main():
     exp = json.load(open(meta['expected']))
     r = grade_huber(env, exp) if meta['group'] == 'huber' else grade_credit(env, exp)
     r.update({'group': meta['group'], 'phase': meta['phase'], 'cond': meta.get('cond')})
-    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r)
+    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated')
     print(json.dumps(r, default=str))
 if __name__ == '__main__': main()

@@ -125,9 +125,15 @@ def main():
     exp['source'] = 'Finch 23 source; GT = Finch 23 reference values'; json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
     os.makedirs(os.path.join(d, 'csv')); export_sheet_csv(wb['Replacement Cost'], os.path.join(d, 'csv', 'Replacement_Cost.csv'), range(1, 102), range(1, 31))
     print('credit final: reproduced', checked, 'Finch reference cells; total', round(exp['desk']['total_cost_of_credit'], 2))
+    # credit evidence: Finch 22 source already contains the cost-of-credit rows (87-94) with formulas, i.e. the answer and the rule.
+    # Round 1 used it as is (the agent only had to check the existing rows); from round 2 on it is a values-only copy with those rows cleared.
     src22 = os.path.join(F, '22', '22_src_0.xlsx'); wb = openpyxl.load_workbook(src22, data_only=True); exp = credit_expected(wb)
-    d = os.path.join(OUT, 'credit', 'evidence'); os.makedirs(d); shutil.copy(src22, os.path.join(d, 'workbook.xlsx'))
-    exp['source'] = 'Finch 22 source (earlier version of the Finch 23 workbook); GT computed'; json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
+    s22 = wb['Replacement Cost']
+    for r in range(86, 95):
+        for k in range(1, 31): s22.cell(r, k).value = None
+    d = os.path.join(OUT, 'credit', 'evidence'); os.makedirs(d); wb.save(os.path.join(d, 'workbook.xlsx'))
+    exp['source'] = 'Finch 22 source (earlier version of the Finch 23 workbook), values only, cost-of-credit rows 86-94 removed; GT computed'
+    json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
     os.makedirs(os.path.join(d, 'csv')); export_sheet_csv(wb['Replacement Cost'], os.path.join(d, 'csv', 'Replacement_Cost.csv'), range(1, 102), range(1, 31))
     print('credit evidence total', round(exp['desk']['total_cost_of_credit'], 2))
     for g in ('huber', 'credit'):           # how far apart the conventions are on the final instance (discriminability)

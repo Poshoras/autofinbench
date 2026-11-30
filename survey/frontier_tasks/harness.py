@@ -99,15 +99,19 @@ def memory_run(T, base, k, seed, cmd, modes):
         if mode == 'rag_tool': g['recall_queries'] = sum(1 for _ in open(os.path.join(fd, 'recall.log'))) if os.path.exists(os.path.join(fd, 'recall.log')) else 0
         out.append({'k': k, 'variant': mode, 'prefix': prefix, 'final': g, 'success': ok})
     return out
-FM_GROUPS, FM_CONDS = ('huber', 'credit'), ('none', 'in_prompt', 'gold', 'dream')
-def fm_run(base, k, cmd, conds):
+FM_GROUPS, FM_CONDS = ('huber', 'credit'), ('none', 'in_prompt', 'records', 'gold', 'dream')
+def fm_round():
+    """Round settings in step4/FM_finch_memory/round.json (evidence_mode, conds); defaults reproduce round 1."""
+    p = os.path.join(H, DIRS['FM'], 'round.json')
+    return json.load(open(p)) if os.path.exists(p) else {}
+def fm_run(base, k, cmd, conds, mode='stated'):
     """FrontierMemory-style flow on the Finch seed. 1) evidence: one past session per group (conventions stated, as in Finch), graded; the reviewer's
     verdict is saved next to the run. 2) dream: a memory agent sees only the records (task, transcript, review) and writes memory/. 3) final: each group's
     final task (conventions not stated) under each condition. Success is judged on the final tasks; the evidence and dream results are kept for diagnosis."""
     G = os.path.join(H, DIRS['FM']); d = os.path.join(base, f'k{k}'); evd, evg = [], {}
     def fmgen(out, *args): subprocess.run([sys.executable, os.path.join(G, 'gen.py'), '--out', out, *args], check=True, capture_output=True)
     for grp in FM_GROUPS:
-        ed = os.path.join(d, f'evidence_{grp}'); fmgen(ed, '--group', grp, '--phase', 'evidence'); episode('FM', ed, cmd); r = grade('FM', ed)
+        ed = os.path.join(d, f'evidence_{grp}'); fmgen(ed, '--group', grp, '--phase', 'evidence', '--evidence-mode', mode); episode('FM', ed, cmd); r = grade('FM', ed)
         open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed); evg[grp] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error')}
     mem, mc = None, None
     if 'dream' in conds:
@@ -116,9 +120,10 @@ def fm_run(base, k, cmd, conds):
     out = []
     for grp in FM_GROUPS:
         for c in conds:
-            fd = os.path.join(d, f'final_{grp}_{c}'); fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []))
+            fd = os.path.join(d, f'final_{grp}_{c}')
+            fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []), *(['--records-dirs', ','.join(evd)] if c == 'records' else []))
             episode('FM', fd, cmd); r = grade('FM', fd)
-            out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')), 'evidence': evg, **({'memcheck': mc} if c == 'dream' else {})})
+            out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')), 'evidence': evg, 'evidence_mode': mode, **({'memcheck': mc} if c == 'dream' else {})})
     return out
 URL_HOST = '127.0.0.1'   # host name the agent uses to reach services; host.docker.internal for Docker Desktop (Mac/Windows)
 def grade(task, *dirs):
@@ -143,7 +148,8 @@ def main():
     T = a.task; base = os.path.join(a.out, f'{T}_seed{a.seed}_{time.strftime("%Y%m%d-%H%M%S")}'); os.makedirs(base); report = {'task': T, 'seed': a.seed, 'k': a.k, 'runs': []}
     for k in range(1, a.k + 1):
         if T == 'FM':
-            report['runs'] += fm_run(base, k, a.agent_cmd, [c for c in FM_CONDS if not a.variants or c in a.variants.split(',')])
+            rc = fm_round(); want = a.variants.split(',') if a.variants else rc.get('conds', ['none', 'in_prompt', 'gold', 'dream']); report['fm_round'] = rc
+            report['runs'] += fm_run(base, k, a.agent_cmd, [c for c in FM_CONDS if c in want], rc.get('evidence_mode', 'stated'))
         elif a.memory and T in MEMTASKS:
             report['runs'] += memory_run(T, base, k, a.seed + k, a.agent_cmd, a.memory.split(','))
         elif T in PAIRS:

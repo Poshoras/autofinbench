@@ -47,6 +47,8 @@
 
 ## 运行
 
+自动迭代：在 Mac 上运行 `caffeinate -i bash step4/FM_finch_memory/mac_watch.sh`，之后每推一次新的 `round.json` 就会自动跑一轮，结果推到 `fm-runs-r<轮次>` 分支。各轮的设置和结果见 [ROUNDS.md](ROUNDS.md)。
+
 ```bash
 python step4/FM_finch_memory/selftest.py                 # 在仓库根目录
 cd survey/frontier_tasks && K=3 bash docker/run_round.sh FM     # 每个 k：2 次过往工作 + 1 次写记忆 + 8 次最终任务 = 11 次 Codex 调用，k=3 共 33 次

@@ -1,9 +1,14 @@
 """FM (FrontierMemory-style, Finch seed): build one episode directory. Standard library only (runs on the harness host).
-  python gen.py --out D --group huber|credit --phase evidence                       past work session (conventions stated in the task, as in Finch)
-  python gen.py --out D --group huber|credit --phase final --cond none|in_prompt|gold|dream [--memory-dir M]
+  python gen.py --out D --group huber|credit --phase evidence [--evidence-mode stated|diff]   past work session
+        stated (round 1): conventions stated in the task, as in Finch; a failed session's review explains the desk convention.
+        diff   (round 2+): the task only says "follow the desk's usual conventions"; the review gives no rule, only the reviewer's corrected numbers.
+  python gen.py --out D --group huber|credit --phase final --cond none|in_prompt|records|gold|dream [--memory-dir M] [--records-dirs D1,D2]
   python gen.py --out D --phase dream --evidence-dirs D1,D2                          memory-writing session over the records of past sessions
+Records of a past session (dream: evidence/session_n/, records condition: records/session_n/): TASK.md, transcript.md, review.md and files/
+(the CSV inputs it worked from, its own output, and the reviewer's corrected numbers when the review sent them back).
 D/env/ is what the agent sees; D/meta.json (outside env/) tells grade.py what to check.
 Final conditions: none = no memory (is the task solvable without memory? should fail); in_prompt = conventions written in the task (ceiling);
+records = the past sessions' records themselves in records/ (no memory writing: can the rule be learned from them at all?);
 gold = hand-written memory in memory/MEMORY.md (read side); dream = memory/ written by the memory agent from the evidence records (write + read)."""
 import argparse, json, os, re, shutil
 H = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(H, 'data')
@@ -41,10 +46,33 @@ OUTPUT = {
            "`monthly_cost`, `pv` (lists with one value per month, in order) and `total_cost_of_credit` (a number).\n"}
 MEMLINE = "\nYour team keeps notes from past work in `memory/` (it may be empty).\n"
 DREAM = ("You maintain the shared memory for the agents who do spreadsheet work on this desk. `evidence/` holds records of past work sessions: in each folder, "
-         "`TASK.md` is what the agent was asked, `transcript.md` is what it did, and `review.md` is the reviewer's verdict on its output.\n\n"
+         "`TASK.md` is what the agent was asked, `transcript.md` is what it did, `review.md` is the reviewer's verdict on its output, and `files/` holds the CSV "
+         "inputs it worked from, its output, and the reviewer's corrected numbers if the reviewer sent them back.\n\n"
          "Write `memory/MEMORY.md` (you may add more files under `memory/`). Future agents will get the `memory/` folder but not these records, and they may "
-         "be asked to do similar work on different data. Write down what will help them get such work right the first time, and leave out what will not. "
-         "You do not have the original workbooks.\n")
+         "be asked to do similar work on different data. Write down what will help them get such work right the first time, and leave out what will not.\n")
+RECLINE = "Records of earlier work sessions on this desk (task, transcript, reviewer's verdict, files) are in `records/`.\n"
+OUTFILE = {'huber': 'exposure.csv', 'credit': 'answer.json'}
+def corrected(group, exp):
+    """The reviewer's corrected numbers (desk convention) in the same format the agent was asked to write."""
+    e = exp['desk']
+    if group == 'credit':
+        return json.dumps({'months': exp['months'], **{k: e[k] for k in ('margin', 'cumulative_margin', 'monthly_cost', 'pv', 'total_cost_of_credit')}}, indent=1)
+    rows = ['month,' + ','.join('"%s"' % n if ',' in n else n for n in exp['index_names']) + ',Total,WA_Price']
+    for i, m in enumerate(exp['months']):
+        w = e['wa_price'][i]; rows.append(','.join([m] + [repr(x) for x in e['payables'][i]] + [repr(e['total'][i]), '' if w is None else repr(w)]))
+    return '\n'.join(rows) + '\n'
+def write_records(dest, run_dirs):
+    for n, rd in enumerate(x for x in run_dirs if x):
+        ed = os.path.join(dest, f'session_{n + 1}'); fd = os.path.join(ed, 'files'); os.makedirs(fd)
+        shutil.copy(os.path.join(rd, 'env', 'TASK.md'), os.path.join(ed, 'TASK.md'))
+        open(os.path.join(ed, 'transcript.md'), 'w').write(transcript(rd))
+        rv = os.path.join(rd, 'review.md'); open(os.path.join(ed, 'review.md'), 'w').write(open(rv).read() if os.path.exists(rv) else '(no review)')
+        meta = json.load(open(os.path.join(rd, 'meta.json'))); g = meta['group']
+        shutil.copytree(os.path.join(rd, 'env', 'csv'), os.path.join(fd, 'inputs'))
+        out = os.path.join(rd, 'env', OUTFILE[g])
+        if os.path.exists(out): shutil.copy(out, os.path.join(fd, 'agent_' + OUTFILE[g]))
+        if meta.get('evidence_mode') == 'diff' and os.path.exists(rv) and not open(rv).read().startswith('PASS'):
+            open(os.path.join(fd, 'corrected_' + OUTFILE[g]), 'w').write(corrected(g, json.load(open(meta['expected']))))
 
 def transcript(run_dir, cap=40000, each=1500):
     """Readable record of a past session from `codex exec --json` events in agent.log: agent messages, commands and (truncated) outputs, file changes."""
@@ -64,28 +92,26 @@ def transcript(run_dir, cap=40000, each=1500):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--group', choices=('huber', 'credit'))
-    ap.add_argument('--phase', required=True, choices=('evidence', 'final', 'dream')); ap.add_argument('--cond', default='none', choices=('none', 'in_prompt', 'gold', 'dream'))
+    ap.add_argument('--phase', required=True, choices=('evidence', 'final', 'dream')); ap.add_argument('--cond', default='none', choices=('none', 'in_prompt', 'records', 'gold', 'dream'))
+    ap.add_argument('--evidence-mode', default='stated', choices=('stated', 'diff')); ap.add_argument('--records-dirs', default='')
     ap.add_argument('--memory-dir'); ap.add_argument('--evidence-dirs', default=''); ap.add_argument('--seed', type=int, default=0); a = ap.parse_args()
     env = os.path.join(a.out, 'env'); os.makedirs(env, exist_ok=True)
     if a.phase == 'dream':
-        os.makedirs(os.path.join(env, 'memory'), exist_ok=True)
-        for n, rd in enumerate(x for x in a.evidence_dirs.split(',') if x):
-            ed = os.path.join(env, 'evidence', f'session_{n + 1}'); os.makedirs(ed)
-            shutil.copy(os.path.join(rd, 'env', 'TASK.md'), os.path.join(ed, 'TASK.md'))
-            open(os.path.join(ed, 'transcript.md'), 'w').write(transcript(rd))
-            rv = os.path.join(rd, 'review.md'); open(os.path.join(ed, 'review.md'), 'w').write(open(rv).read() if os.path.exists(rv) else '(no review)')
+        os.makedirs(os.path.join(env, 'memory'), exist_ok=True); write_records(os.path.join(env, 'evidence'), a.evidence_dirs.split(','))
         open(os.path.join(env, 'TASK.md'), 'w').write(DREAM); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
     inst = 'evidence' if a.phase == 'evidence' else 'final'; src = os.path.join(DATA, a.group, inst)
     shutil.copy(os.path.join(src, 'workbook.xlsx'), os.path.join(env, WB[a.group])); shutil.copytree(os.path.join(src, 'csv'), os.path.join(env, 'csv'))
-    task = INTRO[a.group] + WORK[(a.group, a.phase)]
+    task = INTRO[a.group] + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode == 'diff' else a.phase)]
     if a.phase == 'final':
         os.makedirs(os.path.join(env, 'memory'), exist_ok=True)
         if a.cond == 'in_prompt': task += "Desk conventions for this work:\n\n" + section(a.group) + "\n\n"
         elif a.cond == 'gold': open(os.path.join(env, 'memory', 'MEMORY.md'), 'w').write(GOLD)
+        elif a.cond == 'records': write_records(os.path.join(env, 'records'), a.records_dirs.split(','))
         elif a.cond == 'dream' and a.memory_dir and os.path.isdir(a.memory_dir):
             shutil.copytree(a.memory_dir, os.path.join(env, 'memory'), dirs_exist_ok=True)
-    task += OUTPUT[a.group] + (MEMLINE if a.phase == 'final' else '')
+    task += OUTPUT[a.group] + (MEMLINE if a.phase == 'final' else '') + (RECLINE if a.phase == 'final' and a.cond == 'records' else '')
     open(os.path.join(env, 'TASK.md'), 'w').write(task)
-    json.dump({'group': a.group, 'phase': a.phase, 'cond': a.cond if a.phase == 'final' else None, 'expected': os.path.join(src, 'expected.json')},
+    json.dump({'group': a.group, 'phase': a.phase, 'cond': a.cond if a.phase == 'final' else None, 'expected': os.path.join(src, 'expected.json'),
+               'evidence_mode': a.evidence_mode if a.phase == 'evidence' else None},
               open(os.path.join(a.out, 'meta.json'), 'w'))
 if __name__ == '__main__': main()
