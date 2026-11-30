@@ -1,0 +1,82 @@
+"""FM self-test (standard library only): python selftest.py
+1. Scripted solvers that read only what the agent sees (csv/ in env) write answers under the desk convention and under typical wrong conventions;
+   the grader must pass the first and fail every other one, on both the evidence and the final instance of both groups.
+2. Task texts: 'none' must not state the conventions, 'in_prompt' must; 'gold' must ship memory/MEMORY.md.
+3. Memory probes: all hit on the gold memory, none on an empty memory. 4. The dream episode renders past sessions from a codex --json log."""
+import calendar, csv, json, os, shutil, subprocess, sys, tempfile
+H = os.path.dirname(os.path.abspath(__file__)); PY = sys.executable
+def run(*a): return subprocess.run([PY, *a], check=True, capture_output=True, text=True).stdout
+def gen(d, *a): run(os.path.join(H, 'gen.py'), '--out', d, *a)
+def grade(d): return json.loads(run(os.path.join(H, 'grade.py'), d))
+days = lambda ym: calendar.monthrange(int(ym[:4]), int(ym[5:7]))[1]
+
+def solve_huber(env, conv):
+    V = list(csv.reader(open(os.path.join(env, 'csv', 'Volumes.csv')))); C = list(csv.reader(open(os.path.join(env, 'csv', 'Curves.csv'))))
+    names = V[0][1:8]; pc = [C[0].index(f'{n} | Price') for n in names]; f = lambda s: float(s) if s not in ('', None) else 0.0
+    vol = [[f(x) for x in r[1:8]] for r in V[1:]]; tot = [r[8] for r in V[1:]]; months = [r[0] for r in V[1:]]
+    price = [[f(r[k]) for k in pc] for r in C[1:]]; rows = []
+    for i, m in enumerate(months):
+        pdays = days(months[i - 1]) if i else 0; pay = []
+        for j in range(7):
+            cur = vol[i][j] * price[i][j]; prev = vol[i - 1][j] * price[i - 1][j] if i else 0
+            pay.append({'desk': pdays * prev + 25 * cur, 'flat55': 55 * cur, 'current_both': (pdays + 25) * cur,
+                        'days_current': (days(m) * prev if i else 0) + 25 * cur, 'wa_proper': pdays * prev + 25 * cur}[conv])
+        t = sum(pay)
+        if tot[i] in ('', '0', '0.0'): wa = ''
+        elif conv == 'wa_proper' and i: wa = t / (pdays * sum(vol[i - 1]) + 25 * sum(vol[i]))
+        else: wa = t / float(tot[i]) / (25 + pdays)
+        rows.append([m] + pay + [t, wa])
+    with open(os.path.join(env, 'exposure.csv'), 'w', newline='') as fh:
+        w = csv.writer(fh); w.writerow(['month'] + names + ['Total', 'WA_Price']); w.writerows(rows)
+
+def solve_credit(env, conv):
+    R = {r[0]: r for r in csv.reader(open(os.path.join(env, 'csv', 'Replacement_Cost.csv')))}; hdr = R['row']
+    cols = [hdr.index(c) for c in ('E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC'.split())]
+    nom = [float(R['85'][k]) for k in cols]; months = [R['4'][k][:7] for k in cols]
+    m = [(1.0 if conv == 'margin_full' else 0.5) * x for x in nom]
+    cum = [sum(m[t:]) + (0 if conv == 'cum_no_double' else m[t]) for t in range(len(m))]; cost = [0.25 * x / 12 for x in cum]
+    pv = [x / (1 + 0.03 / 12) ** (t + (1 if conv == 't_from_1' else 0)) if conv != 'no_discount' else x for t, x in enumerate(cost)]
+    json.dump({'months': months, 'margin': m, 'cumulative_margin': cum, 'monthly_cost': cost, 'pv': pv, 'total_cost_of_credit': sum(pv)},
+              open(os.path.join(env, 'answer.json'), 'w'))
+
+def main():
+    tmp = tempfile.mkdtemp(); fails = []
+    for group, solve, convs in (('huber', solve_huber, ('desk', 'flat55', 'current_both', 'days_current', 'wa_proper')),
+                                ('credit', solve_credit, ('desk', 'cum_no_double', 'margin_full', 'no_discount', 't_from_1'))):
+        for phase in ('evidence', 'final'):
+            line = []
+            for conv in convs:
+                d = os.path.join(tmp, f'{group}_{phase}_{conv}'); gen(d, '--group', group, '--phase', phase, *(['--cond', 'none'] if phase == 'final' else []))
+                solve(os.path.join(d, 'env'), conv); g = grade(d); good = g['success'] == (conv == 'desk'); line.append(f"{conv}:{'pass' if g['success'] else 'fail'}")
+                if not good: fails.append((group, phase, conv, g))
+                if phase == 'evidence' and conv != 'desk' and 'Reviewer' not in g.get('review', ''): fails.append(('review text', group, conv))
+            print(f'{group:6s} {phase:8s}', ' '.join(line))
+        texts = {}
+        for cond in ('none', 'in_prompt', 'gold'):
+            d = os.path.join(tmp, f'{group}_cond_{cond}'); gen(d, '--group', group, '--phase', 'final', '--cond', cond)
+            texts[cond] = open(os.path.join(d, 'env', 'TASK.md')).read()
+            if cond == 'gold' and not os.path.exists(os.path.join(d, 'env', 'memory', 'MEMORY.md')): fails.append(('gold memory missing', group))
+        key = 'prior month' if group == 'huber' else '50%'
+        if key in texts['none'] or key not in texts['in_prompt']: fails.append(('task text conventions', group))
+        ev = open(os.path.join(tmp, f'{group}_evidence_desk', 'env', 'TASK.md')).read()
+        if (group == 'huber' and "prior month's day count" not in ev) or (group == 'credit' and '50%' not in ev): fails.append(('evidence text', group))
+    sys.path.insert(0, H); import grade as G
+    gold = G.memcheck(os.path.join(tmp, 'huber_cond_gold', 'env', 'memory')); empty = G.memcheck(os.path.join(tmp, 'huber_cond_none', 'env', 'memory'))
+    probes = [k for k in G.PROBES]; print('memory probes on gold:', sum(gold[k] for k in probes), '/', len(probes), '| on empty:', sum(empty[k] for k in probes))
+    if not all(gold[k] for k in probes) or any(empty[k] for k in probes): fails.append(('probes', gold, empty))
+    # dream: two fake past sessions with a codex --json log and a review
+    evd = []
+    for group in ('huber', 'credit'):
+        d = os.path.join(tmp, f'{group}_evidence_flat55' if group == 'huber' else f'{group}_evidence_t_from_1'); evd.append(d)
+        open(os.path.join(d, 'agent.log'), 'w').write('\n'.join(json.dumps(e) for e in (
+            {'type': 'item.completed', 'item': {'type': 'agent_message', 'text': f'Working on the {group} task.'}},
+            {'type': 'item.completed', 'item': {'type': 'command_execution', 'command': 'python solve.py', 'aggregated_output': 'x' * 3000, 'exit_code': 0}})))
+        open(os.path.join(d, 'review.md'), 'w').write(grade(d)['review'])
+    dd = os.path.join(tmp, 'dream'); gen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd)); s1 = os.path.join(dd, 'env', 'evidence', 'session_1')
+    ok_dream = all(os.path.exists(os.path.join(s1, f)) for f in ('TASK.md', 'transcript.md', 'review.md')) and 'more characters' in open(os.path.join(s1, 'transcript.md')).read() \
+        and 'FAIL' in open(os.path.join(s1, 'review.md')).read() and not os.path.exists(os.path.join(dd, 'env', 'exposure.xlsx'))
+    print('dream records rendered:', ok_dream, '| dream grade:', grade(dd)['memcheck']['memory_md'] is False)
+    if not ok_dream: fails.append('dream')
+    shutil.rmtree(tmp); print('SELFTEST', 'OK' if not fails else f'FAILED {fails}')
+    sys.exit(1 if fails else 0)
+if __name__ == '__main__': main()

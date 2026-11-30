@@ -2,7 +2,9 @@
 
   python harness.py TASK --agent-cmd 'CMD' [--seed N] [--k 3] [--out RUNS_DIR]
 
-TASK is one of: A2 B1 C1 C2 D1 D2 E1 F1 F2 G1 H1 J1 M1 N1 P1 Q1 R1 S1 MEM1 MEM2
+TASK is one of: A2 B1 C1 C2 D1 D2 E1 F1 F2 G1 H1 J1 M1 N1 P1 Q1 R1 S1 MEM1 MEM2 FM
+FM (FrontierMemory-style, Finch seed) runs per k: two past work sessions (evidence), one memory-writing session over their records (dream),
+then the two final tasks under the conditions none, in_prompt, gold, dream (--variants picks a subset).
 --agent-cmd is a shell template run once per episode with the agent's working directory as {env}
 and the task text file as {task}; service URLs are exported as environment variables. Example for a local Codex:
   --agent-cmd 'codex exec --skip-git-repo-check -C {env} -s workspace-write - < {task}'
@@ -17,7 +19,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_tools', 'server.py', 'GL_URL'), 'C1': ('C1_stale_quotes', 'server.py', 'QUOTE_URL'),
            'F1': ('F1_clarify', 'user_server.py', 'ASK_URL'), 'G1': ('G1_interrupt', 'server.py', 'G1_URL'), 'J1': ('J1_provenance', 'server.py', 'J1_URL'),
            'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL'), 'S1': ('S1_ma_negotiation', 'server.py', 'DESK_URL')}
-DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', 'R1': 'R1_client_constraint', 'MEM1': 'MEM1_supplier_cents', 'MEM2': 'MEM2_hedge_cap', **{k: v[0] for k, v in SERVICE.items()}}
+DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', 'R1': 'R1_client_constraint', 'MEM1': 'MEM1_supplier_cents', 'MEM2': 'MEM2_hedge_cap', 'FM': 'FM_finch_memory', **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
 EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [(v, ['--variant', v]) for v in ('base', 'objective', 'signal', 'ask')], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
@@ -97,6 +99,27 @@ def memory_run(T, base, k, seed, cmd, modes):
         if mode == 'rag_tool': g['recall_queries'] = sum(1 for _ in open(os.path.join(fd, 'recall.log'))) if os.path.exists(os.path.join(fd, 'recall.log')) else 0
         out.append({'k': k, 'variant': mode, 'prefix': prefix, 'final': g, 'success': ok})
     return out
+FM_GROUPS, FM_CONDS = ('huber', 'credit'), ('none', 'in_prompt', 'gold', 'dream')
+def fm_run(base, k, cmd, conds):
+    """FrontierMemory-style flow on the Finch seed. 1) evidence: one past session per group (conventions stated, as in Finch), graded; the reviewer's
+    verdict is saved next to the run. 2) dream: a memory agent sees only the records (task, transcript, review) and writes memory/. 3) final: each group's
+    final task (conventions not stated) under each condition. Success is judged on the final tasks; the evidence and dream results are kept for diagnosis."""
+    G = os.path.join(H, DIRS['FM']); d = os.path.join(base, f'k{k}'); evd, evg = [], {}
+    def fmgen(out, *args): subprocess.run([sys.executable, os.path.join(G, 'gen.py'), '--out', out, *args], check=True, capture_output=True)
+    for grp in FM_GROUPS:
+        ed = os.path.join(d, f'evidence_{grp}'); fmgen(ed, '--group', grp, '--phase', 'evidence'); episode('FM', ed, cmd); r = grade('FM', ed)
+        open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed); evg[grp] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error')}
+    mem, mc = None, None
+    if 'dream' in conds:
+        dd = os.path.join(d, 'dream'); fmgen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd)); episode('FM', dd, cmd)
+        mem = os.path.join(dd, 'env', 'memory'); mc = grade('FM', dd).get('memcheck')
+    out = []
+    for grp in FM_GROUPS:
+        for c in conds:
+            fd = os.path.join(d, f'final_{grp}_{c}'); fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []))
+            episode('FM', fd, cmd); r = grade('FM', fd)
+            out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')), 'evidence': evg, **({'memcheck': mc} if c == 'dream' else {})})
+    return out
 URL_HOST = '127.0.0.1'   # host name the agent uses to reach services; host.docker.internal for Docker Desktop (Mac/Windows)
 def grade(task, *dirs):
     r = subprocess.run([sys.executable, os.path.join(H, DIRS[task], 'grade.py'), *dirs], capture_output=True, text=True); return json.loads(r.stdout or '{}')
@@ -119,7 +142,9 @@ def main():
     if a.variants: EPISODES[a.task] = [e for e in EPISODES.get(a.task, []) if e[0] in a.variants.split(',')]
     T = a.task; base = os.path.join(a.out, f'{T}_seed{a.seed}_{time.strftime("%Y%m%d-%H%M%S")}'); os.makedirs(base); report = {'task': T, 'seed': a.seed, 'k': a.k, 'runs': []}
     for k in range(1, a.k + 1):
-        if a.memory and T in MEMTASKS:
+        if T == 'FM':
+            report['runs'] += fm_run(base, k, a.agent_cmd, [c for c in FM_CONDS if not a.variants or c in a.variants.split(',')])
+        elif a.memory and T in MEMTASKS:
             report['runs'] += memory_run(T, base, k, a.seed + k, a.agent_cmd, a.memory.split(','))
         elif T in PAIRS:
             ds = []
