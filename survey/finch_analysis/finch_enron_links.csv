@@ -1,0 +1,173 @@
+finch_id,task_type,business_type,src_creator,src_created,enron_copies,enron_example_file,emails_naming_file,first_email_date,first_email_subject,last_email_date
+0,"Validation / Review, Calculation, Structuring / Formatting",Report,Arthur Andersen LLP,1998-07-29T18:03:05Z,0,,0,,,
+1,"Calculation, Cross-sheet/file Retrieval",Report,Arthur Andersen LLP,1998-07-29T18:03:05Z,0,,0,,,
+2,"Validation / Review, Cross-sheet/file Retrieval",Report,Controller's Office,1999-01-22T20:40:27Z,0,,0,,,
+3,"Cross-sheet/file Retrieval, Data Entry / Import, Calculation, Validation / Review",Report,Controller's Office,1999-01-22T20:40:27Z,0,,0,,,
+4,"Cross-sheet/file Retrieval, Data Entry / Import, Validation / Review, Calculation",Report,Controller's Office,1999-01-22T20:40:27Z,0,,0,,,
+5,"Data Entry / Import, Structuring / Formatting",Investment: Credit,,,,,0,,,
+6,"Calculation, Summary / Visualization",Report,Parul Agarwal,2022-09-29T18:19:19Z,,,0,,,
+7,"Summary / Visualization,Translation",Report,,,,,0,,,
+8,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Validation / Review","Report, Predictive Modeling",,,,,0,,,
+9,"Web Search, Data Entry / Import, Calculation, Structuring / Formatting","Report, Predictive Modeling",,,,,0,,,
+10,"Calculation, Financial Modeling",Predictive Modeling,Haoyu Dong,2015-06-05T18:19:34Z,,,0,,,
+11,Summary / Visualization,Predictive Modeling,Haoyu Dong,2015-06-05T18:19:34Z,,,0,,,
+12,"Structuring / Formatting, Validation / Review, Summary / Visualization, Calculation, Financial Modeling",Predictive Modeling,Haoyu Dong,2015-06-05T18:19:34Z,,,0,,,
+13,"Structuring / Formatting, Calculation",Predictive Modeling,董暄雨,2015-06-05T18:19:34Z,,,0,,,
+14,"Financial Modeling, Calculation",Predictive Modeling,董暄雨,2015-06-05T18:19:34Z,,,0,,,
+15,"Structuring / Formatting, Translation, Summary / Visualization",Predictive Modeling,,2015-06-05T18:19:34Z,,,0,,,
+16,"Calculation, Summary / Visualization",Report,Parul Agarwal,2022-09-29T18:19:19Z,,,0,,,
+17,Cross-sheet/file Retrieval,Accounts Payable and Receivable,,,,,0,,,
+18,"Cross-sheet/file Retrieval, Calculation",Accounts Payable and Receivable,,,,,0,,,
+19,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation",Report,,,,,0,,,
+20,"Structuring / Formatting, Calculation",Planning and Budgeting,wstubble,2001-12-05T05:03:43Z,11,EES CASH BURN.xlsx,0,,,
+21,"Data Entry / Import, Structuring / Formatting",Planning and Budgeting,wstubble,2001-12-05T05:03:43Z,11,EES CASH BURN.xlsx,0,,,
+22,"Validation / Review, Structuring / Formatting",Operational Management,thermans,2002-01-02T12:21:55Z,7,TAB3_EES_Gas.xlsx,7,2002-01-03,Final Settlement Statement,2002-01-03
+23,"Calculation, Validation / Review",Trading and Risk Management,thermans,2002-01-02T12:21:55Z,7,TAB3_EES_Gas.xlsx,7,2002-01-03,Final Settlement Statement,2002-01-03
+24,"Structuring / Formatting, Financial Modeling",Trading and Risk Management,sswain,2000-12-11T12:18:25Z,2,PortfolioScenarios2.xlsx,0,,,
+25,"Validation / Review, Calculation","Procurement and Sales, Trading and Risk Management",Scott Sitter,2001-07-16T18:30:17Z,1,Enron Lost Creek Statement Email 0801.xlsx,0,,,
+26,Summary / Visualization,Trading and Risk Management,sswain,2000-12-11T12:18:25Z,2,PortfolioScenarios2.xlsx,0,,,
+27,"Data Entry / Import, Structuring / Formatting, Calculation","Operational Management, Planning and Budgeting",John Lavorato,2001-12-05T21:20:30Z,4,NETCOPEOPLE.xlsx,1,2001-12-09,RE:,2001-12-09
+28,"Validation / Review, Structuring / Formatting","Operational Management, Planning and Budgeting",John Lavorato,2001-12-05T21:20:30Z,4,NETCOPEOPLE.xlsx,1,2001-12-09,RE:,2001-12-09
+29,"Structuring / Formatting, Calculation, Summary / Visualization","Operational Management, Planning and Budgeting",John Lavorato,2001-12-05T21:20:30Z,4,NETCOPEOPLE.xlsx,1,2001-12-09,RE:,2001-12-09
+30,"Data Entry / Import, Cross-sheet/file Retrieval, Calculation",Report,dbracke,2001-11-05T05:22:01Z,2,CFs by Industry and Erating.xlsx,1,2001-11-06,Undeliverable: Undelivered Mail Returned to Sender,2001-11-06
+31,Summary / Visualization,Operational Management,tbland,2001-01-04T00:14:23Z,13,Trading Track  Rotations june 27.xlsx,9,2001-05-24,RE: Existing Trading Track Rotations,2001-11-19
+32,"Data Entry / Import, Structuring / Formatting, Cross-sheet/file Retrieval",Planning and Budgeting,tbland,2001-01-04T00:14:23Z,13,Trading Track  Rotations june 27.xlsx,9,2001-05-24,RE: Existing Trading Track Rotations,2001-11-19
+33,"Structuring / Formatting, Calculation",Operational Management,thardy,2001-07-02T21:05:19Z,9,AugYTD Orig w notes.xlsx,6,2001-07-05,RE: FW: Originations Schedule,2001-07-06
+34,Calculation,Procurement and Sales,Microsoft Corporation,1996-10-14T23:33:28Z,15,Enron Security Calculation 2002.xlsx,17,2001-05-08,RE: OPM Hours Survey - USE ACCESS 97 PLEASE!!,2002-01-28
+35,Calculation,Operational Management,Richard Stephen Hanagriff,2000-03-28T16:52:23Z,89,imball0201.xlsx,7,2001-07-28,RE: TW imbal summary,2002-03-06
+36,"Calculation, Structuring / Formatting",Trading and Risk Management,Tyrell,2001-11-12T23:35:42Z,4,Huber - Existing & Proposed Deals 111201.xlsx,1,2001-11-15,RE: Huber Summary,2001-11-15
+37,"Structuring / Formatting, Calculation",Trading and Risk Management,Tyrell,2001-11-12T23:35:42Z,4,Huber - Existing & Proposed Deals 111201.xlsx,1,2001-11-15,RE: Huber Summary,2001-11-15
+38,Calculation,Pricing and Valuation,James Centilli,2001-04-20T20:28:44Z,3,RedRockNPVContracts.xlsx,0,,,
+39,"Summary / Visualization, Structuring / Formatting",Operational Management,nhernand,2001-08-28T13:25:14Z,9,Summary Oct 15.xlsx,1,2001-10-25,RE: Weekly Summary for OCt 15,2001-10-25
+40,"Validation / Review, Calculation","Planning and Budgeting, Report",NT,2000-03-28T19:03:10Z,2,ProjReqForm.xlsx,2,2001-06-07,Project Sun Devil.xls,2001-06-08
+41,"Structuring / Formatting, Calculation",Accounts Payable and Receivable,Brown and Caldwell,1998-02-17T01:41:47Z,14,Closing 122001 mkt sum final CERS.xlsx,15,2001-06-15,Summary of Preliminary Settlement for March 2001,2002-02-07
+42,"Calculation, Cross-sheet/file Retrieval",Pricing and Valuation,clandry,2000-06-02T22:33:54Z,2,Tick Analysis @ 14-Nov-00.xlsx,0,,,
+43,Calculation,Pricing and Valuation,clandry,2000-06-02T22:33:54Z,2,Tick Analysis @ 14-Nov-00.xlsx,0,,,
+44,"Summary / Visualization, Cross-sheet/file Retrieval",Planning and Budgeting,bheinri,2001-05-03T21:15:30Z,3,Energy Ops 98-01 headcount.xlsx,0,,,
+45,"Data Entry / Import, Structuring / Formatting, Summary / Visualization",Planning and Budgeting,bheinri,2001-05-03T21:15:30Z,3,Energy Ops 98-01 headcount.xlsx,0,,,
+46,Calculation,Report,jdasovic,2000-12-09T21:52:44Z,1,final exam--Dasovich.xlsx,0,,,
+47,Calculation,Report,jdasovic,2000-12-09T21:52:44Z,1,final exam--Dasovich.xlsx,0,,,
+48,"Validation / Review, Cross-sheet/file Retrieval",Report,jdasovic,2000-12-09T21:52:44Z,1,final exam--Dasovich.xlsx,0,,,
+49,"Validation / Review, Calculation",Report,jdasovic,2000-10-26T01:54:35Z,1,E220 Take home midterm--Dasovich.xlsx,0,,,
+50,Calculation,Report,jdasovic,2000-10-26T01:54:35Z,1,E220 Take home midterm--Dasovich.xlsx,0,,,
+51,"Data Entry / Import, Structuring / Formatting",Report,,,,,0,,,
+52,"Data Entry / Import, Summary / Visualization, Calculation","Operational Management, Planning and Budgeting",,,,,0,,,
+53,Calculation,"Pricing and Valuation, Trading and Risk Management, Procurement and Sales",mtehan,2000-10-18T20:12:42Z,2,AppalachiaGas2.xlsx,0,,,
+54,"Calculation, Structuring / Formatting",Predictive Modeling,dtagarop,2001-06-18T18:20:46Z,1,BSCTMP Substitute Correlations.xlsx,0,,,
+55,Summary / Visualization,Predictive Modeling,dtagarop,2001-06-18T18:20:46Z,1,BSCTMP Substitute Correlations.xlsx,0,,,
+56,"Structuring / Formatting, Calculation, Cross-sheet/file Retrieval",Trading and Risk Management,kreeve1,2000-10-27T20:37:45Z,7,Kathy.xlsx,0,,,
+57,"Calculation, Structuring / Formatting",Trading and Risk Management,kreeve1,2000-10-27T20:37:45Z,7,Kathy.xlsx,0,,,
+58,"Structuring / Formatting, Calculation",Trading and Risk Management,kreeve1,2000-10-27T20:37:45Z,7,Kathy.xlsx,0,,,
+59,"Structuring / Formatting, Calculation",Trading and Risk Management,tsweitz,2001-11-26T15:06:56Z,1,TOP 50 CP - GAS EM 11-21-01.xlsx,0,,,
+60,Structuring / Formatting,Trading and Risk Management,jvaldes,2002-01-28T18:06:42Z,8,Summary of Book Requests Update.xlsx,7,2002-01-28,RE: New Books - Natural Gas,2002-02-05
+61,"Data Entry / Import, Structuring / Formatting, Calculation",Pricing and Valuation,Ben Rogers,2000-05-24T15:01:46Z,7,merchant peaker plants version4.xlsx,0,,,
+62,"Calculation, Validation / Review",Trading and Risk Management,twarwic,2001-11-02T17:02:07Z,4,Margin 11_01_01.xlsx,0,,,
+63,"Cross-sheet/file Retrieval, Structuring / Formatting",Report,cldrei,1999-10-06T18:35:53Z,0,,0,,,
+64,"Validation / Review, Calculation","Operational Management, Predictive Modeling",breinec,2001-08-31T21:41:50Z,2,SunDevil01CostSummary.xlsx,0,,,
+65,"Validation / Review, Calculation",Procurement and Sales,dbaumba,2001-08-24T14:42:38Z,5,Inv_WC_true_up.xlsx,8,2001-10-03,RE: Updated Support for Settlement Letter to AEP,2001-10-26
+66,"Calculation, Structuring / Formatting, Financial Modeling",Procurement and Sales,dbaumba,2001-08-24T14:42:38Z,5,Inv_WC_true_up.xlsx,8,2001-10-03,RE: Updated Support for Settlement Letter to AEP,2001-10-26
+67,"Structuring / Formatting, Calculation, Validation / Review, Cross-sheet/file Retrieval",Operational Management,Richard Stephen Hanagriff,2000-03-28T16:52:23Z,89,imball0201.xlsx,7,2001-07-28,RE: TW imbal summary,2002-03-06
+68,"Cross-sheet/file Retrieval, Data Entry / Import",Operational Management,Richard Stephen Hanagriff,2000-03-28T16:52:23Z,89,imball0201.xlsx,7,2001-07-28,RE: TW imbal summary,2002-03-06
+69,"Structuring / Formatting, Validation / Review","Operational Management, Accounts Payable and Receivable","Segner, Sharon",1997-04-15T19:02:09Z,132,BKRQST74.xlsx,212,2001-03-27,Re: Request for Information,2002-02-01
+70,Structuring / Formatting,Operational Management,Edie Leschber,2001-09-04T23:32:33Z,4,EA Allocations to Other BUs-10.08.01.xlsx,10,2001-09-20,FW: ENA Allocations to Othe BUs - Plan 2002,2001-10-24
+71,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Summary / Visualization",Report,,,,,0,,,
+72,"Data Entry / Import, Summary / Visualization, Calculation, Structuring / Formatting",Trading and Risk Management,,,,,0,,,
+73,"Cross-sheet/file Retrieval, Calculation",Accounts Payable and Receivable,,,,,0,,,
+74,"Structuring / Formatting, Validation / Review, Cross-sheet/file Retrieval",Asset Management,Stephanie K McGinnis,2000-08-10T19:34:44Z,25,Turbine Position Report 092101.xlsx,0,,,
+75,"Summary / Visualization, Calculation",Asset Management,Stephanie K McGinnis,2000-08-10T19:34:44Z,25,Turbine Position Report 092101.xlsx,0,,,
+76,Structuring / Formatting,Trading and Risk Management,dforster,2002-01-29T17:44:40Z,5,issues summary.xlsx,1,2002-01-30,Revised-Phone Conference/Status Update,2002-01-30
+77,"Calculation, Validation / Review",Operational Management,Nella Cappelletto,2001-12-02T22:06:10Z,4,Non Commercial2.xlsx,0,,,
+78,"Cross-sheet/file Retrieval, Validation / Review","Operational Management, Planning and Budgeting, Report",Roderick J. Hayslett,2000-09-26T12:56:26Z,2,Functional Income 2001.xlsx,0,,,
+79,"Cross-sheet/file Retrieval, Structuring / Formatting, Calculation","Operational Management, Planning and Budgeting, Report",Roderick J. Hayslett,2000-09-26T12:56:26Z,2,Functional Income 2001.xlsx,0,,,
+80,"Validation / Review, Calculation","Operational Management, Planning and Budgeting, Report",Roderick J. Hayslett,2000-09-26T12:56:26Z,2,Functional Income 2001.xlsx,0,,,
+81,"Data Entry / Import, Structuring / Formatting, Validation / Review, Calculation","Operational Management, Planning and Budgeting, Report",,,,,0,,,
+82,"Structuring / Formatting, Calculation",Predictive Modeling,mcaushol,2001-08-06T21:11:38Z,3,Correlations.xlsx,1,2001-08-06,RE: Correlations,2001-08-06
+83,"Structuring / Formatting, Calculation",Predictive Modeling,mcaushol,2001-08-06T21:11:38Z,3,Correlations.xlsx,1,2001-08-06,RE: Correlations,2001-08-06
+84,"Calculation, Financial Modeling, Structuring / Formatting",Predictive Modeling,mcaushol,2001-08-06T21:11:38Z,3,Correlations.xlsx,1,2001-08-06,RE: Correlations,2001-08-06
+85,"Structuring / Formatting, Calculation, Financial Modeling",Predictive Modeling,mcaushol,2001-08-06T21:11:38Z,3,Correlations.xlsx,1,2001-08-06,RE: Correlations,2001-08-06
+86,"Data Entry / Import, Calculation, Validation / Review",Report,Andy Zipper,2002-01-04T14:33:39Z,2,Book1.xlsx,28,2001-03-13,Book1.xls,2002-01-16
+87,"Web Search, Data Entry / Import, Calculation, Structuring / Formatting",Report,,,,,0,,,
+88,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Summary / Visualization",Report,,,,,0,,,
+89,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Validation / Review",Report,,,,,0,,,
+90,Structuring / Formatting,"Trading and Risk Management, Investment: Credit, Pricing and Valuation",Kjordan2,2000-10-17T22:32:14Z,18,Summary8-29.xlsx,0,,,
+91,"Calculation, Financial Modeling","Pricing and Valuation, Trading and Risk Management",MWright,2001-11-02T13:13:06Z,2,dec 11.xlsx,2,2001-12-11,price run,2001-12-17
+92,"Calculation, Financial Modeling","Pricing and Valuation, Trading and Risk Management",MWright,2001-11-02T13:13:06Z,2,dec 11.xlsx,2,2001-12-11,price run,2001-12-17
+93,Calculation,Procurement and Sales,Microsoft Corporation,1996-10-14T23:33:28Z,15,Enron Security Calculation 2002.xlsx,17,2001-05-08,RE: OPM Hours Survey - USE ACCESS 97 PLEASE!!,2002-01-28
+94,Calculation,"Pricing and Valuation, Trading and Risk Management",Ryan Williams,2001-10-03T20:31:06Z,10,Daily Forward Price Curves 10262001.xlsx,0,,,
+95,Cross-sheet/file Retrieval,"Operational Management, Report",Cory Willis x3-3081,2001-08-02T15:49:46Z,4,NE Weekly Report Nov 28.xlsx,0,,,
+96,"Financial Modeling, Calculation",Predictive Modeling,董暄雨,2015-06-05T18:19:34Z,,,0,,,
+97,"Structuring / Formatting, Calculation, Financial Modeling",Predictive Modeling,董暄雨,2025-11-11T02:04:21Z,,,0,,,
+98,"Data Entry / Import, Web Search",Predictive Modeling,Haoyu Dong,2025-11-11T02:04:21Z,,,0,,,
+99,"Structuring / Formatting, Calculation",Operational Management,Nella Cappelletto,2001-12-02T22:06:10Z,4,Non Commercial2.xlsx,0,,,
+100,"Structuring / Formatting, Calculation, Validation / Review",Operational Management,Nella Cappelletto,2001-12-02T22:06:10Z,4,Non Commercial2.xlsx,0,,,
+101,Structuring / Formatting,Trading and Risk Management,bgillis,2001-06-22T11:46:04Z,1,0621 Projected Effect on US Books.xlsx,0,,,
+102,"Structuring / Formatting, Calculation, Validation / Review",Trading and Risk Management,Dutch Quigley,2000-09-05T15:30:25Z,2,Access Trades.xlsx,0,,,
+103,"Structuring / Formatting, Calculation",Pricing and Valuation,Darron Giron,2002-01-22T23:39:02Z,3,PeoplesSummary.xlsx,3,2002-01-23,RE: Summary,2002-02-06
+104,"Structuring / Formatting, Validation / Review, Calculation","Operational Management, Predictive Modeling",tkotrla,1999-06-11T18:07:23Z,55,HPL-Oct.xlsx,162,1999-12-23,23 rd noms,2001-05-22
+105,"Data Entry / Import, Structuring / Formatting","Operational Management, Predictive Modeling",tkotrla,1999-06-11T18:07:23Z,55,HPL-Oct.xlsx,162,1999-12-23,23 rd noms,2001-05-22
+106,"Structuring / Formatting, Calculation",Predictive Modeling,dtagarop,2001-06-18T18:20:46Z,1,BSCTMP Substitute Correlations.xlsx,0,,,
+107,Calculation,Predictive Modeling,dtagarop,2001-06-18T18:20:46Z,1,BSCTMP Substitute Correlations.xlsx,0,,,
+108,"Cross-sheet/file Retrieval, Data Entry / Import","Report, Planning and Budgeting",Edie Leschber,2001-09-04T23:32:33Z,4,EA Allocations to Other BUs-10.08.01.xlsx,10,2001-09-20,FW: ENA Allocations to Othe BUs - Plan 2002,2001-10-24
+109,Calculation,"Operational Management, Planning and Budgeting",jsteffe,2001-10-10T00:17:08Z,2,Enron Govt Affairs - EES & ENA.xlsx,0,,,
+110,"Calculation, Structuring / Formatting",Planning and Budgeting,Cheri Weyman,2001-03-12T21:45:02Z,1,Astra.xlsx,0,,,
+111,Calculation,Planning and Budgeting,Cheri Weyman,2001-03-12T21:45:02Z,1,Astra.xlsx,0,,,
+112,"Cross-sheet/file Retrieval, Data Entry / Import, Calculation","Operational Management, Accounts Payable and Receivable",phillip,1999-09-04T22:29:17Z,55,rentroll_investors.xlsx,24,2000-02-04,,2001-01-18
+113,"Data Entry / Import, Calculation, Cross-sheet/file Retrieval","Operational Management, Planning and Budgeting",bheinri,2001-05-03T21:15:30Z,3,Energy Ops 98-01 headcount.xlsx,0,,,
+114,"Data Entry / Import, Cross-sheet/file Retrieval, Calculation","Pricing and Valuation, Trading and Risk Management",Zhang Pengkun,2001-08-16T17:35:23Z,0,,0,,,
+115,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Summary / Visualization",Report,,,,,0,,,
+116,Calculation,"Pricing and Valuation, Trading and Risk Management",Ryan Williams,2001-10-03T20:31:06Z,10,Daily Forward Price Curves 10262001.xlsx,0,,,
+117,Structuring / Formatting,Trading and Risk Management,spatel2,2001-07-19T19:47:07Z,1,DKR092801A.xlsx,0,,,
+118,Cross-sheet/file Retrieval,Operational Management,Haoyu Dong,1998-06-25T13:24:09Z,0,,0,,,
+119,Calculation,Operational Management,kholman,2001-06-19T19:19:56Z,1,UPDATE 13 062901.xlsx,1,2001-07-02,RE: New Gen Update 13 ss,2001-07-02
+120,"Validation / Review, Calculation",Operational Management,solitsk,2001-01-30T19:35:29Z,2,Tricia Roome.xlsx,0,,,
+121,"Validation / Review, Calculation","Planning and Budgeting, Trading and Risk Management",Haoyu Dong,1998-02-07T06:53:21Z,0,,0,,,
+122,"Summary / Visualization, Cross-sheet/file Retrieval",Report,Connie Faulkner,2000-02-08T20:50:27Z,0,,0,,,
+123,Calculation,"Pricing and Valuation, Trading and Risk Management",Ryan Williams,2001-10-03T20:31:06Z,10,Daily Forward Price Curves 10262001.xlsx,0,,,
+124,"Cross-sheet/file Retrieval, Calculation, Data Entry / Import","Operational Management, Report",ami chokshi,2000-09-18T14:19:04Z,2,2000 Winter Plan.xlsx,0,,,
+125,"Calculation, Summary / Visualization",Report,Parul Agarwal,2022-09-29T18:19:19Z,,,0,,,
+126,Structuring / Formatting,Asset Management,Preferred Customer,2001-03-23T17:50:30Z,12,EOTT Tanks TX-NM 2001.xlsx,6,2001-06-28,Fwd: EOTT PL Tanks (compliance) database,2001-07-12
+127,"Calculation, Summary / Visualization",Predictive Modeling,Tyrell,2001-11-12T23:35:42Z,4,Huber - Existing & Proposed Deals 111201.xlsx,1,2001-11-15,RE: Huber Summary,2001-11-15
+128,"Summary / Visualization, Cross-sheet/file Retrieval",Predictive Modeling,Tyrell,2001-11-12T23:35:42Z,4,Huber - Existing & Proposed Deals 111201.xlsx,1,2001-11-15,RE: Huber Summary,2001-11-15
+129,"Summary / Visualization, Cross-sheet/file Retrieval",Predictive Modeling,Tyrell,2001-11-12T23:35:42Z,4,Huber - Existing & Proposed Deals 111201.xlsx,1,2001-11-15,RE: Huber Summary,2001-11-15
+130,"Structuring / Formatting, Calculation",Accounts Payable and Receivable,phillip,1999-09-04T22:29:17Z,55,rentroll_investors.xlsx,24,2000-02-04,,2001-01-18
+131,"Calculation, Validation / Review",Procurement and Sales,bmajorw,2000-11-13T21:47:09Z,1,Beaumont_Oct2000.xlsx,0,,,
+132,"Data Entry / Import, Structuring / Formatting, Cross-sheet/file Retrieval",Trading and Risk Management,Shona A. Wilson,2002-01-03T15:36:26Z,10,ENA DPR 0102.xlsx,8,2002-01-09,DRAFT of 11/30/01 balances,2002-01-31
+133,"Validation / Review, Calculation",Planning and Budgeting,cmayeux,2001-09-05T18:50:39Z,6,2002 Consol Plan Review Template-revised.xlsx,3,2001-10-23,RE: 2002 Plan Allocations from ENA to Other Business Units,2001-10-24
+134,Structuring / Formatting,Trading and Risk Management,Ben Freeman,1999-04-30T17:37:44Z,7,West Limits Fax.xlsx,0,,,
+135,"Summary / Visualization, Structuring / Formatting",Predictive Modeling,Haoyu Dong,1997-09-15T20:07:49Z,0,,0,,,
+136,"Summary / Visualization, Structuring / Formatting",Predictive Modeling,Haoyu Dong,1997-09-15T20:07:49Z,0,,0,,,
+137,Structuring / Formatting,Report,Nippon Digital Communications Inc.,2002-02-22T09:06:43Z,0,,0,,,
+138,"Structuring / Formatting, Summary / Visualization",Report,Nhung Vu,2000-05-16T15:41:42Z,0,,0,,,
+139,"Financial Modeling, Calculation, Summary / Visualization",Predictive Modeling,clandry,2000-06-02T22:33:54Z,2,Tick Analysis @ 14-Nov-00.xlsx,0,,,
+140,Calculation,Planning and Budgeting,lfascett,2001-09-19T16:38:09Z,4,NSS Cashflow.xlsx,0,,,
+141,"Data Entry / Import, Cross-sheet/file Retrieval",Trading and Risk Management,cevans,2002-01-10T18:00:52Z,7,Consolidated Books 2.xlsx,6,2002-01-29,RE: additional UBS trading questions,2002-02-05
+142,Calculation,Trading and Risk Management,cbardal,2002-01-18T17:21:25Z,3,positionsummary.xlsx,0,,,
+143,Calculation,Trading and Risk Management,cbardal,2002-01-18T17:21:25Z,3,positionsummary.xlsx,0,,,
+144,"Calculation, Structuring / Formatting",Trading and Risk Management,"Staggs, Tammie",1998-04-21T15:21:21Z,2,NYMEXSTL.01.xlsx,2,2001-10-22,RE: Sep NXAVC,2001-12-26
+145,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Summary / Visualization",Report,,,,,0,,,
+146,"Web Search, Data Entry / Import, Structuring / Formatting, Calculation, Validation / Review",Report,,,,,0,,,
+147,"Data Entry / Import, Structuring / Formatting, Cross-sheet/file Retrieval, Calculation","Trading and Risk Management, Investment: Credit, Pricing and Valuation",Kjordan2,2000-10-17T22:32:14Z,18,Summary8-29.xlsx,0,,,
+148,"Structuring / Formatting, Calculation, Financial Modeling",Predictive Modeling,,2015-06-05T18:19:34Z,,,0,,,
+149,"Calculation, Summary / Visualization",Report,Parul Agarwal,2022-09-29T18:19:19Z,,,0,,,
+150,"Calculation, Data Entry / Import, Cross-sheet/file Retrieval",Operational Management,flane,2001-10-22T14:34:50Z,2,Weekly Marketing Report 15_19Oct2001.xlsx,1,2001-10-22,RE: Weekly Commodity Logic Report,2001-10-22
+151,"Structuring / Formatting, Calculation",Planning and Budgeting,cmayeux,2001-09-05T18:50:39Z,6,2002 Consol Plan Review Template-revised.xlsx,3,2001-10-23,RE: 2002 Plan Allocations from ENA to Other Business Units,2001-10-24
+152,"Data Entry / Import, Structuring / Formatting, Calculation",Operational Management,hhbd,1998-02-26T16:54:24Z,18,MinHPLN00.xlsx,64,2000-06-23,July 2000 IFERC Nom.,2001-05-24
+153,"Structuring / Formatting, Calculation",Predictive Modeling,dtagarop,2001-06-18T18:20:46Z,1,BSCTMP Substitute Correlations.xlsx,0,,,
+154,"Data Entry / Import, Calculation, Summary / Visualization","Report, Accounts Payable and Receivable",Thomas Weber,2002-04-25T11:58:19Z,0,,0,,,
+155,"Validation / Review, Cross-sheet/file Retrieval","Report, Planning and Budgeting",Edie Leschber,2001-09-10T15:57:30Z,1,EA Alloc to Other BUs - Support.xlsx,2,2001-09-26,FW: Revised Allocations from ENA to BUs - 2002 Plan,2001-10-01
+156,"Data Entry / Import, Validation / Review, Calculation","Report, Planning and Budgeting",,,,,0,,,
+157,"Structuring / Formatting, Calculation",Predictive Modeling,clandry,2000-06-02T22:33:54Z,2,Tick Analysis @ 14-Nov-00.xlsx,0,,,
+158,"Validation / Review, Calculation",Operational Management,ET&amp;S,2000-09-05T21:04:28Z,53,ONEOKRECAP2002.xlsx,0,,,
+159,"Structuring / Formatting, Calculation, Financial Modeling, Validation / Review",Predictive Modeling,Haoyu Dong,2015-06-05T18:19:34Z,,,0,,,
+160,"Data Entry / Import, Structuring / Formatting","Accounts Payable and Receivable, Report",,,,,0,,,
+161,"Data Entry / Import, Structuring / Formatting","Trading and Risk Management, Other Account Management",,,,,0,,,
+162,"Calculation, Summary / Visualization",Report,Haoyu Dong,2024-11-27T10:48:31Z,,,0,,,
+163,"Data Entry / Import, Structuring / Formatting",Report,,,,,0,,,
+164,"Summary / Visualization,Translation",Report,,,,,0,,,
+165,"Structuring / Formatting, Cross-sheet/file Retrieval",Planning and Budgeting,wstubble,2001-12-05T05:03:43Z,11,EES CASH BURN.xlsx,0,,,
+166,"Calculation, Structuring / Formatting",Trading and Risk Management,cbardal,2002-01-18T17:21:25Z,3,positionsummary.xlsx,0,,,
+167,"Financial Modeling, Calculation","Pricing and Valuation, Predictive Modeling",Yan Gao,2015-06-05T18:19:34Z,,,0,,,
+168,Structuring / Formatting,Operational Management,agarcia6,2001-07-23T13:09:27Z,5,TWSpreadsheet.xlsx,0,,,
+169,Calculation,Accounts Payable and Receivable,Brown and Caldwell,1998-02-17T01:41:47Z,14,Closing 122001 mkt sum final CERS.xlsx,15,2001-06-15,Summary of Preliminary Settlement for March 2001,2002-02-07
+170,"Calculation, Data Entry / Import, Cross-sheet/file Retrieval",Operational Management,pthomas,2000-07-26T18:42:40Z,4,PJMupdate1.xlsx,2,2002-01-14,RE: fixed,2002-01-14
+171,"Calculation, Data Entry / Import, Structuring / Formatting",Report,"Hopps, Brian - HMT",2018-07-09T08:03:50Z,,,0,,,
