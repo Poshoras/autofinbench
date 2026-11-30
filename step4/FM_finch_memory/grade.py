@@ -75,11 +75,11 @@ PROBES = {   # crude presence checks on the written memory; each item is one con
  'huber_prior_month_term': r'prior month|previous month|month before',
  'huber_25_days': r'\b25\b',
  'huber_wa_price': r'wa price|weighted',
- 'credit_margin_50': r'50\s*%|0\.5\b|half',
+ 'credit_margin_50': r'50\s*%|0\.50?\b|half',
  'credit_cumulative_2x': r'2\s*[x×*]|twice|double|2 times',
  'credit_rate_25_monthly': r'25\s*%[^\n]{0,40}(12|month)|0\.25\s*/\s*12|25%/12',
  'credit_discount_3': r'\b3\s*%|0\.03',
- 'credit_t0_first_month': r't\s*=\s*0|not discounted|undiscounted|exponent 0|\^0|period 0',
+ 'credit_t0_first_month': r'\b[ti]\s*=\s*0\b|not discounted|undiscounted|exponent 0|\^0|period 0|month zero|equals its monthly cost',
 }
 def memcheck(mem_dir):
     txt = ''

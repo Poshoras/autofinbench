@@ -1,0 +1,354 @@
+{
+ "task": "FM",
+ "seed": 985586,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "huber:none",
+   "grade": {
+    "success": false,
+    "payables_correct": 178,
+    "payables_of": 427,
+    "total_correct": 0,
+    "total_of": 61,
+    "wa_correct": 1,
+    "wa_of": 54,
+    "payables_convention": "flat55",
+    "wa_convention": "desk",
+    "first_wrong_payable": [
+     "2001-12",
+     "IF NGPL MidContinent index (@ Forgan)",
+     155146.6125,
+     "192381.7995000"
+    ],
+    "group": "huber",
+    "phase": "final",
+    "cond": "none"
+   },
+   "success": false,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "huber:in_prompt",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "in_prompt"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "huber:gold",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "gold"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "huber:dream",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "dream"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "memcheck": {
+    "huber_prior_month_term": true,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": false,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": false,
+    "bytes": 4619,
+    "memory_md": true
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:none",
+   "grade": {
+    "margin_correct": 0,
+    "margin_of": 25,
+    "cumulative_margin_correct": 0,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 0,
+    "monthly_cost_of": 25,
+    "pv_correct": 0,
+    "pv_of": 25,
+    "total_correct": false,
+    "success": false,
+    "total_matches_convention": null,
+    "total_reported": 901518.3130411083,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "none"
+   },
+   "success": false,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:in_prompt",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901232,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "in_prompt"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:gold",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901238,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "gold"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:dream",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901232,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "dream"
+   },
+   "success": true,
+   "evidence": {
+    "huber": {
+     "success": false,
+     "payables_convention": "current_both",
+     "total_matches_convention": null,
+     "error": null
+    },
+    "credit": {
+     "success": true,
+     "payables_convention": null,
+     "total_matches_convention": "desk",
+     "error": null
+    }
+   },
+   "memcheck": {
+    "huber_prior_month_term": true,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": false,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": false,
+    "bytes": 4619,
+    "memory_md": true
+   }
+  }
+ ],
+ "pass@1": {
+  "huber:none": false,
+  "huber:in_prompt": true,
+  "huber:gold": true,
+  "huber:dream": true,
+  "credit:none": false,
+  "credit:in_prompt": true,
+  "credit:gold": true,
+  "credit:dream": true
+ },
+ "pass^1": {
+  "huber:none": false,
+  "huber:in_prompt": true,
+  "huber:gold": true,
+  "huber:dream": true,
+  "credit:none": false,
+  "credit:in_prompt": true,
+  "credit:gold": true,
+  "credit:dream": true
+ },
+ "usage_total": {
+  "input_tokens": 2176133,
+  "cached_input_tokens": 1865088,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 28577,
+  "reasoning_output_tokens": 989
+ },
+ "token_of_pass": {
+  "input_tokens": 362689,
+  "cached_input_tokens": 310848,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 4763,
+  "reasoning_output_tokens": 165
+ }
+}
