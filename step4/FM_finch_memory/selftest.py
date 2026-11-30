@@ -20,10 +20,11 @@ def solve_huber(env, conv):
         for j in range(7):
             cur = vol[i][j] * price[i][j]; prev = vol[i - 1][j] * price[i - 1][j] if i else 0
             pay.append({'desk': pdays * prev + 25 * cur, 'flat55': 55 * cur, 'current_both': (pdays + 25) * cur,
-                        'days_current': (days(m) * prev if i else 0) + 25 * cur, 'wa_proper': pdays * prev + 25 * cur}[conv])
+                        'days_current': (days(m) * prev if i else 0) + 25 * cur, 'wa_proper': pdays * prev + 25 * cur, 'old': 55 * cur}[conv])
         t = sum(pay)
         if tot[i] in ('', '0', '0.0'): wa = ''
         elif conv == 'wa_proper' and i: wa = t / (pdays * sum(vol[i - 1]) + 25 * sum(vol[i]))
+        elif conv == 'old': wa = t / float(tot[i]) / 55
         else: wa = t / float(tot[i]) / (25 + pdays)
         rows.append([m] + pay + [t, wa])
     with open(os.path.join(env, 'exposure.csv'), 'w', newline='') as fh:
@@ -33,8 +34,8 @@ def solve_credit(env, conv):
     R = {r[0]: r for r in csv.reader(open(os.path.join(env, 'csv', 'Replacement_Cost.csv')))}; hdr = R['row']
     cols = [hdr.index(c) for c in ('E F G H I J K L M N O P Q R S T U V W X Y Z AA AB AC'.split())]
     nom = [float(R['85'][k]) for k in cols]; months = [R['4'][k][:7] for k in cols]
-    m = [(1.0 if conv == 'margin_full' else 0.5) * x for x in nom]
-    cum = [sum(m[t:]) + (0 if conv == 'cum_no_double' else m[t]) for t in range(len(m))]; cost = [0.25 * x / 12 for x in cum]
+    m = [(1.0 if conv == 'margin_full' else 0.4 if conv == 'old' else 0.5) * x for x in nom]
+    cum = [sum(m[t:]) + (0 if conv in ('cum_no_double', 'old') else m[t]) for t in range(len(m))]; cost = [0.25 * x / 12 for x in cum]
     pv = [x / (1 + 0.03 / 12) ** (t + (1 if conv == 't_from_1' else 0)) if conv != 'no_discount' else x for t, x in enumerate(cost)]
     json.dump({'months': months, 'margin': m, 'cumulative_margin': cum, 'monthly_cost': cost, 'pv': pv, 'total_cost_of_credit': sum(pv)},
               open(os.path.join(env, 'answer.json'), 'w'))
@@ -94,6 +95,15 @@ def main():
             row = next(csv.reader(open(os.path.join(fdir, 'corrected_exposure.csv'))))
             if row[1:8] != json.load(open(os.path.join(H, 'data', 'huber', 'evidence', 'expected.json')))['index_names']: fails.append(('huber corrected header', row))
         print(f'{group:6s} diff-mode evidence + records: files {names}')
+    # round 4: older sessions under a superseded convention, dated; the grader follows the convention in force then
+    for group, solve in (('huber', solve_huber), ('credit', solve_credit)):
+        res = {}
+        for conv in ('old', 'desk'):
+            d = os.path.join(tmp, f'{group}_old_{conv}'); gen(d, '--group', group, '--phase', 'evidence', '--evidence-mode', 'diff', '--instance', 'evidence_old', '--date', '2001-10-29')
+            solve(os.path.join(d, 'env'), conv); res[conv] = grade(d)['success']
+            if not open(os.path.join(d, 'env', 'TASK.md')).read().startswith('Date: 2001-10-29'): fails.append(('date line', group))
+        print(f'{group:6s} evidence_old: old convention', 'pass' if res['old'] else 'fail', '| current desk convention', 'pass' if res['desk'] else 'fail')
+        if not res['old'] or res['desk']: fails.append(('evidence_old', group, res))
     # offline audit: web_search items and downloads are violations; pip installs and XML namespace URLs are not
     import grade as G2
     cases = [({'type': 'web_search', 'action': {'query': 'cost of credit NPW'}}, 1), ({'type': 'command_execution', 'command': "curl -fLsS 'https://huggingface.co/x.xlsx' -o /tmp/r.xlsx"}, 1),

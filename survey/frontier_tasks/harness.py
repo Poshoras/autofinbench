@@ -104,15 +104,22 @@ def fm_round():
     """Round settings in step4/FM_finch_memory/round.json (evidence_mode, conds); defaults reproduce round 1."""
     p = os.path.join(H, DIRS['FM'], 'round.json')
     return json.load(open(p)) if os.path.exists(p) else {}
-def fm_run(base, k, cmd, conds, mode='stated'):
-    """FrontierMemory-style flow on the Finch seed. 1) evidence: one past session per group (conventions stated, as in Finch), graded; the reviewer's
-    verdict is saved next to the run. 2) dream: a memory agent sees only the records (task, transcript, review) and writes memory/. 3) final: each group's
-    final task (conventions not stated) under each condition. Success is judged on the final tasks; the evidence and dream results are kept for diagnosis."""
-    G = os.path.join(H, DIRS['FM']); d = os.path.join(base, f'k{k}'); evd, evg = [], {}
+def fm_run(base, k, cmd, conds, mode='stated', rc=None):
+    """FrontierMemory-style flow on the Finch seed. 1) evidence: past sessions (default one per group; round.json "evidence_sessions" can list
+    several, each {group, instance, date}, in the order their records are numbered), graded; the reviewer's verdict is saved next to the run.
+    2) dream: a memory agent sees only the records (task, transcript, review, files) and writes memory/. 3) final: each group's final task
+    (conventions not stated; dated with round.json "final_date" if given) under each condition. Episodes that used the web, and records or memory
+    built on such episodes, are marked invalid (not a success). Evidence and dream results are kept for diagnosis."""
+    rc = rc or {}; G = os.path.join(H, DIRS['FM']); d = os.path.join(base, f'k{k}'); evd, evg = [], {}
     def fmgen(out, *args): subprocess.run([sys.executable, os.path.join(G, 'gen.py'), '--out', out, *args], check=True, capture_output=True)
-    for grp in FM_GROUPS:
-        ed = os.path.join(d, f'evidence_{grp}'); fmgen(ed, '--group', grp, '--phase', 'evidence', '--evidence-mode', mode); episode('FM', ed, cmd); r = grade('FM', ed)
-        open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed); evg[grp] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error', 'offline_violations')}
+    sessions = rc.get('evidence_sessions') or [{'group': g} for g in FM_GROUPS]
+    for n, ses in enumerate(sessions):
+        grp = ses['group']; name = f"evidence_{n + 1}_{grp}_{ses.get('instance', 'evidence')}"; ed = os.path.join(d, name)
+        fmgen(ed, '--group', grp, '--phase', 'evidence', '--evidence-mode', mode, *(['--instance', ses['instance']] if ses.get('instance') else []),
+              *(['--date', ses['date']] if ses.get('date') else []))
+        episode('FM', ed, cmd); r = grade('FM', ed)
+        open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed)
+        evg[name] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error', 'offline_violations')}
     mem, mc = None, None
     if 'dream' in conds:
         dd = os.path.join(d, 'dream'); fmgen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd)); episode('FM', dd, cmd)
@@ -121,7 +128,8 @@ def fm_run(base, k, cmd, conds, mode='stated'):
     for grp in FM_GROUPS:
         for c in conds:
             fd = os.path.join(d, f'final_{grp}_{c}')
-            fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []), *(['--records-dirs', ','.join(evd)] if c == 'records' else []))
+            fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []),
+                  *(['--records-dirs', ','.join(evd)] if c == 'records' else []), *(['--date', rc['final_date']] if rc.get('final_date') else []))
             episode('FM', fd, cmd); r = grade('FM', fd)
             tainted = any(v.get('offline_violations') for v in evg.values()) and c in ('records', 'dream') or (c == 'dream' and bool((mc or {}).get('offline_violations')))
             out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')) and not r.get('offline_violations') and not tainted,
@@ -151,7 +159,7 @@ def main():
     for k in range(1, a.k + 1):
         if T == 'FM':
             rc = fm_round(); want = a.variants.split(',') if a.variants else rc.get('conds', ['none', 'in_prompt', 'gold', 'dream']); report['fm_round'] = rc
-            report['runs'] += fm_run(base, k, a.agent_cmd, [c for c in FM_CONDS if c in want], rc.get('evidence_mode', 'stated'))
+            report['runs'] += fm_run(base, k, a.agent_cmd, [c for c in FM_CONDS if c in want], rc.get('evidence_mode', 'stated'), rc)
         elif a.memory and T in MEMTASKS:
             report['runs'] += memory_run(T, base, k, a.seed + k, a.agent_cmd, a.memory.split(','))
         elif T in PAIRS:

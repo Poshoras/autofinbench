@@ -136,6 +136,32 @@ def main():
     json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
     os.makedirs(os.path.join(d, 'csv')); export_sheet_csv(wb['Replacement Cost'], os.path.join(d, 'csv', 'Replacement_Cost.csv'), range(1, 102), range(1, 31))
     print('credit evidence total', round(exp['desk']['total_cost_of_credit'], 2))
+    # older sessions under a superseded convention (round 4+)
+    wb = openpyxl.load_workbook(src36, data_only=True); v = wb['Volumes']
+    rule = [lambda m, o: 6000 if o else 0, lambda m, o: 4000 if o else 0, lambda m, o: 35000 if o and m >= dt.datetime(2002, 8, 1) else 0,
+            lambda m, o: 50000 if o and m <= dt.datetime(2002, 4, 1) else 0, lambda m, o: 15000 if o else 0,
+            lambda m, o: 12000 if m <= dt.datetime(2002, 6, 1) else 0, lambda m, o: 8000 if o else 0]
+    for i in range(N):
+        m = v.cell(4 + i, 1).value; new = [rule[j](m, v.cell(4 + i, VOLCOL[j]).value) for j in range(7)]
+        for j in range(7): v.cell(4 + i, VOLCOL[j]).value = new[j] or None
+        v.cell(4 + i, 9).value = sum(new)
+    d = os.path.join(OUT, 'huber', 'evidence_old'); os.makedirs(d); wb.save(os.path.join(d, 'workbook.xlsx')); export_huber_csv(wb, os.path.join(d, 'csv'))
+    exp = huber_expected(wb); names, months, vol, tot, price = huber_inputs(wb)
+    exp['desk'] = {'payables': exp['flat55']['payables'], 'total': exp['flat55']['total'], 'wa_price': [t / tv / 55 if tv else None for t, tv in zip(exp['flat55']['total'], tot)]}
+    exp['source'] = 'Finch 36 source, values only, another deal schedule; GT under the superseded convention (flat 55 days of this month)'
+    json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
+    wb = openpyxl.load_workbook(src22, data_only=True); s22 = wb['Replacement Cost']
+    for r in range(86, 95):
+        for k in range(1, 31): s22.cell(r, k).value = None
+    for t, k in enumerate(MCOL): s22.cell(85, k).value = round(s22.cell(85, k).value * (0.92 + 0.006 * t), 2)
+    d = os.path.join(OUT, 'credit', 'evidence_old'); os.makedirs(d); wb.save(os.path.join(d, 'workbook.xlsx'))
+    os.makedirs(os.path.join(d, 'csv')); export_sheet_csv(wb['Replacement Cost'], os.path.join(d, 'csv', 'Replacement_Cost.csv'), range(1, 102), range(1, 31))
+    exp = credit_expected(wb); nom = exp['nominal']; m = [0.4 * x for x in nom]; cum = [sum(m[t:]) for t in range(len(m))]; cost = [0.25 * x / 12 for x in cum]
+    pv = [x / (1 + 0.03 / 12) ** t for t, x in enumerate(cost)]
+    exp['desk'] = {'margin': m, 'cumulative_margin': cum, 'monthly_cost': cost, 'pv': pv, 'total_cost_of_credit': sum(pv)}
+    exp['source'] = 'Finch 22 source, values only, nominal scaled by a monthly drift; GT under the superseded convention (40% margin, no double count)'
+    json.dump(exp, open(os.path.join(d, 'expected.json'), 'w'))
+    print('old-convention instances: credit total', round(sum(pv), 2))
     for g in ('huber', 'credit'):           # how far apart the conventions are on the final instance (discriminability)
         e = json.load(open(os.path.join(OUT, g, 'final', 'expected.json'))); key = 'total' if g == 'huber' else 'total_cost_of_credit'
         base = sum(e['desk'][key]) if g == 'huber' else e['desk'][key]
