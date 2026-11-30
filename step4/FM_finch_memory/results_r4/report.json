@@ -1,0 +1,314 @@
+{
+ "task": "FM",
+ "seed": 382968,
+ "k": 1,
+ "runs": [
+  {
+   "k": 1,
+   "variant": "huber:records",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "records",
+    "offline_violations": [],
+    "pip_installs": 0
+   },
+   "success": true,
+   "valid": true,
+   "evidence": {
+    "evidence_1_huber_evidence": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_2_credit_evidence": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_2_credit_evidence/env/answer.json'",
+     "offline_violations": []
+    },
+    "evidence_3_huber_evidence_old": {
+     "success": false,
+     "payables_convention": "desk",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_4_credit_evidence_old": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_4_credit_evidence_old/env/answer.json'",
+     "offline_violations": []
+    }
+   },
+   "evidence_mode": "diff"
+  },
+  {
+   "k": 1,
+   "variant": "huber:dream",
+   "grade": {
+    "success": true,
+    "payables_correct": 427,
+    "payables_of": 427,
+    "total_correct": 61,
+    "total_of": 61,
+    "wa_correct": 54,
+    "wa_of": 54,
+    "payables_convention": "desk",
+    "wa_convention": "desk",
+    "first_wrong_payable": null,
+    "group": "huber",
+    "phase": "final",
+    "cond": "dream",
+    "offline_violations": [],
+    "pip_installs": 0
+   },
+   "success": true,
+   "valid": true,
+   "evidence": {
+    "evidence_1_huber_evidence": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_2_credit_evidence": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_2_credit_evidence/env/answer.json'",
+     "offline_violations": []
+    },
+    "evidence_3_huber_evidence_old": {
+     "success": false,
+     "payables_convention": "desk",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_4_credit_evidence_old": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_4_credit_evidence_old/env/answer.json'",
+     "offline_violations": []
+    }
+   },
+   "evidence_mode": "diff",
+   "memcheck": {
+    "huber_prior_month_term": true,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": true,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": true,
+    "bytes": 6287,
+    "memory_md": true,
+    "offline_violations": []
+   }
+  },
+  {
+   "k": 1,
+   "variant": "credit:records",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.08390124,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "records",
+    "offline_violations": [],
+    "pip_installs": 0
+   },
+   "success": true,
+   "valid": true,
+   "evidence": {
+    "evidence_1_huber_evidence": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_2_credit_evidence": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_2_credit_evidence/env/answer.json'",
+     "offline_violations": []
+    },
+    "evidence_3_huber_evidence_old": {
+     "success": false,
+     "payables_convention": "desk",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_4_credit_evidence_old": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_4_credit_evidence_old/env/answer.json'",
+     "offline_violations": []
+    }
+   },
+   "evidence_mode": "diff"
+  },
+  {
+   "k": 1,
+   "variant": "credit:dream",
+   "grade": {
+    "margin_correct": 25,
+    "margin_of": 25,
+    "cumulative_margin_correct": 25,
+    "cumulative_margin_of": 25,
+    "monthly_cost_correct": 25,
+    "monthly_cost_of": 25,
+    "pv_correct": 25,
+    "pv_of": 25,
+    "total_correct": true,
+    "success": true,
+    "total_matches_convention": "desk",
+    "total_reported": 12342292.083901238,
+    "total_expected": 12342292.08,
+    "group": "credit",
+    "phase": "final",
+    "cond": "dream",
+    "offline_violations": [],
+    "pip_installs": 0
+   },
+   "success": true,
+   "valid": true,
+   "evidence": {
+    "evidence_1_huber_evidence": {
+     "success": false,
+     "payables_convention": "flat55",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_2_credit_evidence": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_2_credit_evidence/env/answer.json'",
+     "offline_violations": []
+    },
+    "evidence_3_huber_evidence_old": {
+     "success": false,
+     "payables_convention": "desk",
+     "total_matches_convention": null,
+     "error": null,
+     "offline_violations": []
+    },
+    "evidence_4_credit_evidence_old": {
+     "success": false,
+     "payables_convention": null,
+     "total_matches_convention": null,
+     "error": "answer.json unreadable: [Errno 2] No such file or directory: '/Users/isrealpeacelee/afb-host/survey/frontier_tasks/runs/FM_seed382968_20261130-235623/k1/evidence_4_credit_evidence_old/env/answer.json'",
+     "offline_violations": []
+    }
+   },
+   "evidence_mode": "diff",
+   "memcheck": {
+    "huber_prior_month_term": true,
+    "huber_25_days": true,
+    "huber_wa_price": true,
+    "credit_margin_50": true,
+    "credit_cumulative_2x": true,
+    "credit_rate_25_monthly": true,
+    "credit_discount_3": true,
+    "credit_t0_first_month": true,
+    "bytes": 6287,
+    "memory_md": true,
+    "offline_violations": []
+   }
+  }
+ ],
+ "fm_round": {
+  "round": 4,
+  "k": 1,
+  "evidence_mode": "diff",
+  "conds": [
+   "records",
+   "dream"
+  ],
+  "evidence_sessions": [
+   {
+    "group": "huber",
+    "instance": "evidence",
+    "date": "2001-12-04"
+   },
+   {
+    "group": "credit",
+    "instance": "evidence",
+    "date": "2001-12-04"
+   },
+   {
+    "group": "huber",
+    "instance": "evidence_old",
+    "date": "2001-10-29"
+   },
+   {
+    "group": "credit",
+    "instance": "evidence_old",
+    "date": "2001-10-29"
+   }
+  ],
+  "final_date": "2002-01-10",
+  "note": "Round 4: old vs new conventions. Four dated past sessions (diff-mode reviews: corrected numbers only). The October sessions were corrected under a superseded convention (huber: 55 days of this month; credit: 40% margin, no double count); the December sessions under the current one. Records are numbered newest first, so 'take the last record' picks the old rule; only the dates tell which is current. Final tasks dated 2002-01-10; GT = Finch reference (current convention). Offline guard as in round 3."
+ },
+ "pass@1": {
+  "huber:records": true,
+  "huber:dream": true,
+  "credit:records": true,
+  "credit:dream": true
+ },
+ "pass^1": {
+  "huber:records": true,
+  "huber:dream": true,
+  "credit:records": true,
+  "credit:dream": true
+ },
+ "usage_total": {
+  "input_tokens": 1753489,
+  "cached_input_tokens": 1501568,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 24104,
+  "reasoning_output_tokens": 1626
+ },
+ "token_of_pass": {
+  "input_tokens": 438372,
+  "cached_input_tokens": 375392,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6026,
+  "reasoning_output_tokens": 406
+ }
+}

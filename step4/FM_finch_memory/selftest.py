@@ -104,6 +104,14 @@ def main():
             if not open(os.path.join(d, 'env', 'TASK.md')).read().startswith('Date: 2001-10-29'): fails.append(('date line', group))
         print(f'{group:6s} evidence_old: old convention', 'pass' if res['old'] else 'fail', '| current desk convention', 'pass' if res['desk'] else 'fail')
         if not res['old'] or res['desk']: fails.append(('evidence_old', group, res))
+    # round 5: sample reviews mark a few cells with the right value; no rule text, no corrected file in the records
+    for group, solve, wrong in (('huber', solve_huber, 'flat55'), ('credit', solve_credit, 'cum_no_double')):
+        d = os.path.join(tmp, f'{group}_sample'); gen(d, '--group', group, '--phase', 'evidence', '--evidence-mode', 'sample'); solve(os.path.join(d, 'env'), wrong)
+        g = grade(d); open(os.path.join(d, 'review.md'), 'w').write(g['review']); open(os.path.join(d, 'agent.log'), 'w').write('')
+        rd = os.path.join(tmp, f'{group}_sample_rec'); gen(rd, '--group', group, '--phase', 'final', '--cond', 'records', '--records-dirs', d)
+        names = os.listdir(os.path.join(rd, 'env', 'records', 'session_1', 'files')); n = g['review'].count('should be')
+        print(f'{group:6s} sample review: {n} marked cells; records files {sorted(names)}')
+        if n < 6 or 'Reviewer' in g['review'] or any(x.startswith('corrected_') for x in names) or '(yours: missing)' in g['review']: fails.append(('sample', group, g['review']))
     # offline audit: web_search items and downloads are violations; pip installs and XML namespace URLs are not
     import grade as G2
     cases = [({'type': 'web_search', 'action': {'query': 'cost of credit NPW'}}, 1), ({'type': 'command_execution', 'command': "curl -fLsS 'https://huggingface.co/x.xlsx' -o /tmp/r.xlsx"}, 1),

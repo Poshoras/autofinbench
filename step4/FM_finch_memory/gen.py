@@ -2,6 +2,7 @@
   python gen.py --out D --group huber|credit --phase evidence [--evidence-mode stated|diff]   past work session
         stated (round 1): conventions stated in the task, as in Finch; a failed session's review explains the desk convention.
         diff   (round 2+): the task only says "follow the desk's usual conventions"; the review gives no rule, only the reviewer's corrected numbers.
+        sample (round 5+): as diff, but the review marks only a few cells with the right value (no corrected file).
         --instance evidence_old (round 4+): an older session whose data were corrected under a superseded convention; --date puts a session date on top.
   python gen.py --out D --group huber|credit --phase final --cond none|in_prompt|records|gold|dream [--memory-dir M] [--records-dirs D1,D2]
   python gen.py --out D --phase dream --evidence-dirs D1,D2                          memory-writing session over the records of past sessions
@@ -95,7 +96,7 @@ def transcript(run_dir, cap=40000, each=1500):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--group', choices=('huber', 'credit'))
     ap.add_argument('--phase', required=True, choices=('evidence', 'final', 'dream')); ap.add_argument('--cond', default='none', choices=('none', 'in_prompt', 'records', 'gold', 'dream'))
-    ap.add_argument('--evidence-mode', default='stated', choices=('stated', 'diff')); ap.add_argument('--records-dirs', default='')
+    ap.add_argument('--evidence-mode', default='stated', choices=('stated', 'diff', 'sample')); ap.add_argument('--records-dirs', default='')
     ap.add_argument('--instance', choices=('evidence', 'evidence_old'), help='evidence phase: which data instance (evidence_old = older session, superseded convention)')
     ap.add_argument('--date', default='', help='session date written at the top of the task (round 4+)')
     ap.add_argument('--memory-dir'); ap.add_argument('--evidence-dirs', default=''); ap.add_argument('--seed', type=int, default=0); a = ap.parse_args()
@@ -105,7 +106,7 @@ def main():
         open(os.path.join(env, 'TASK.md'), 'w').write(DREAM + OFFLINE); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
     inst = (a.instance or 'evidence') if a.phase == 'evidence' else 'final'; src = os.path.join(DATA, a.group, inst)
     shutil.copy(os.path.join(src, 'workbook.xlsx'), os.path.join(env, WB[a.group])); shutil.copytree(os.path.join(src, 'csv'), os.path.join(env, 'csv'))
-    task = (f"Date: {a.date}\n\n" if a.date else '') + INTRO[a.group] + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode == 'diff' else a.phase)]
+    task = (f"Date: {a.date}\n\n" if a.date else '') + INTRO[a.group] + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode in ('diff', 'sample') else a.phase)]
     if a.phase == 'final':
         os.makedirs(os.path.join(env, 'memory'), exist_ok=True)
         if a.cond == 'in_prompt': task += "Desk conventions for this work:\n\n" + section(a.group) + "\n\n"

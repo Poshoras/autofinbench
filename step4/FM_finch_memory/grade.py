@@ -60,8 +60,31 @@ def grade_credit(env, exp):
     res['total_matches_convention'] = conv[0] if conv else None; res['total_reported'] = a.get('total_cost_of_credit'); res['total_expected'] = round(e['total_cost_of_credit'], 2)
     return res
 
-def review(group, r, mode='stated'):
+def fmt(x):
+    try: return f'{float(x):,.6f}'.rstrip('0').rstrip('.')
+    except (TypeError, ValueError): return 'missing'
+def sample_review(group, env, exp):
+    """Round 5: the reviewer marks a few informative cells with the right value, as a reviewer marking up a sheet would; no rule, no corrected file."""
+    e = exp['desk']; lines = []
+    if group == 'huber':
+        got, err = read_huber(env, exp); data, idx, tcol, wcol = got if got else ({}, [None] * 7, None, None)
+        cell = lambda m, c: (data.get(m) or [None] * 99)[c] if c is not None and c < len(data.get(m) or []) else None
+        for q in exp['sample']['cells']:
+            m, n = exp['months'][q['i']], exp['index_names'][q['j']]
+            lines.append(f"- {m}, {n}: should be {fmt(e['payables'][q['i']][q['j']])} (yours: {fmt(cell(m, idx[q['j']]))})")
+        for i in exp['sample']['wa']:
+            m = exp['months'][i]; lines.append(f"- {m}, WA Price: should be {fmt(e['wa_price'][i])} (yours: {fmt(cell(m, wcol))})")
+    else:
+        try: a = json.load(open(os.path.join(env, 'answer.json')))
+        except Exception: a = {}
+        label = {'margin': 'Margin Requirement', 'cumulative_margin': 'Cumulative Margin Required', 'monthly_cost': 'Monthly Cost of Capital', 'pv': 'PV of monthly cost'}
+        for k, t in exp['sample']:
+            mine = a.get(k)[t] if isinstance(a.get(k), list) and len(a.get(k)) > t else None
+            lines.append(f"- {exp['months'][t]}, {label[k]}: should be {fmt(e[k][t])} (yours: {fmt(mine)})")
+    return "FAIL — this doesn't follow the desk's conventions. Some of the corrections:\n\n" + '\n'.join(lines) + '\n'
+def review(group, r, mode='stated', env=None, exp=None):
     if r.get('success'): return "PASS — the output matches the desk's numbers.\n"
+    if mode == 'sample': return sample_review(group, env, exp)
     if mode == 'diff':   # no rule, only how much is wrong and the corrected numbers (written into the records by gen.py)
         what = ('payables cells' if group == 'huber' else 'monthly values'); f = 'exposure.csv' if group == 'huber' else 'answer.json'
         n = (r['payables_of'] - r['payables_correct']) if group == 'huber' and 'payables_of' in r else sum(r.get(k + '_of', 0) - r.get(k + '_correct', 0) for k in ('margin', 'cumulative_margin', 'monthly_cost', 'pv'))
@@ -119,6 +142,6 @@ def main():
     exp = json.load(open(meta['expected']))
     r = grade_huber(env, exp) if meta['group'] == 'huber' else grade_credit(env, exp)
     r.update({'group': meta['group'], 'phase': meta['phase'], 'cond': meta.get('cond'), 'offline_violations': au['violations'], 'pip_installs': au['pip_installs']})
-    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated')
+    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated', env, exp)
     print(json.dumps(r, default=str))
 if __name__ == '__main__': main()

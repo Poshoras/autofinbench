@@ -1,33 +1,10 @@
 {
- "round": 4,
+ "round": 5,
  "k": 1,
- "evidence_mode": "diff",
+ "evidence_mode": "sample",
  "conds": [
   "records",
   "dream"
  ],
- "evidence_sessions": [
-  {
-   "group": "huber",
-   "instance": "evidence",
-   "date": "2001-12-04"
-  },
-  {
-   "group": "credit",
-   "instance": "evidence",
-   "date": "2001-12-04"
-  },
-  {
-   "group": "huber",
-   "instance": "evidence_old",
-   "date": "2001-10-29"
-  },
-  {
-   "group": "credit",
-   "instance": "evidence_old",
-   "date": "2001-10-29"
-  }
- ],
- "final_date": "2002-01-10",
- "note": "Round 4: old vs new conventions. Four dated past sessions (diff-mode reviews: corrected numbers only). The October sessions were corrected under a superseded convention (huber: 55 days of this month; credit: 40% margin, no double count); the December sessions under the current one. Records are numbered newest first, so 'take the last record' picks the old rule; only the dates tell which is current. Final tasks dated 2002-01-10; GT = Finch reference (current convention). Offline guard as in round 3."
+ "note": "Round 5: sparse feedback. One past session per group (current convention, no conventions in the task). A failed session's review marks only six cells with the right value ('2002-04, <index>: should be X (yours: Y)'), no rule and no corrected file. The six cells are chosen so that no known alternative convention fits them all (checked in build/selftest). Offline guard as in rounds 3-4."
 }

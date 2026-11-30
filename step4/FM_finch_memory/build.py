@@ -45,9 +45,24 @@ def huber_solve(months, vol, tot, price, conv='desk'):
         elif conv == 'wa_proper': wa.append(t / (pd_ * sum(vol[i - 1]) + 25 * sum(vol[i])) if i else t / tv / 25)
         else: wa.append(t / tv / (25 + pd_))
     return pay, total, wa
+def huber_sample(months, vol, tot):
+    """Cells a reviewer marks (round 5 'sample' reviews): one index starting (only this month's leg), one ending (only the prior month's leg),
+    a volume change if there is one, the month after February, a steady month after a 31-day month, plus WA Price in two months where the
+    total current volume differs from the prior month's."""
+    cells, quota = [], {'start': 1, 'end': 1, 'change': 1}
+    for i in range(1, N):
+        for j in range(7):
+            a, b = vol[i - 1][j], vol[i][j]; why = 'start' if not a and b else 'end' if a and not b else 'change' if a and b and a != b else None
+            if why and quota[why]: quota[why] -= 1; cells.append({'i': i, 'j': j, 'why': why})
+    feb = next(i for i in range(1, N) if months[i - 1].month == 2 and any(vol[i][j] and vol[i - 1][j] for j in range(7)))
+    cells.append({'i': feb, 'j': next(j for j in range(7) if vol[feb][j] and vol[feb - 1][j]), 'why': 'after_february'})
+    st = next(i for i in range(2, N) if days(months[i - 1]) == 31 and months[i - 1].month != 12 and any(vol[i][j] and vol[i][j] == vol[i - 1][j] for j in range(7)))
+    cells.append({'i': st, 'j': next(j for j in range(7) if vol[st][j] and vol[st][j] == vol[st - 1][j]), 'why': 'steady'})
+    wa = [i for i in range(1, N) if tot[i] and sum(vol[i]) != sum(vol[i - 1])][:2]
+    return {'cells': cells, 'wa': wa}
 def huber_expected(wb):
     names, months, vol, tot, price = huber_inputs(wb)
-    out = {'group': 'huber', 'index_names': names, 'months': [ym(m) for m in months]}
+    out = {'group': 'huber', 'index_names': names, 'months': [ym(m) for m in months], 'sample': huber_sample(months, vol, tot)}
     for conv in ('desk', 'flat55', 'current_both', 'days_current', 'wa_proper'):
         p, t, w = huber_solve(months, vol, tot, price, conv); out[conv] = {'payables': p, 'total': t, 'wa_price': w}
     return out
@@ -77,7 +92,8 @@ def credit_solve(nom, conv='desk'):
     else: pv = [x / (1 + 0.03 / 12) ** t for t, x in enumerate(cost)]
     return {'margin': m, 'cumulative_margin': cum, 'monthly_cost': cost, 'pv': pv, 'total_cost_of_credit': sum(pv)}
 def credit_expected(wb):
-    months, nom = credit_inputs(wb); out = {'group': 'credit', 'months': months, 'nominal': nom}
+    months, nom = credit_inputs(wb); out = {'group': 'credit', 'months': months, 'nominal': nom,
+                                            'sample': [['margin', 0], ['cumulative_margin', 0], ['cumulative_margin', 24], ['monthly_cost', 0], ['pv', 1], ['pv', 12]]}
     for conv in ('desk', 'cum_no_double', 'margin_full', 'no_discount', 't_from_1', 'annual_comp'): out[conv] = credit_solve(nom, conv)
     return out
 def export_sheet_csv(ws, path, rows, cols):
