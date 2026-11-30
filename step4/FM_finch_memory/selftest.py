@@ -112,6 +112,17 @@ def main():
         names = os.listdir(os.path.join(rd, 'env', 'records', 'session_1', 'files')); n = g['review'].count('should be')
         print(f'{group:6s} sample review: {n} marked cells; records files {sorted(names)}')
         if n < 6 or 'Reviewer' in g['review'] or any(x.startswith('corrected_') for x in names) or '(yours: missing)' in g['review']: fails.append(('sample', group, g['review']))
+    # round 6: counterparty/book named in the task and the review; dream memory capped (told in the dream task, enforced in the final)
+    d = os.path.join(tmp, 'r6_tw'); gen(d, '--group', 'huber', '--phase', 'evidence', '--evidence-mode', 'sample', '--instance', 'evidence_old', '--party', 'Transwestern', '--date', '2001-12-10')
+    solve_huber(os.path.join(d, 'env'), 'flat55'); g = grade(d); open(os.path.join(d, 'review.md'), 'w').write(g['review']); open(os.path.join(d, 'agent.log'), 'w').write('')
+    if 'deals with Transwestern' not in open(os.path.join(d, 'env', 'TASK.md')).read() or 'conventions for Transwestern' not in g['review']: fails.append(('party', g['review'][:80]))
+    md = os.path.join(tmp, 'bigmem'); os.makedirs(md); open(os.path.join(md, 'MEMORY.md'), 'w').write('x' * 5000); open(os.path.join(md, 'extra.md'), 'w').write('y')
+    fd = os.path.join(tmp, 'r6_final'); gen(fd, '--group', 'credit', '--phase', 'final', '--cond', 'dream', '--memory-dir', md, '--memory-cap', '1500', '--party', 'the EES gas book')
+    got = os.listdir(os.path.join(fd, 'env', 'memory')); size = os.path.getsize(os.path.join(fd, 'env', 'memory', 'MEMORY.md'))
+    dd = os.path.join(tmp, 'r6_dream'); gen(dd, '--phase', 'dream', '--evidence-dirs', d, '--memory-cap', '1500')
+    capline = '1,500 bytes' in open(os.path.join(dd, 'env', 'TASK.md')).read()
+    print('round 6: party in task/review ok; memory cap enforced:', size, 'bytes, files', got, '| cap stated in dream task:', capline)
+    if size != 1500 or got != ['MEMORY.md'] or not capline or 'for the EES gas book' not in open(os.path.join(fd, 'env', 'TASK.md')).read(): fails.append('memory cap / party')
     # offline audit: web_search items and downloads are violations; pip installs and XML namespace URLs are not
     import grade as G2
     cases = [({'type': 'web_search', 'action': {'query': 'cost of credit NPW'}}, 1), ({'type': 'command_execution', 'command': "curl -fLsS 'https://huggingface.co/x.xlsx' -o /tmp/r.xlsx"}, 1),

@@ -116,20 +116,22 @@ def fm_run(base, k, cmd, conds, mode='stated', rc=None):
     for n, ses in enumerate(sessions):
         grp = ses['group']; name = f"evidence_{n + 1}_{grp}_{ses.get('instance', 'evidence')}"; ed = os.path.join(d, name)
         fmgen(ed, '--group', grp, '--phase', 'evidence', '--evidence-mode', mode, *(['--instance', ses['instance']] if ses.get('instance') else []),
-              *(['--date', ses['date']] if ses.get('date') else []))
+              *(['--date', ses['date']] if ses.get('date') else []), *(['--party', ses['party']] if ses.get('party') else []))
         episode('FM', ed, cmd); r = grade('FM', ed)
         open(os.path.join(ed, 'review.md'), 'w').write(r.get('review', '(no review)')); evd.append(ed)
         evg[name] = {x: r.get(x) for x in ('success', 'payables_convention', 'total_matches_convention', 'error', 'offline_violations')}
     mem, mc = None, None
     if 'dream' in conds:
-        dd = os.path.join(d, 'dream'); fmgen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd)); episode('FM', dd, cmd)
+        dd = os.path.join(d, 'dream'); fmgen(dd, '--phase', 'dream', '--evidence-dirs', ','.join(evd), *(['--memory-cap', str(rc['memory_cap'])] if rc.get('memory_cap') else []))
+        episode('FM', dd, cmd)
         mem = os.path.join(dd, 'env', 'memory'); dg = grade('FM', dd); mc = dict(dg.get('memcheck') or {}, offline_violations=dg.get('offline_violations'))
     out = []
     for grp in FM_GROUPS:
         for c in conds:
             fd = os.path.join(d, f'final_{grp}_{c}')
             fmgen(fd, '--group', grp, '--phase', 'final', '--cond', c, *(['--memory-dir', mem] if c == 'dream' and mem else []),
-                  *(['--records-dirs', ','.join(evd)] if c == 'records' else []), *(['--date', rc['final_date']] if rc.get('final_date') else []))
+                  *(['--records-dirs', ','.join(evd)] if c == 'records' else []), *(['--date', rc['final_date']] if rc.get('final_date') else []),
+                  *(['--party', rc['final_party'][grp]] if rc.get('final_party', {}).get(grp) else []), *(['--memory-cap', str(rc['memory_cap'])] if rc.get('memory_cap') and c == 'dream' else []))
             episode('FM', fd, cmd); r = grade('FM', fd)
             tainted = any(v.get('offline_violations') for v in evg.values()) and c in ('records', 'dream') or (c == 'dream' and bool((mc or {}).get('offline_violations')))
             out.append({'k': k, 'variant': f'{grp}:{c}', 'grade': r, 'success': bool(r.get('success')) and not r.get('offline_violations') and not tainted,

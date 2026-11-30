@@ -20,9 +20,9 @@ def section(group):   # the group's part of the gold memory (also the reviewer's
     return next(p for p in parts if p.startswith('## ' + key)).strip()
 WB = {'huber': 'exposure.xlsx', 'credit': 'credit.xlsx'}
 INTRO = {
- 'huber': "`exposure.xlsx` is our gas price-exposure workbook for the deals with Huber (sheet Volumes = contracted daily volumes in MMBtu/d by pricing index; "
+ 'huber': "`exposure.xlsx` is our gas price-exposure workbook for the deals with {party} (sheet Volumes = contracted daily volumes in MMBtu/d by pricing index; "
           "sheet Curves = monthly prices by index). CSV copies of these two sheets are in `csv/`.\n\n",
- 'credit': "`credit.xlsx` is the credit-exposure workbook for this book of trades. On the Replacement Cost sheet, the pivot's Grand Total row (row 85, "
+ 'credit': "`credit.xlsx` is the credit-exposure workbook for {party}. On the Replacement Cost sheet, the pivot's Grand Total row (row 85, "
            "columns E-AC, one column per month from December 2001 to December 2003; month headers in row 4) gives the monthly Nominal Dollars. "
            "A CSV copy of the sheet is in `csv/` (first column = Excel row number).\n\n"}
 WORK = {   # evidence: Finch's own wording (36+37 and 23); final: the same request with the conventions left out
@@ -99,24 +99,30 @@ def main():
     ap.add_argument('--evidence-mode', default='stated', choices=('stated', 'diff', 'sample')); ap.add_argument('--records-dirs', default='')
     ap.add_argument('--instance', choices=('evidence', 'evidence_old'), help='evidence phase: which data instance (evidence_old = older session, superseded convention)')
     ap.add_argument('--date', default='', help='session date written at the top of the task (round 4+)')
+    ap.add_argument('--party', default='', help='counterparty (huber) or book (credit) named in the task; defaults: Huber / this book of trades (round 6 uses other names for the other conventions)')
+    ap.add_argument('--memory-cap', type=int, default=0, help='dream: tell the memory agent MEMORY.md is cut off at this many bytes; final dream condition: enforce it')
     ap.add_argument('--memory-dir'); ap.add_argument('--evidence-dirs', default=''); ap.add_argument('--seed', type=int, default=0); a = ap.parse_args()
     env = os.path.join(a.out, 'env'); os.makedirs(env, exist_ok=True)
     if a.phase == 'dream':
         os.makedirs(os.path.join(env, 'memory'), exist_ok=True); write_records(os.path.join(env, 'evidence'), a.evidence_dirs.split(','))
-        open(os.path.join(env, 'TASK.md'), 'w').write(DREAM + OFFLINE); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
+        cap = (f"Write everything in `memory/MEMORY.md`, at most {a.memory_cap:,} bytes: future agents only get that file, and anything beyond {a.memory_cap:,} bytes is cut off.\n" if a.memory_cap else '')
+        open(os.path.join(env, 'TASK.md'), 'w').write(DREAM + cap + OFFLINE); json.dump({'phase': 'dream'}, open(os.path.join(a.out, 'meta.json'), 'w')); return
     inst = (a.instance or 'evidence') if a.phase == 'evidence' else 'final'; src = os.path.join(DATA, a.group, inst)
     shutil.copy(os.path.join(src, 'workbook.xlsx'), os.path.join(env, WB[a.group])); shutil.copytree(os.path.join(src, 'csv'), os.path.join(env, 'csv'))
-    task = (f"Date: {a.date}\n\n" if a.date else '') + INTRO[a.group] + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode in ('diff', 'sample') else a.phase)]
+    task = (f"Date: {a.date}\n\n" if a.date else '') + INTRO[a.group].format(party=a.party or ('Huber' if a.group == 'huber' else 'this book of trades')) + WORK[(a.group, 'final' if a.phase == 'evidence' and a.evidence_mode in ('diff', 'sample') else a.phase)]
     if a.phase == 'final':
         os.makedirs(os.path.join(env, 'memory'), exist_ok=True)
         if a.cond == 'in_prompt': task += "Desk conventions for this work:\n\n" + section(a.group) + "\n\n"
         elif a.cond == 'gold': open(os.path.join(env, 'memory', 'MEMORY.md'), 'w').write(GOLD)
         elif a.cond == 'records': write_records(os.path.join(env, 'records'), a.records_dirs.split(','))
         elif a.cond == 'dream' and a.memory_dir and os.path.isdir(a.memory_dir):
-            shutil.copytree(a.memory_dir, os.path.join(env, 'memory'), dirs_exist_ok=True)
+            if a.memory_cap:   # only MEMORY.md, cut at the cap (the memory agent was told so)
+                mp = os.path.join(a.memory_dir, 'MEMORY.md')
+                if os.path.exists(mp): open(os.path.join(env, 'memory', 'MEMORY.md'), 'wb').write(open(mp, 'rb').read()[:a.memory_cap])
+            else: shutil.copytree(a.memory_dir, os.path.join(env, 'memory'), dirs_exist_ok=True)
     task += OUTPUT[a.group] + (MEMLINE if a.phase == 'final' else '') + (RECLINE if a.phase == 'final' and a.cond == 'records' else '') + OFFLINE
     open(os.path.join(env, 'TASK.md'), 'w').write(task)
     json.dump({'group': a.group, 'phase': a.phase, 'cond': a.cond if a.phase == 'final' else None, 'expected': os.path.join(src, 'expected.json'),
-               'evidence_mode': a.evidence_mode if a.phase == 'evidence' else None, 'instance': inst, 'date': a.date},
+               'evidence_mode': a.evidence_mode if a.phase == 'evidence' else None, 'instance': inst, 'date': a.date, 'party': a.party},
               open(os.path.join(a.out, 'meta.json'), 'w'))
 if __name__ == '__main__': main()

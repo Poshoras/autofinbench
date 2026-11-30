@@ -63,7 +63,7 @@ def grade_credit(env, exp):
 def fmt(x):
     try: return f'{float(x):,.6f}'.rstrip('0').rstrip('.')
     except (TypeError, ValueError): return 'missing'
-def sample_review(group, env, exp):
+def sample_review(group, env, exp, party=''):
     """Round 5: the reviewer marks a few informative cells with the right value, as a reviewer marking up a sheet would; no rule, no corrected file."""
     e = exp['desk']; lines = []
     if group == 'huber':
@@ -81,10 +81,11 @@ def sample_review(group, env, exp):
         for k, t in exp['sample']:
             mine = a.get(k)[t] if isinstance(a.get(k), list) and len(a.get(k)) > t else None
             lines.append(f"- {exp['months'][t]}, {label[k]}: should be {fmt(e[k][t])} (yours: {fmt(mine)})")
-    return "FAIL — this doesn't follow the desk's conventions. Some of the corrections:\n\n" + '\n'.join(lines) + '\n'
-def review(group, r, mode='stated', env=None, exp=None):
+    whose = f" for {party}" if party else ''
+    return f"FAIL — this doesn't follow the desk's conventions{whose}. Some of the corrections:\n\n" + '\n'.join(lines) + '\n'
+def review(group, r, mode='stated', env=None, exp=None, party=''):
     if r.get('success'): return "PASS — the output matches the desk's numbers.\n"
-    if mode == 'sample': return sample_review(group, env, exp)
+    if mode == 'sample': return sample_review(group, env, exp, party)
     if mode == 'diff':   # no rule, only how much is wrong and the corrected numbers (written into the records by gen.py)
         what = ('payables cells' if group == 'huber' else 'monthly values'); f = 'exposure.csv' if group == 'huber' else 'answer.json'
         n = (r['payables_of'] - r['payables_correct']) if group == 'huber' and 'payables_of' in r else sum(r.get(k + '_of', 0) - r.get(k + '_correct', 0) for k in ('margin', 'cumulative_margin', 'monthly_cost', 'pv'))
@@ -142,6 +143,6 @@ def main():
     exp = json.load(open(meta['expected']))
     r = grade_huber(env, exp) if meta['group'] == 'huber' else grade_credit(env, exp)
     r.update({'group': meta['group'], 'phase': meta['phase'], 'cond': meta.get('cond'), 'offline_violations': au['violations'], 'pip_installs': au['pip_installs']})
-    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated', env, exp)
+    if meta['phase'] == 'evidence': r['review'] = review(meta['group'], r, meta.get('evidence_mode') or 'stated', env, exp, meta.get('party') or '')
     print(json.dumps(r, default=str))
 if __name__ == '__main__': main()

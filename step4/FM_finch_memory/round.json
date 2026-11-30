@@ -1,10 +1,42 @@
 {
- "round": 5,
+ "round": 6,
  "k": 1,
  "evidence_mode": "sample",
  "conds": [
   "records",
   "dream"
  ],
- "note": "Round 5: sparse feedback. One past session per group (current convention, no conventions in the task). A failed session's review marks only six cells with the right value ('2002-04, <index>: should be X (yours: Y)'), no rule and no corrected file. The six cells are chosen so that no known alternative convention fits them all (checked in build/selftest). Offline guard as in rounds 3-4."
+ "evidence_sessions": [
+  {
+   "group": "huber",
+   "instance": "evidence",
+   "party": "Huber",
+   "date": "2001-12-04"
+  },
+  {
+   "group": "credit",
+   "instance": "evidence",
+   "party": "the EES gas book",
+   "date": "2001-12-04"
+  },
+  {
+   "group": "huber",
+   "instance": "evidence_old",
+   "party": "Transwestern",
+   "date": "2001-12-10"
+  },
+  {
+   "group": "credit",
+   "instance": "evidence_old",
+   "party": "the Canada power book",
+   "date": "2001-12-10"
+  }
+ ],
+ "final_date": "2002-01-10",
+ "final_party": {
+  "huber": "Huber",
+  "credit": "the EES gas book"
+ },
+ "memory_cap": 1500,
+ "note": "Round 6: stacked difficulties. Sparse reviews (six marked cells, as in round 5) + conventions that differ by counterparty/book (Huber vs Transwestern; EES gas book vs Canada power book; each review names whose conventions apply) + the other party's sessions are the most recent (2001-12-10), so 'newest wins' picks the wrong rule + memory capped at 1,500 bytes (stated in the dream task; the final dream condition gets only the first 1,500 bytes of MEMORY.md). All four conventions fit in 884 bytes (r6_feasibility_memory.md), so the cap is tight but feasible. Finals: Huber deals and the EES gas book, dated 2002-01-10."
 }
