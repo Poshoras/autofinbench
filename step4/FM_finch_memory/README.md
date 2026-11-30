@@ -48,15 +48,15 @@
 ## 运行
 
 ```bash
-python FM_finch_memory/selftest.py
-K=3 bash docker/run_round.sh FM     # 每个 k：2 次过往工作 + 1 次写记忆 + 8 次最终任务 = 11 次 Codex 调用，k=3 共 33 次
+python step4/FM_finch_memory/selftest.py                 # 在仓库根目录
+cd survey/frontier_tasks && K=3 bash docker/run_round.sh FM     # 每个 k：2 次过往工作 + 1 次写记忆 + 8 次最终任务 = 11 次 Codex 调用，k=3 共 33 次
 ```
 
 - 只跑部分条件：`VARIANTS=none,dream`。
-- 结果在 `runs/FM_seed*/report.json`。每个回合的目录里有 `agent.log`；`dream/env/memory/` 是 agent 写出的记忆。
+- harness 和 `run_round.sh` 仍在 `survey/frontier_tasks/`，通过相对路径调用这里的 `gen.py` 和 `grade.py`。结果在 `survey/frontier_tasks/runs/FM_seed*/report.json`。每个回合的目录里有 `agent.log`；`dream/env/memory/` 是 agent 写出的记忆。
 - 打包文件名仍然是 `b4_runs.tgz`，请推到 `fm-runs` 分支。
 
-重建数据：`python build.py ~/didigou/autofinbench/data/finch/raw/files`。需要 openpyxl 和 Finch 的原始文件；运行时会断言与 Finch 参考答案逐格相符。
+重建数据：`python step4/FM_finch_memory/build.py ~/didigou/autofinbench/data/finch/raw/files`。需要 openpyxl 和 Finch 的原始文件；运行时会断言与 Finch 参考答案逐格相符。
 
 ## 挑题时发现的数据问题
 

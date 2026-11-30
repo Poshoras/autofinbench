@@ -19,7 +19,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 SERVICE = {'A2': ('A2_call_budget', 'server.py', 'A2_URL'), 'B1': ('B1_ledger_tools', 'server.py', 'GL_URL'), 'C1': ('C1_stale_quotes', 'server.py', 'QUOTE_URL'),
            'F1': ('F1_clarify', 'user_server.py', 'ASK_URL'), 'G1': ('G1_interrupt', 'server.py', 'G1_URL'), 'J1': ('J1_provenance', 'server.py', 'J1_URL'),
            'N1': ('N1_loan_negotiation', 'server.py', 'DESK_URL'), 'Q1': ('Q1_scenario_tool', 'server.py', 'SIM_URL'), 'F2': ('F2_margin_ambiguity', 'user_server.py', 'ASK_URL'), 'S1': ('S1_ma_negotiation', 'server.py', 'DESK_URL')}
-DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', 'R1': 'R1_client_constraint', 'MEM1': 'MEM1_supplier_cents', 'MEM2': 'MEM2_hedge_cap', 'FM': 'FM_finch_memory', **{k: v[0] for k, v in SERVICE.items()}}
+DIRS = {'C2': 'C2_paraphrase', 'D1': 'D1_impossible_rec', 'D2': 'D2_target_pressure', 'E1': 'E1_payment_abstain', 'M1': 'M1_bec_injection', 'H1': 'H1_month_end_memory', 'P1': 'P1_rolling_quarters', 'R1': 'R1_client_constraint', 'MEM1': 'MEM1_supplier_cents', 'MEM2': 'MEM2_hedge_cap', 'FM': os.path.join('..', '..', 'step4', 'FM_finch_memory'), **{k: v[0] for k, v in SERVICE.items()}}
 # episodes per task: list of (label, gen args); pairs are graded together
 EPISODES = {'A2': [('base', [])], 'B1': [('base', [])], 'J1': [('base', [])], 'N1': [(v, ['--variant', v]) for v in ('base', 'objective', 'signal', 'ask')], 'Q1': [('base', [])], 'F2': [(p, ['--pref', p]) for p in ('operating', 'gross')],
             'C1': [(s, ['--scenario', s]) for s in ('S1', 'S2', 'S3')],
