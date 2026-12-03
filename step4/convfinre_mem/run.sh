@@ -6,7 +6,7 @@
 # At the end it prints the summary and pushes runs to branch cfm-runs-$TAG from inside your Codex container.
 # Env (optional): TAG (default r1), WORKERS (parallel users, default 3; use 1 if you see login/auth errors),
 #   BUDGET_STEP (notes cap growth per session, default 600 chars), WINDOW (rounds per session, default 3),
-#   USERS (e.g. User_0,User_3), CONDS (default "orig noise4x"), CODEX_ARGS, SANDBOX, CONTAINER, BENCH_HOME.
+#   USERS (e.g. User_0,User_3), EXTRA (extra run.py flags, e.g. --full-history), CONDS (default "orig noise4x"), CODEX_ARGS, SANDBOX, CONTAINER, BENCH_HOME.
 set -uo pipefail
 cd "$(dirname "$0")"                                     # step4/convfinre_mem
 [ -f /.dockerenv ] && { echo "Run this on the host, not inside a container."; exit 1; }
@@ -34,7 +34,7 @@ mkdir -p runs; LOG=runs/cfm_$TAG.log
 for c in $CONDS; do
   echo "=== $c ($(date +%H:%M))" | tee -a "$LOG"
   python3 run.py --data data/cfm_$c.json --out runs/$TAG/$c --agent-cmd "$AGENT" --workers "$WORKERS" --window "$WINDOW" \
-    --budget-step "$BUDGET_STEP" ${USERS:+--users "$USERS"} 2>&1 | tee -a "$LOG"
+    --budget-step "$BUDGET_STEP" ${USERS:+--users "$USERS"} ${EXTRA:-} 2>&1 | tee -a "$LOG"
 done
 python3 run.py --report $(for c in $CONDS; do printf 'runs/%s/%s ' "$TAG" "$c"; done) | tee -a "$LOG"
 tar czf "$HOME/cfm_runs_$TAG.tgz" "runs/$TAG" "$LOG"

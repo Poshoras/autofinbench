@@ -36,3 +36,8 @@ TAG=u0 USERS=User_0 CONDS="user0_orig user0_codexnoise" caffeinate -i bash step4
 ```
 This makes 36 Codex calls: 9 sessions × (write + answer) × 2 versions. The answers are at steps 1, 4, 7, 10, 13, 16, 19, 22 and 23.
 Add `WINDOW=1` to answer every one of the 23 steps instead (92 calls). Results are pushed to branch `cfm-runs-u0`.
+
+Original-setting reference (whole conversation, no notes), at the same nine steps: 9 calls. The prompts are byte-identical to Conv-FinRe's `prompt` field.
+```
+TAG=u0full USERS=User_0 CONDS=user0_orig EXTRA=--full-history caffeinate -i bash step4/convfinre_mem/run.sh
+```

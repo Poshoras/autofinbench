@@ -105,6 +105,17 @@ def run_user(uid, U, a, lock):
         k = hi                                                   # notes now cover rounds 0..k-1 -> answer step k
         if k > len(steps): break
         cap = a.budget_step * (si + 1)
+        if a.full_history:                                       # original Conv-FinRe setting: whole conversation, no notes
+            st = steps[k - 1]; lab = st['labels']; choice = lab['user_choice']; prev = steps[k - 2]['labels']['user_choice'] if k >= 2 else None
+            rep = call(a.agent_cmd, os.path.join(base, f'full_answer_step{k:02d}'), fmt(R[:k]) + '\n\n[USER]\n' + st['task'].strip())
+            rank = parse_rank(rep)
+            rows.append({'step': k, 'rounds_read': [0, k - 1], 'cap': 0, 'notes_len': 0, 'overrun': 0, 'valid': rank is not None,
+                         'top1': rank[0] if rank else None, 'choice': choice, 'hit1': bool(rank and rank[0] == choice),
+                         'hit3': bool(rank and choice in rank[:3]), 'rr': (1 / (rank.index(choice) + 1)) if rank else 0.0,
+                         'prev_choice': prev, 'notes_name_prev': None, 'ref_repeat_last': (prev == choice) if prev else None,
+                         'ref_momentum_top1': lab['momentum_rank'][0] == choice, 'ref_utility_top1': lab['utility_rank'][0] == choice})
+            with lock: print(f"[{time.strftime('%H:%M:%S')}] {uid} step {k:2d} (full history): top1={rows[-1]['top1']} choice={choice}", flush=True)
+            continue
         instr = (APPEND if a.append else REWRITE).format(cap=a.budget_step if a.append else cap)
         p = WRITE.format(tickers=', '.join(T10), instr=instr, notes=notes or '(empty)', conv=fmt(R[lo:hi]))
         reply = call(a.agent_cmd, os.path.join(base, f's{si:02d}_write'), p)
@@ -134,7 +145,7 @@ def summarize(out):
         f = os.path.join(out, uid, 'rows.json')
         if os.path.exists(f): rows += [dict(r, user=uid) for r in json.load(open(f)) if 'error' not in r]
     if not rows: return None
-    m = lambda key, rr: round(sum(bool(r[key]) for r in rr) / len(rr), 3) if rr else None
+    m = lambda key, rr: (round(sum(bool(r[key]) for r in rr) / len(rr), 3) if rr and all(r[key] is not None for r in rr) else None)
     after = [r for r in rows if r['step'] >= 2]
     s = {'n': len(rows), 'HR@1': m('hit1', rows), 'HR@3': m('hit3', rows), 'MRR': round(sum(r['rr'] for r in rows) / len(rows), 3),
          'valid': m('valid', rows), 'notes_len_avg': round(sum(r['notes_len'] for r in rows) / len(rows)), 'overrun_rate': m('overrun', rows),
@@ -150,6 +161,7 @@ def main():
     ap.add_argument('--users', default=''); ap.add_argument('--window', type=int, default=3)
     ap.add_argument('--budget-step', type=int, default=int(os.environ.get('BUDGET_STEP', 600)))
     ap.add_argument('--append', action='store_true'); ap.add_argument('--workers', type=int, default=1)
+    ap.add_argument('--full-history', action='store_true', help='original setting: answer the same steps from the whole conversation, no notes')
     ap.add_argument('--report', nargs='*')
     a = ap.parse_args()
     if a.report:
