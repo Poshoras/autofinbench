@@ -22,3 +22,17 @@ per-user quantity and a memoryless "sort by return" already matches it (Spearman
     - references at the same steps: repeat the last pick, and the momentum top-1.
 - `run.sh` is the Mac runner: one fresh Codex container per call, web search off, results pushed to branch `cfm-runs-$TAG`.
 - `fake_agent.py` is a scripted agent for the self-test. Run it with `python3 run.py --data data/cfm_orig.json --out /tmp/t --agent-cmd "python3 $PWD/fake_agent.py < {task}"`.
+
+## User_0 pilot with your own noise (`../conv_noise4x.jsonl`)
+
+`from_jsonl.py` converts any Conv-FinRe-format jsonl.
+- Round j is what step j+1 adds.
+- It checks that the steps are prefix-consistent.
+- The `noise` tag is kept, but it is never shown to the model.
+
+```
+cd ~/afb-host && git pull
+TAG=u0 USERS=User_0 CONDS="user0_orig user0_codexnoise" caffeinate -i bash step4/convfinre_mem/run.sh
+```
+This makes 36 Codex calls: 9 sessions × (write + answer) × 2 versions. The answers are at steps 1, 4, 7, 10, 13, 16, 19, 22 and 23.
+Add `WINDOW=1` to answer every one of the 23 steps instead (92 calls). Results are pushed to branch `cfm-runs-u0`.
