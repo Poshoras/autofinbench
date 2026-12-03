@@ -60,7 +60,7 @@ v1（`src/`）的实验结果在做**任务演化 + 可执行验证器**；最�
 - 作者自己也承认：审计是由 agent 做的，不是人。
 
 ### 4.4 Harbor 版的工程风险（读代码得出，未实测）
-- **可能所有真实 Harbor 试验都会报错**：`runtime.py:405` 用 rglob 找 `result.json`，找到多于 1 个就判为 ambiguous（第 418 行）。真实 Harbor 会同时写 job 级和 trial 级两个 `result.json`，而单测里的假 CLI 只写了 trial 级的（`tests/test_harbor_scaffold.py:200`）。如果确实如此，所有真实试验都会被判为 error，在 gate 第 3 段全部失败。**需要真跑一次来确认。**
+- **可能所有真实 Harbor 试验都会报错**：`runtime.py:405` 用 rglob 找 `result.json`，找到多于 1 个就判为 ambiguous（第 418 行）。真实 Harbor 会同时写 job 级和 trial 级两个 `result.json`，而单测里的假 CLI 只写了 trial 级的（`tests/test_harbor_scaffold.py:200`）。如果确实如此，所有真实试验都会被判为 error，在 gate 第 3 段全部失败。**需要真跑一次来确认。** **更新（同日）**：读 Harbor v0.27.0 源码，已确认它会同时写这两个 result.json，所以这个 bug 基本坐实，详见 [ML 可行性 · 更新 2](RSI_BENCH_ML_FEASIBILITY_2026-12-03.md)。
 - 任何一个 ladder 模型出错（包括 agent 超时，Harbor 会把它记进 exception_info），这个候选就会整个作废（`engine.py:469`）。难题更容易超时，所以选择会系统性地偏向"不会让任何模型超时"的题。
 - 所有 ladder 模型共用一个 `--agent`（`cli.py:165`）。guide 里的示例是用 `--agent codex` 去跑 anthropic 模型，大概率跑不起来。
 - 强/弱分档是预先指定的，不是测出来的。
