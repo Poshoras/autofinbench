@@ -91,3 +91,34 @@ ML 任务大多本来就有连续指标（准确率、AUC、RMSE），所以**�
 
 ### 建议的 pilot（替换上文的版本）
 3 个种子：1 个 D 类（修训练脚本的数据泄漏）、1 个 B 类（numpy 实现）、1 个 C 类（小型表格分类，训练时间不超过 1 分钟）。只跑 `rsi` 一组、1 代、k=3。先实现选项 A 的连续分 gate，以及"超时按 0 分算"。
+
+---
+
+## 更新 2：有 GPU 的情况（同日）
+
+本节依据 Harbor 源码（v0.27.0 和 HEAD `fc5ab8e`，2026-12-02）以及 rsi_harbor 的代码阅读，没有实际运行。
+
+### 结论
+- **Harbor 本身支持 GPU**：task.toml 的 `[environment]` 里有 `gpus` 和 `gpu_types` 两个字段（`models/task/config.py:452`）。本地 Docker 走 NVIDIA 驱动，Modal、Daytona 等云后端也支持。
+- **rsi_harbor 会把 GPU 配置丢掉**：它写 task.toml 时只写 cpus 和 memory_mb（`task_format.py:193-196`），读回来时也只读这两项（`task_format.py:372-373`）。所以即使种子里写了 `gpus = 1`，演化出来的子任务也会丢掉这一项。修起来很简单，大约 20 行：给 HarborTaskSpec 加上 gpus 和 gpu_types，写入和读回都带上。
+- 有了 GPU，上文 E 类任务里的一部分就能跑了，比如小模型训练和微调（CNN/CIFAR、GPT-2 small、≤3B 模型的 LoRA），以及 RE-Bench 那种 ML 工程优化题。**主要障碍变成了 GPU 小时数。**
+
+### 先修：result.json 解析 bug 已经从 Harbor 源码确认
+- Harbor 的目录结构：job 级结果在 `jobs_dir/<job_name>/result.json`（`job.py:730, 746`），每个 trial 的结果在 `jobs_dir/<job_name>/<trial_name>/result.json`（`job.py` 里 `trials_dir=self.job_dir`，`trial.py:184`，`trial/paths.py:298`）。
+- rsi_harbor 用 rglob 会同时找到这两个文件，判定为 ambiguous，于是每一次真实运行都会报错，gate 全部卡在第 3 段（`runtime.py:405-418`）。
+- 修法：只取 trial 级的那个 result.json。**不管跑 CPU 还是 GPU，都要先修这一处。**
+
+### GPU 带来的新问题
+1. **成本**：Harbor 会让每个容器在整个生命周期里独占 GPU。agent 跑任务时大部分时间在"想"，GPU 却一直被占着。
+   - 粗估上限：按选项 A、k=3，每次训练 10 分钟、每次 agent 运行 45 分钟，每个"种子·代"大约需要 8 GPU 小时（gate）加 18 GPU 小时（ladder），合计约 26 GPU 小时。
+   - 全量（120 个"种子·代"）约 3,000 GPU 小时；按约 2 美元/GPU 小时算，大约 6,000 美元，还不含模型 API 费用。
+2. **GPU 上的不确定性**：即使固定随机种子，CUDA 里也有非确定性算子。选项 A 的"余量分离检验"可以兜住，另外尽量打开 `torch.use_deterministic_algorithms`。
+3. **硬件差异**：如果题目带时间限制（比如"10 分钟内训练到 X"），换一种 GPU 难度就变了。需要用 `gpu_types` 固定型号，结果也只能在同型号上比较。
+4. **镜像和权重**：evolver 改不了 Dockerfile，判分脚本也不能联网下载。CUDA、torch、数据集和模型权重都要预先打进镜像，最好用 `docker_image` 指定预构建镜像，否则一次构建就可能超过 600s 的 build 超时。
+5. **超时**：agent 默认 120s 必须调大到 30 分钟以上，同时把"超时后整个候选作废"改成按 0 分算（`engine.py:469`）。
+6. **"收紧算力预算"会成为最省事的变难方式**：和"抬阈值"一样需要限制，否则测到的主要是工程提速，而不是 ML 能力。
+
+### 关于这台机器（朋友的 PC）
+- `nvidia-smi` 显示有一张 **RTX 4070 SUPER（12GB）**，但 **docker 不在 PATH 里**。要在本机跑，需要先安装 Docker 和 nvidia-container-toolkit。
+- 只有一张卡，所有容器只能一个接一个地跑。12GB 显存适合小 CNN、GPT-2 small 和 ≤1–3B 模型的 LoRA，7B 模型就比较勉强。
+- 单卡 pilot 的建议：2 个种子、1 代、每次训练 ≤5 分钟、agent 超时 20 分钟、k=3，上限大约 24 GPU 小时；加上提前停止，实际大约 12–15 小时。
