@@ -274,6 +274,7 @@
   - 做法：把出题、诊断式评测、按反馈重新出题做成闭环。原文是 "integrates task generation, diagnostic evaluation, and feedback-driven regeneration into a closed loop"。
   - 结果：在网络安全任务上演化两轮后，"relative decreases of 11.8% in mean Outcome and 40.0% in mean Pass^3"。
   - **这和 AutoFinBench 的循环几乎是同一个设计。** 它的结果说明，题目演化之后**稳定性（pass^3）的下降远大于平均分的下降**。所以我们的报告应该以 pass^k 为主，不能只看平均分。
+  - **2026-12-03 读完全文后更正**：Pass^3 的 40% 降幅只是 144 个（模型×题）组合里 15→9，差 6 个，且无对照组、无置信区间，不能作为“以 pass^k 为主”的依据。详见 `EVOPROBE_NOTES.md`。
 - **Stop Comparing LLM Agents Without Disclosing the Harness**（2605.23950，立场论文）
   - 观点："harness-induced variance can substantially exceed model-induced variance, including cases of model ranking reversal"。
   - 这支持 §6 第 4 条：报告结果时必须写明 harness。
