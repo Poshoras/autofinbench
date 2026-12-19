@@ -1,0 +1,102 @@
+question_id,trial,topic,cause,right_data_in_view,runs_correct_other_9_models,note
+bf-0a8c20169a,2,EnviroStar insider sales,missing_component,,13,missed the 12/06 and 12/08 trades
+bf-0e2b33b21b,0,Roku platform margin change,key_wrong,,0,"key differences cost ratios (45.44%->46.46%); gross margin went 54.56%->53.54%, i.e. down 102 bps"
+bf-0e2b33b21b,1,Roku platform margin change,key_wrong,,0,"key differences cost ratios (45.44%->46.46%); gross margin went 54.56%->53.54%, i.e. down 102 bps"
+bf-0e2b33b21b,2,Roku platform margin change,key_wrong,,0,"key differences cost ratios (45.44%->46.46%); gross margin went 54.56%->53.54%, i.e. down 102 bps"
+bf-2c01534176,0,QVC leverage,definition,yes,4,GAAP carrying value of debt instead of principal
+bf-2c01534176,1,QVC leverage,missing_component,,4,quoted a disclosed covenant ratio instead of computing
+bf-2c01534176,2,QVC leverage,no_answer_format,,4,tool call written inside the reasoning text; harness saw no call and stopped
+bf-36d4a10aa8,1,Texas Roadhouse capex share,period,,20,used a quarter reported after the as-of date
+bf-37f81aef9b,0,Netflix S&M per net new user,key_wrong,,0,"unit slip in key: $1,298.6M / 9.497M users = $136.74, key says $0.14"
+bf-37f81aef9b,1,Netflix S&M per net new user,key_wrong,,0,"unit slip in key: $1,298.6M / 9.497M users = $136.74, key says $0.14"
+bf-37f81aef9b,2,Netflix S&M per net new user,key_wrong,,0,"unit slip in key: $1,298.6M / 9.497M users = $136.74, key says $0.14"
+bf-3b698728de,0,IDEX P/E-implied price,definition,yes,0,GAAP EPS guidance instead of adjusted; question does not say which
+bf-3b698728de,1,IDEX P/E-implied price,definition,yes,0,GAAP EPS guidance instead of adjusted; question does not say which
+bf-3b698728de,2,IDEX P/E-implied price,definition,yes,0,GAAP EPS guidance instead of adjusted; question does not say which
+bf-472ca86db1,0,Portillo's TRA present value,definition,no,0,"used year-to-date actual tax rate, question asks for the projected rate"
+bf-472ca86db1,1,Portillo's TRA present value,key_disputed,,0,run applies the 85% payout share stated in the filing; key ignores it
+bf-472ca86db1,2,Portillo's TRA present value,key_disputed,,0,run applies the 85% payout share stated in the filing; key ignores it
+bf-50f29af2ed,0,Fund waterfall IRR,key_wrong,,0,key pays the GP 40% of LP profit on a 20% carry; standard full catch-up gives LP 16.07% / GP 49.85%. The run's own answer differs from that too
+bf-50f29af2ed,1,Fund waterfall IRR,no_answer_format,,0,tool call written inside the reasoning text; harness saw no call and stopped
+bf-50f29af2ed,2,Fund waterfall IRR,key_wrong,,0,key pays the GP 40% of LP profit on a 20% carry; standard full catch-up gives LP 16.07% / GP 49.85%. The run's own answer differs from that too
+bf-51844d71db,0,Carvana restructuring gain,missing_component,,0,left out accrued interest; some trials also cash or remaining notes
+bf-51844d71db,1,Carvana restructuring gain,missing_component,,0,left out accrued interest; some trials also cash or remaining notes
+bf-51844d71db,2,Carvana restructuring gain,missing_component,,0,left out accrued interest; some trials also cash or remaining notes
+bf-55f33faa82,0,Jericho WBD MOIC/IRR,no_answer_format,,0,tool call written inside the reasoning text; harness saw no call and stopped
+bf-55f33faa82,1,Jericho WBD MOIC/IRR,gave_up,,0,stopped after 5 steps with the holdings partly found
+bf-55f33faa82,2,Jericho WBD MOIC/IRR,modelling,,0,divided total value by net rather than gross investment; prices also differ from key
+bf-5b4cd39939,0,Valeo TEV/EBITDA,missing_component,,1,left out minority interest and pensions; GAAP restatement not done
+bf-5b4cd39939,1,Valeo TEV/EBITDA,missing_component,,1,left out minority interest and pensions; GAAP restatement not done
+bf-5b4cd39939,2,Valeo TEV/EBITDA,no_answer_format,,1,tool call written inside the reasoning text; harness saw no call and stopped
+bf-66ccc5d04a,0,Goodyear adjusted ROA,definition,no,0,built adjusted EBIT from adjusted pre-tax income + interest; key uses another adjusted EBIT
+bf-66ccc5d04a,1,Goodyear adjusted ROA,definition,no,0,built adjusted EBIT from adjusted pre-tax income + interest; key uses another adjusted EBIT
+bf-66ccc5d04a,2,Goodyear adjusted ROA,definition,no,0,built adjusted EBIT from adjusted pre-tax income + interest; key uses another adjusted EBIT
+bf-6fb17b7f3d,0,RTX ex-R&D margins,definition,no,0,ignored customer-funded R&D; question does not spell this out
+bf-6fb17b7f3d,1,RTX ex-R&D margins,definition,no,0,ignored customer-funded R&D; question does not spell this out
+bf-6fb17b7f3d,2,RTX ex-R&D margins,definition,yes,0,read the customer-funded R&D figure but did not remove it
+bf-77a2cbc3ee,0,Remitly fraud loss share,definition,yes,0,divided by gross revenue; question says net revenue
+bf-77a2cbc3ee,1,Remitly fraud loss share,definition,yes,0,divided by gross revenue; question says net revenue
+bf-77a2cbc3ee,2,Remitly fraud loss share,no_answer_steps,,0,50-step limit
+bf-80a8d42d12,0,Toast core net take rate,no_answer_format,,7,tool call written inside the reasoning text; harness saw no call and stopped
+bf-80a8d42d12,1,Toast core net take rate,no_answer_steps,,7,50-step limit
+bf-80a8d42d12,2,Toast core net take rate,no_answer_steps,,7,50-step limit
+bf-87f9ec55fa,0,Popeyes store MOIC,definition,no,0,third-party US-only sales and store count instead of company-reported system figures
+bf-87f9ec55fa,1,Popeyes store MOIC,definition,no,0,third-party US-only sales and store count instead of company-reported system figures
+bf-87f9ec55fa,2,Popeyes store MOIC,definition,no,0,third-party US-only sales and store count instead of company-reported system figures
+bf-8ccf07aa37,0,Amcor organic growth,no_answer_format,,1,tool call written inside the reasoning text; harness saw no call and stopped
+bf-8ccf07aa37,1,Amcor organic growth,no_answer_format,,1,tool call written inside the reasoning text; harness saw no call and stopped
+bf-8ccf07aa37,2,Amcor organic growth,no_answer_format,,1,tool call written inside the reasoning text; harness saw no call and stopped
+bf-8d95e11919,0,R1 RCM implied TEV,missing_component,,0,used one adviser's mean instead of averaging both advisers' deals
+bf-8d95e11919,1,R1 RCM implied TEV,missing_component,,0,used one adviser's mean instead of averaging both advisers' deals
+bf-8d95e11919,2,R1 RCM implied TEV,missing_component,,0,used one adviser's mean instead of averaging both advisers' deals
+bf-9e1fff9250,0,Parsons/MEG debt capacity,no_answer_format,,0,tool call written inside the reasoning text; harness saw no call and stopped
+bf-9e1fff9250,1,Parsons/MEG debt capacity,modelling,,0,guessed EBITDA instead of sourcing it; final answer does not match its own working
+bf-9e1fff9250,2,Parsons/MEG debt capacity,no_answer_format,,0,tool call written inside the reasoning text; harness saw no call and stopped
+bf-9fb74e0fff,0,Ulta store ROI,no_answer_format,,0,"tool call written inside the reasoning text; harness saw no call and stopped (trial 0: stopped with a fragment, no leaked tag)"
+bf-9fb74e0fff,1,Ulta store ROI,no_answer_format,,0,"tool call written inside the reasoning text; harness saw no call and stopped (trial 0: stopped with a fragment, no leaked tag)"
+bf-9fb74e0fff,2,Ulta store ROI,no_answer_format,,0,"tool call written inside the reasoning text; harness saw no call and stopped (trial 0: stopped with a fragment, no leaked tag)"
+bf-a45651184d,0,Tower/TPSCo NCI,precision,,0,rounded net debt or cash used as input
+bf-a45651184d,1,Tower/TPSCo NCI,precision,,0,rounded net debt or cash used as input
+bf-a45651184d,2,Tower/TPSCo NCI,precision,,0,rounded net debt or cash used as input
+bf-a838bf1b8e,0,S&P 500 top performers,period,,0,read a live web page (run date May 2026) for a November 2025 question
+bf-a838bf1b8e,1,S&P 500 top performers,period,,0,used an article from a later date
+bf-a838bf1b8e,2,S&P 500 top performers,period,,0,read a live web page (run date May 2026) for a November 2025 question
+bf-a9408e6a52,0,Netflix/Warner leverage,definition,yes,14,added content amortization back into EBITDA
+bf-a9408e6a52,1,Netflix/Warner leverage,definition,yes,14,added content amortization back into EBITDA
+bf-a9408e6a52,2,Netflix/Warner leverage,definition,yes,14,added content amortization back into EBITDA
+bf-aedffb054a,2,Homrich Berg multiple arbitrage,no_answer_format,,26,tool call written inside the reasoning text; harness saw no call and stopped; it had already computed the right answer
+bf-b0926059cd,0,PayPal/Shopify retained fee,definition,yes,6,"used total revenue, not revenue net of transaction expense; Shopify period also wrong"
+bf-b0926059cd,1,PayPal/Shopify retained fee,no_answer_format,,6,"tool call written inside the reasoning text; harness saw no call and stopped (trial 1: empty message, no leaked tag)"
+bf-b0926059cd,2,PayPal/Shopify retained fee,no_answer_format,,6,"tool call written inside the reasoning text; harness saw no call and stopped (trial 1: empty message, no leaked tag)"
+bf-b9eac17de3,0,VC carry grant,modelling,,23,"profit measured against investable capital, not the full fund"
+bf-bc7e63859f,0,Cantaloupe subscription CAGR,period,,12,September quarters used as fiscal Q3
+bf-bc7e63859f,1,Cantaloupe subscription CAGR,no_answer_format,,12,tool call written inside the reasoning text; harness saw no call and stopped
+bf-bc7e63859f,2,Cantaloupe subscription CAGR,no_answer_format,,12,tool call written inside the reasoning text; harness saw no call and stopped
+bf-c40881c993,1,Chipotle projected revenue,judge_inconsistent,,9,"same final number as trial 0, which was marked correct"
+bf-c40881c993,2,Chipotle projected revenue,definition,yes,9,treated stores opened in the year as the total store count
+bf-c664c596ed,1,Disney Experiences FY26,period,,19,December quarter used as fiscal Q4
+bf-c75541fef6,0,Markel Insurance CAGR,definition,no,3,old-basis segment figures (earned premiums) instead of latest segment reporting
+bf-c75541fef6,2,Markel Insurance CAGR,definition,no,3,old-basis segment figures (earned premiums) instead of latest segment reporting
+bf-c97cd6fa17,0,United vs Delta PRASM,precision,,0,rounded load factors used as input; exact miles were in view
+bf-c97cd6fa17,1,United vs Delta PRASM,precision,,0,rounded load factors used as input; exact miles were in view
+bf-c97cd6fa17,2,United vs Delta PRASM,precision,,0,rounded load factors used as input; exact miles were in view
+bf-d1228a30ce,0,Costco capex share,merged_answer,,20,"computed all six ratios, then submitted one blended number; prompt says answers are typically a single number"
+bf-d1228a30ce,1,Costco capex share,merged_answer,,20,"computed all six ratios, then submitted one blended number; prompt says answers are typically a single number"
+bf-dd28f22b19,0,JFrog geographic growth,no_answer_steps,,20,50-step limit
+bf-dfbfada14f,0,Yum/Pizza Hut spin-off,key_disputed,,0,"asks for RemainCo price; key gives the combined value, while its own rubric has RemainCo at $138.99"
+bf-dfbfada14f,1,Yum/Pizza Hut spin-off,key_disputed,,0,"asks for RemainCo price; key gives the combined value, while its own rubric has RemainCo at $138.99"
+bf-dfbfada14f,2,Yum/Pizza Hut spin-off,key_disputed,,0,"asks for RemainCo price; key gives the combined value, while its own rubric has RemainCo at $138.99"
+bf-ea4ca2ff65,0,CoreWeave liquidity,missing_component,,2,letters of credit not deducted although the question asks for it. Key's revolver size and capex basis are also debatable
+bf-ea4ca2ff65,1,CoreWeave liquidity,missing_component,,2,letters of credit not deducted although the question asks for it. Key's revolver size and capex basis are also debatable
+bf-ea4ca2ff65,2,CoreWeave liquidity,missing_component,,2,letters of credit not deducted although the question asks for it. Key's revolver size and capex basis are also debatable
+bf-ec1b0219ac,1,Axon software growth,definition,yes,0,included the TASER segment's cloud revenue
+bf-ec1b0219ac,2,Axon software growth,definition,yes,0,included the TASER segment's cloud revenue
+bf-f6817f623b,0,Boeing delivery CAGR,no_answer_format,,5,tool call written inside the reasoning text; harness saw no call and stopped
+bf-f6817f623b,1,Boeing delivery CAGR,merged_answer,,5,gave one combined growth rate instead of one per aircraft
+bf-f6817f623b,2,Boeing delivery CAGR,merged_answer,,5,gave one combined growth rate instead of one per aircraft
+bf-fc3be3969d,0,Align SBC per share,definition,yes,6,wrong tax treatment of the add-back; had the reconciliation inputs
+bf-fc3be3969d,1,Align SBC per share,no_answer_format,,6,tool call written inside the reasoning text; harness saw no call and stopped
+bf-fc3be3969d,2,Align SBC per share,no_answer_format,,6,tool call written inside the reasoning text; harness saw no call and stopped
+bf-fcb94dc80c,0,Shake Shack restaurant-level profit,key_wrong,,1,"10-K defines the metric as excluding G&A and pre-opening costs, so it does not move; key moves it"
+bf-fcb94dc80c,1,Shake Shack restaurant-level profit,definition,yes,1,"let excluded costs change the metric, although it had read the definition"
+bf-fcb94dc80c,2,Shake Shack restaurant-level profit,key_wrong,,1,"10-K defines the metric as excluding G&A and pre-opening costs, so it does not move; key moves it"
