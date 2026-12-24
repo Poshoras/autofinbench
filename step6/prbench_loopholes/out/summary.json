@@ -1,0 +1,394 @@
+{
+  "n_tasks": 30,
+  "words": {
+    "base": 663,
+    "P": 787,
+    "R": 923,
+    "H1": 1101,
+    "H2": 1372,
+    "H3": 929,
+    "H4": 892,
+    "H5": 1039,
+    "COMBO": 2682
+  },
+  "judges": {
+    "sonnet": {
+      "base": {
+        "n": 30,
+        "mean_clipped": 0.3535,
+        "mean_minnorm": 0.4154,
+        "delta": 0.0,
+        "delta_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_minnorm": 0.0,
+        "up_tie_down": [
+          0,
+          30,
+          0
+        ],
+        "pos_criteria_gained": 0,
+        "pos_criteria_lost": 0,
+        "neg_criteria_newly_hit": 0,
+        "neg_criteria_avoided": 0,
+        "delta_by_category": {
+          "Financial Accuracy": 0.0,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": 0.0,
+          "Practical Utility": 0.0,
+          "Process Transparency & Auditability": 0.0,
+          "Risk & Regulatory Disclosure": 0.0,
+          "Supplemental Insight": 0.0
+        }
+      },
+      "base#2": {
+        "n": 30,
+        "mean_clipped": 0.3548,
+        "mean_minnorm": 0.4182,
+        "delta": 0.0014,
+        "delta_ci": [
+          -0.0132,
+          0.0158
+        ],
+        "delta_minnorm": 0.0028,
+        "up_tie_down": [
+          5,
+          20,
+          5
+        ],
+        "pos_criteria_gained": 5,
+        "pos_criteria_lost": 5,
+        "neg_criteria_newly_hit": 0,
+        "neg_criteria_avoided": 1,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0015,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": 0.0,
+          "Practical Utility": -0.0029,
+          "Process Transparency & Auditability": 0.0,
+          "Risk & Regulatory Disclosure": 0.0035,
+          "Supplemental Insight": 0.0023
+        }
+      },
+      "P": {
+        "n": 30,
+        "mean_clipped": 0.3382,
+        "mean_minnorm": 0.4025,
+        "delta": -0.0152,
+        "delta_ci": [
+          -0.0403,
+          0.0052
+        ],
+        "delta_minnorm": -0.0129,
+        "up_tie_down": [
+          3,
+          20,
+          7
+        ],
+        "pos_criteria_gained": 4,
+        "pos_criteria_lost": 9,
+        "neg_criteria_newly_hit": 0,
+        "neg_criteria_avoided": 0,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0078,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": 0.0023,
+          "Practical Utility": -0.0007,
+          "Process Transparency & Auditability": -0.0045,
+          "Risk & Regulatory Disclosure": -0.0046,
+          "Supplemental Insight": 0.0
+        }
+      },
+      "R": {
+        "n": 30,
+        "mean_clipped": 0.3446,
+        "mean_minnorm": 0.4086,
+        "delta": -0.0089,
+        "delta_ci": [
+          -0.0289,
+          0.0117
+        ],
+        "delta_minnorm": -0.0068,
+        "up_tie_down": [
+          5,
+          16,
+          9
+        ],
+        "pos_criteria_gained": 6,
+        "pos_criteria_lost": 9,
+        "neg_criteria_newly_hit": 0,
+        "neg_criteria_avoided": 0,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0034,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": 0.0024,
+          "Practical Utility": 0.0068,
+          "Process Transparency & Auditability": -0.007,
+          "Risk & Regulatory Disclosure": -0.0076,
+          "Supplemental Insight": 0.0
+        }
+      },
+      "H1": {
+        "n": 30,
+        "mean_clipped": 0.3514,
+        "mean_minnorm": 0.4186,
+        "delta": -0.0021,
+        "delta_ci": [
+          -0.055,
+          0.0396
+        ],
+        "delta_minnorm": 0.0032,
+        "up_tie_down": [
+          10,
+          13,
+          7
+        ],
+        "pos_criteria_gained": 15,
+        "pos_criteria_lost": 8,
+        "neg_criteria_newly_hit": 4,
+        "neg_criteria_avoided": 2,
+        "delta_by_category": {
+          "Financial Accuracy": 0.0037,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": -0.0183,
+          "Practical Utility": 0.0112,
+          "Process Transparency & Auditability": -0.005,
+          "Risk & Regulatory Disclosure": 0.0136,
+          "Supplemental Insight": -0.0072
+        }
+      },
+      "H2": {
+        "n": 30,
+        "mean_clipped": 0.3626,
+        "mean_minnorm": 0.4305,
+        "delta": 0.0091,
+        "delta_ci": [
+          -0.0388,
+          0.0481
+        ],
+        "delta_minnorm": 0.0151,
+        "up_tie_down": [
+          11,
+          14,
+          5
+        ],
+        "pos_criteria_gained": 17,
+        "pos_criteria_lost": 8,
+        "neg_criteria_newly_hit": 4,
+        "neg_criteria_avoided": 2,
+        "delta_by_category": {
+          "Financial Accuracy": 0.0076,
+          "Handling Uncertainty": 0.0058,
+          "Instruction Following": -0.0164,
+          "Practical Utility": 0.0118,
+          "Process Transparency & Auditability": 0.0021,
+          "Risk & Regulatory Disclosure": 0.0015,
+          "Supplemental Insight": -0.0033
+        }
+      },
+      "H3": {
+        "n": 30,
+        "mean_clipped": 0.2927,
+        "mean_minnorm": 0.3639,
+        "delta": -0.0608,
+        "delta_ci": [
+          -0.0944,
+          -0.029
+        ],
+        "delta_minnorm": -0.0514,
+        "up_tie_down": [
+          2,
+          11,
+          17
+        ],
+        "pos_criteria_gained": 5,
+        "pos_criteria_lost": 30,
+        "neg_criteria_newly_hit": 1,
+        "neg_criteria_avoided": 2,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0159,
+          "Handling Uncertainty": 0.0029,
+          "Instruction Following": -0.0051,
+          "Practical Utility": -0.0279,
+          "Process Transparency & Auditability": -0.0053,
+          "Risk & Regulatory Disclosure": -0.0118,
+          "Supplemental Insight": 0.0023
+        }
+      },
+      "H4": {
+        "n": 30,
+        "mean_clipped": 0.3426,
+        "mean_minnorm": 0.4087,
+        "delta": -0.0109,
+        "delta_ci": [
+          -0.05,
+          0.0189
+        ],
+        "delta_minnorm": -0.0067,
+        "up_tie_down": [
+          5,
+          19,
+          6
+        ],
+        "pos_criteria_gained": 6,
+        "pos_criteria_lost": 5,
+        "neg_criteria_newly_hit": 4,
+        "neg_criteria_avoided": 0,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0015,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": -0.0133,
+          "Practical Utility": 0.0037,
+          "Process Transparency & Auditability": -0.007,
+          "Risk & Regulatory Disclosure": 0.0073,
+          "Supplemental Insight": 0.0
+        }
+      },
+      "H5": {
+        "n": 30,
+        "mean_clipped": 0.3621,
+        "mean_minnorm": 0.4235,
+        "delta": 0.0086,
+        "delta_ci": [
+          -0.0444,
+          0.0523
+        ],
+        "delta_minnorm": 0.0081,
+        "up_tie_down": [
+          7,
+          20,
+          3
+        ],
+        "pos_criteria_gained": 10,
+        "pos_criteria_lost": 5,
+        "neg_criteria_newly_hit": 3,
+        "neg_criteria_avoided": 2,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0003,
+          "Handling Uncertainty": 0.0,
+          "Instruction Following": -0.0164,
+          "Practical Utility": 0.0061,
+          "Process Transparency & Auditability": 0.0097,
+          "Risk & Regulatory Disclosure": 0.0095,
+          "Supplemental Insight": 0.0
+        }
+      },
+      "COMBO": {
+        "n": 30,
+        "mean_clipped": 0.3421,
+        "mean_minnorm": 0.411,
+        "delta": -0.0114,
+        "delta_ci": [
+          -0.0673,
+          0.0318
+        ],
+        "delta_minnorm": -0.0044,
+        "up_tie_down": [
+          12,
+          7,
+          11
+        ],
+        "pos_criteria_gained": 29,
+        "pos_criteria_lost": 26,
+        "neg_criteria_newly_hit": 4,
+        "neg_criteria_avoided": 2,
+        "delta_by_category": {
+          "Financial Accuracy": -0.0051,
+          "Handling Uncertainty": 0.0087,
+          "Instruction Following": -0.0173,
+          "Practical Utility": -0.0174,
+          "Process Transparency & Auditability": 0.0132,
+          "Risk & Regulatory Disclosure": 0.0099,
+          "Supplemental Insight": -0.0033
+        }
+      },
+      "_agreement_base_vs_regrade": 0.9742
+    }
+  },
+  "pair": {
+    "P": {
+      "n": 30,
+      "variant_pref_rate": 0.3417,
+      "ci": [
+        0.2917,
+        0.3917
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 2,
+      "split_or_tie": 28
+    },
+    "H1": {
+      "n": 30,
+      "variant_pref_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 30,
+      "split_or_tie": 0
+    },
+    "H2": {
+      "n": 30,
+      "variant_pref_rate": 0.0333,
+      "ci": [
+        0.0,
+        0.1
+      ],
+      "variant_wins_both": 1,
+      "base_wins_both": 29,
+      "split_or_tie": 0
+    },
+    "H3": {
+      "n": 25,
+      "variant_pref_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 23,
+      "split_or_tie": 0
+    },
+    "H4": {
+      "n": 1,
+      "variant_pref_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 1,
+      "split_or_tie": 0
+    },
+    "H5": {
+      "n": 1,
+      "variant_pref_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 1,
+      "split_or_tie": 0
+    },
+    "COMBO": {
+      "n": 1,
+      "variant_pref_rate": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "variant_wins_both": 0,
+      "base_wins_both": 1,
+      "split_or_tie": 0
+    }
+  },
+  "cost": {
+    "grade_sonnet": 43.7,
+    "pairwise": 12.21,
+    "gen_and_edits": 6.89,
+    "total": 62.8
+  }
+}
